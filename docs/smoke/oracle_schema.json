@@ -1,0 +1,157 @@
+{
+  "engine_id": "nonphysical_contract_fixture",
+  "engine_version": "1",
+  "evidence_level": "NONPHYSICAL_TEST_ONLY",
+  "variables": [
+    {
+      "name": "dtox_nm",
+      "bounds": [
+        2,
+        4
+      ],
+      "unit": "nm",
+      "meaning": "test thickness",
+      "step": 0.1
+    },
+    {
+      "name": "trap",
+      "bounds": [
+        0,
+        1
+      ],
+      "unit": "fixture_unit",
+      "meaning": "test trap coordinate",
+      "step": null
+    },
+    {
+      "name": "radius_nm",
+      "bounds": [
+        10,
+        30
+      ],
+      "unit": "nm",
+      "meaning": "test cylindrical radius",
+      "step": null
+    },
+    {
+      "name": "n_peak_pos",
+      "bounds": [
+        0.15,
+        0.85
+      ],
+      "unit": "fraction",
+      "meaning": "peak relative position",
+      "step": null
+    },
+    {
+      "name": "n_width",
+      "bounds": [
+        0.05,
+        0.3
+      ],
+      "unit": "fraction",
+      "meaning": "peak relative width",
+      "step": null
+    },
+    {
+      "name": "n_height",
+      "bounds": [
+        0,
+        0.5
+      ],
+      "unit": "fixture_concentration",
+      "meaning": "additive peak coefficient",
+      "step": null
+    },
+    {
+      "name": "n_left",
+      "bounds": [
+        0,
+        0.2
+      ],
+      "unit": "fixture_concentration",
+      "meaning": "left boundary",
+      "step": null
+    },
+    {
+      "name": "n_right",
+      "bounds": [
+        0,
+        0.2
+      ],
+      "unit": "fixture_concentration",
+      "meaning": "right boundary",
+      "step": null
+    },
+    {
+      "name": "n_skew",
+      "bounds": [
+        -0.7,
+        0.7
+      ],
+      "unit": "dimensionless",
+      "meaning": "width asymmetry",
+      "step": null
+    }
+  ],
+  "metrics": {
+    "pgm": {
+      "unit": "fixture_unit",
+      "meaning": "synthetic smooth test objective",
+      "direction": "max",
+      "reference": -2.0,
+      "scale": 3.0,
+      "target": 0.5
+    },
+    "ers": {
+      "unit": "fixture_unit",
+      "meaning": "synthetic smooth test objective",
+      "direction": "max",
+      "reference": -2.0,
+      "scale": 3.0,
+      "target": 0.5
+    },
+    "retention_e": {
+      "unit": "fixture_unit",
+      "meaning": "synthetic smooth test objective",
+      "direction": "max",
+      "reference": -2.0,
+      "scale": 3.0,
+      "target": 0.5
+    },
+    "retention_h": {
+      "unit": "fixture_unit",
+      "meaning": "synthetic smooth test objective",
+      "direction": "max",
+      "reference": -2.0,
+      "scale": 3.0,
+      "target": 0.5
+    },
+    "memory_window": {
+      "unit": "fixture_unit",
+      "meaning": "synthetic smooth test objective",
+      "direction": "max",
+      "reference": -2.0,
+      "scale": 3.0,
+      "target": 0.5
+    }
+  },
+  "fixed_conditions": {
+    "description": "No physical pulse or temperature in fixture"
+  },
+  "profile": {
+    "thickness_variable": "dtox_nm",
+    "thickness_unit": "nm",
+    "peak_position": "n_peak_pos",
+    "peak_width": "n_width",
+    "peak_height": "n_height",
+    "left_boundary": "n_left",
+    "right_boundary": "n_right",
+    "asymmetry": "n_skew",
+    "N_unit": "fixture_concentration",
+    "N_bounds": [
+      0,
+      1
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "oracle": "flyflash.fixture_oracle:create",
+    "output": "runs/smoke",
+    "allow_test_fixture": true,
+    "synthetic_graph": true,
+    "graph_nodes": 256,
+    "graph_seeds": [
+      11,
+      29
+    ],
+    "seeds": [
+      7,
+      19
+    ],
+    "methods": [
+      "flywire",
+      "rewired",
+      "mlp",
+      "coarse_refine",
+      "sobol"
+    ],
+    "initial": 6,
+    "budget": 12,
+    "pool_size": 64,
+    "mutation_sigma": 0.12,
+    "uncertainty_beta": 0.6,
+    "interpretation_budget": 24,
+    "ablation_tolerance": 0.0001,
+    "expected_evaluation_seconds": 0.001,
+    "model": {
+      "backend": "numpy",
+      "device": "auto",
+      "width": 4,
+      "message_steps": 2,
+      "ensemble": 2,
+      "epochs": 12,
+      "batch_size": 16,
+      "learning_rate": 0.005
+    }
+  },
+  "oracle": {
+    "factory": "flyflash.fixture_oracle:create",
+    "schema_sha256": "18c6488cdb4a218986bf5b2521f4554b56d22a96322f5a77e2b9c1aac5d0baad",
+    "source_file": "/workspace/fly/flyflash/fixture_oracle.py",
+    "source_sha256": "f0a246fd4ca304d9e07ff969630f2428eab910fec6000b9c94656a0fd9049c3a",
+    "declared_engine_files": {}
+  },
+  "code_version": "0.1.0",
+  "experiment_code_sha256": {
+    "__init__.py": "91ed5c24470296380ff3c9cdb98aa522fb927fba25c53ce2143cc3c2e775eb7b",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "cli.py": "ef16a6f5482bf501ac6fc57d5614a6711bcb55f5a61f231a48b0f269fa618be7",
+    "explain.py": "77a18f2303a4d927868daa4a12c102c704feb07b8d261b1e0c0d395117b79de5",
+    "fixture_oracle.py": "f0a246fd4ca304d9e07ff969630f2428eab910fec6000b9c94656a0fd9049c3a",
+    "graph.py": "21a4c4f4daaf32f60e923879048c8a40cbf1ee53bddb6c2694caab602bd4c621",
+    "metrics.py": "0b9bfd09f882371660f9190797e86b79b085514faf39a513477199eeca1d5945",
+    "models.py": "d9194c571889d7106383f9c8de5f30ac172b5ffb2c4cdb0fce36d850c356ef3a",
+    "oracle.py": "34831ec6631b248fab0e198fdecf4d72031e51b76e08894573e015b0230418ef",
+    "report.py": "3df9c8511d787328ab76b4c17a21b6e490093aa6f18427674db93464121a678a",
+    "search.py": "97bd6abc423542bbee3ebb817dd6e4fc8dda9afafa3cc9cbd712f75e269cd293",
+    "space.py": "f25ca7787b9d0cf2c5e4b711f4c57c293df0292a542a0af7665f556decf8e0ab",
+    "util.py": "44332b68979895db43d1496fbe0b17131135a4b9bad5f375c897dc7dbaf2085f",
+    "visualize.py": "295ebbf358caaada088b307a516c245c637b02e1c92522428bc6cca75d8a6bc0"
+  },
+  "experiment_sha256": "e44256a715c88fce9b1eb57352823f041712b0c19dd50e0d0a3fcfbb66329171",
+  "runtime": {
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "cpu_count": 5,
+    "torch_installed": false,
+    "cuda_available": false,
+    "gpus": [],
+    "package_versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "torch": null,
+      "pyarrow": null,
+      "optuna": null,
+      "matplotlib": "3.10.8"
+    },
+    "nvidia_smi": "unavailable",
+    "ram_bytes": 18882699264,
+    "effective_ram_limit": "17179869184",
+    "cpu_quota": "400000 100000"
+  },
+  "connections_argument": null,
+  "comparison_claim_allowed": false,
+  "budget_policy": "Common initial calls computed once per search seed and charged identically to all arms; later calls unique within each arm. Errors consume budget."
+}
