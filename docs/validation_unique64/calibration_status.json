@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "total_saved_physical_calls": 384,
+  "new_calls_this_invocation": 0,
+  "calibration_calls": 192,
+  "verification_calls": 192,
+  "invariant_checks": 7680,
+  "invariant_failures": 0,
+  "elapsed_s_this_invocation": 12.433831539994571,
+  "original_search_models_unchanged": true,
+  "original_search_uses_calibrated_intervals": false,
+  "independent_tcad_or_measurement": false,
+  "formal_coverage_guarantee": false
+}

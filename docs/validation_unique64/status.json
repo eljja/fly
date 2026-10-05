@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "heldout_physical_calls": 384,
+  "convergence_physical_calls": 82,
+  "control_physical_calls": 7,
+  "total_saved_physical_calls": 473,
+  "new_calls_this_invocation": 0,
+  "invariants_checked": 9460,
+  "invariant_failures": 0,
+  "controls_audit": {
+    "adapter_direct_parity": true,
+    "zero_height_physical_alias_key": true,
+    "zero_height_null_effect": true,
+    "zero_height_identical_N": true,
+    "retention_temperature_monotonic": true,
+    "temperature_checks_fixed_other_project_fields": true,
+    "claim_level": "NATIVE_COMPACT_ENGINE_ONLY"
+  },
+  "convergence_candidates": 41,
+  "converged_24_to_48": 31,
+  "elapsed_s_this_invocation": 29.324009518997627,
+  "independent_tcad_or_measurement": false,
+  "labels_used_for_training": false,
+  "prediction_sha256": "560e6b12c6c488ab08e591401a52b897a400a9e8619a21744df52327ee95ff4e"
+}

@@ -1,0 +1,14 @@
+{
+  "run": "runs/physics_unique64",
+  "prior_validation": "runs/validation_unique64",
+  "output": "runs/calibration_unique64",
+  "exclude_runs": ["runs/physics_unique64", "runs/physics_pilot64", "runs/physics_smoke"],
+  "seed": 20261006,
+  "global_candidates": 128,
+  "local_candidates": 64,
+  "local_sigma": 0.08,
+  "coverage": 0.95,
+  "expected_evaluation_seconds": 0.2,
+  "method": "separate_split_absolute_residual_quantile_per_model_metric_stratum",
+  "formal_iid_coverage_guarantee": false
+}

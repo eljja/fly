@@ -1,5 +1,7 @@
 # 최종 결과: official FlyWire + unchanged DTOX engine
 
+추가 [보류 후보·수치·불확실성 검증](VALIDATION_RESULTS.md)을 완료했다. 원래 탐색과 아래 12-step 결과는 보존한다. 최고 후보는 원본 API의 48단계에서 PGM13.5433V/ERS9.9011V/retention86.7832%/window23.4443V였으며 모든 목표가 유지됐다. 24→48단계 PGM 변화0.0593V는 사전 정밀 기준0.05V를 넘었다. 새 후보768개와 857회 별도 검증에서 원래 앙상블의 과소 불확실성도 확인했으며 독립 데이터로 구간을 보정했다.
+
 공식 Zenodo DOI10.5281/zenodo.10676866의 v783 connections를 checksum 검증했다. 원본 ONOA v6 engine Git blob SHA를 보존했고 수식을 바꾸지 않았다. 원격 Linux4vCPU/RAM16GiB/CPU-only에서 실행했다. Windows 명령과 설치/재개는 README에 있으며 Windows/GPU 자체 실행은 검증하지 않았다.
 
 최종 run은 `physics_unique64`다. 공식 connected256-neuron graph 두 개, 학습 seed7/19/31, 6종, arm별64개 **서로 다른 계산기 입력**이다. 총2,304회 논리 예산/1,776회 탐색 API 호출, 해석25회 별도. 실패0회, 검증에 이미 학습한 물리 입력이 포함된 사례0회. 17개 회귀 검사와 원본 ERS/EOT·extreme tests를 통과했다. 첫64회 run의 zero-height N profile alias64개는 [감사](PHYSICS_PILOT64_AUDIT.md)에 기록했으며 이 최종 run에는 없다.

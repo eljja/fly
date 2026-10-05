@@ -2,11 +2,13 @@
 
 빈 저장소에서 시작한 독립 연구 모듈입니다. **공식 FlyWire connections 파일을 검증했고, 기존 `eljja/dtox_engineering`의 ONOA/DTOX v6 엔진을 수식 변경 없이 연결했습니다.** [최종 실제 실험 결과](docs/PHYSICS_RESULTS.md)를 확인하세요. .gitattributes로 Windows에서도 LF를 보존해 원본 SHA 검사를 유지합니다. 원본 엔진은 `vendor/dtox_engineering`에 Git blob SHA가 검증된 스냅샷으로 보존합니다. [어댑터의 단위·조건·제약·제공 한계](docs/ONOA_ADAPTER.md)를 먼저 확인하세요.
 
+[추가 검증 결과](docs/VALIDATION_RESULTS.md): 기존 평가와 겹치지 않는 새 입력 768개, 수렴·대조 검산 포함 857회 추가 물리 호출을 완료했습니다. 원래 앙상블은 불확실성을 과소평가했고 별도 calibration/verification으로 구간을 보정했습니다. 41개 수렴 표본 중 31개만 사전 정밀 기준을 통과했습니다. 초파리 구조의 일반적인 우위나 독립 TCAD/실측 검증을 주장하지 않습니다.
+
 모델은 공식 초파리 배선을 고정한 방향 그래프 신경망입니다. 생물학적 발화/스파이크 시뮬레이터가 아닙니다. 같은 평가 예산에서 재배선 그래프/MLP/Sobol/TPE/일반 coarse-refine과 비교하며, 실제 compact engine을 매번 호출합니다. 독립 정공 retention과 완전한 FN/DT/PF/TAT 분해는 원본 API에 없어 null/미제공으로 표시합니다.
 
 ## Windows PowerShell 설치
 
-Python 3.10 이상과 **Node.js 20 이상**을 사용합니다. Node는 기존 JavaScript 물리 엔진 실행에 필요하며 npm install은 필요 없습니다. 코드가 GitHub에 있는 경우:
+Python 3.10 이상과 **Node.js 22.13 이상**을 사용합니다. Node는 기존 JavaScript 물리 엔진 실행에 필요하며 npm install은 필요 없습니다. 코드가 GitHub에 있는 경우:
 
 ```powershell
 git clone https://github.com/eljja/fly.git
@@ -51,6 +53,30 @@ node --version
 ```
 
 GPU 탐지는 `doctor`, model.device=`auto`로 실행하며 CUDA가 없으면 CPU로 동작합니다. 이 원격 세션은 4 vCPU/16 GiB RAM이고 GPU가 없어 CUDA/Windows의 실제 속도는 검증하지 않았습니다. 제시된 Windows GPU 8–16 GB/RAM 64 GB보다 작은 CPU 환경에서 실행합니다.
+
+## 고정 모델·수치·불확실성 검증
+
+완료된 `runs/physics_unique64`가 필요합니다. 공식 feather를 다시 다운로드하지 않습니다. 원래 계산식과 모델은 보존하고 `validation/` 및 별도 scripts에서 검증합니다. 원래 Python/Node 설치에 pyarrow와 matplotlib도 필요합니다(`requirements.txt`에 포함).
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+.\.venv\Scripts\python.exe scripts/Validate-Physics.py --config configs/validation_unique64.json
+.\.venv\Scripts\python.exe scripts/Calibrate-Uncertainty.py --config configs/calibration_unique64.json
+.\.venv\Scripts\python.exe scripts/Validation-Report.py
+```
+
+첫 검증은 전역 256/국소 128개, 보정은 별도 192개와 추가 검증 192개입니다. 새 물리값을 얻기 전에 모든 고정 모델의 예측을 잠그고 학습에 재사용하지 않습니다. 시간 분할은 원본 API의 12/24/48단계만 사용합니다. `--stop-after 2`로 중단하고 같은 명령으로 이어할 수 있습니다. 완료 후 같은 명령을 실행하면 물리 호출 0회입니다. 모델/source/config가 바뀌면 기존 output에 이어하지 않습니다. 다른 머신으로 학습 run을 옮길 때는 `scripts/Relocate-Run.py --help`를 참고하고 새 output의 검증 설정으로 실행하세요.
+
+`runs/validation_unique64`와 `runs/calibration_unique64`에 설정·해시·예측 잠금·CSV/Parquet·압축 native JSON·수렴·반례·보정 결과를 저장합니다. `independent_reference_inputs.json`과 값이 비어 있는 CSV는 실제 TCAD/실측 대조에 필요한 입력입니다. 별도 보정은 원래 검색의 uncertainty 선택 식에 자동 적용하지 않습니다. 새 학습 모델에는 새 보정이 필요합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+node --test vendor/dtox_engineering/tests/ers-eot-objective.test.mjs vendor/dtox_engineering/tests/extreme-conditions.test.mjs
+.\.venv\Scripts\python.exe scripts/Package-Validation.py --destination ..
+```
+
+GitHub Actions는 Windows/Ubuntu에서 같은 Python/native 검사와 CPU smoke를 실행합니다. 원래 source bytes와 실제 graph/node/seed provenance를 검사하며, CI에서 대용량 공식 데이터는 내려받지 않습니다.
 
 ## 초기 비물리 pipeline smoke (물리 결과와 구분)
 

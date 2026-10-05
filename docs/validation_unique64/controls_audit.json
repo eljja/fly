@@ -1,0 +1,9 @@
+{
+  "adapter_direct_parity": true,
+  "zero_height_physical_alias_key": true,
+  "zero_height_null_effect": true,
+  "zero_height_identical_N": true,
+  "retention_temperature_monotonic": true,
+  "temperature_checks_fixed_other_project_fields": true,
+  "claim_level": "NATIVE_COMPACT_ENGINE_ONLY"
+}

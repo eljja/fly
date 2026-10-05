@@ -1,0 +1,16 @@
+{
+  "run": "runs/physics_unique64",
+  "output": "runs/validation_unique64",
+  "seed": 20261005,
+  "global_candidates": 256,
+  "local_candidates": 128,
+  "local_sigma": 0.08,
+  "exclude_runs": ["runs/physics_unique64", "runs/physics_pilot64", "runs/physics_smoke"],
+  "convergence_global": 16,
+  "convergence_local": 16,
+  "steps": [12, 24, 48],
+  "convergence_absolute_tolerance": {"pgm": 0.05, "ers": 0.05, "retention_e": 0.5, "memory_window": 0.1},
+  "expected_evaluation_seconds": 0.2,
+  "interval_z": 1.96,
+  "claim_level": "SAME_COMPACT_ENGINE_HELD_OUT_AND_NUMERICAL_VALIDATION"
+}

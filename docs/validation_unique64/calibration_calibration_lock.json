@@ -1,0 +1,6 @@
+{
+  "sha256": "cb017086430e656f38c82281beda020f1611857592b7e6f20f50693562cc1dec",
+  "before_verification_labels": true,
+  "calibration_calls": 192,
+  "target_marginal_coverage": 0.95
+}

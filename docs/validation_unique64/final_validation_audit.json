@@ -1,0 +1,20 @@
+{
+  "original_experiment_code_unchanged": true,
+  "original_oracle_unchanged": true,
+  "frozen_weights_unchanged": true,
+  "heldout_training_overlap": {
+    "discovery_prior": 0,
+    "calibration_prior": 0,
+    "verification_prior": 0,
+    "calibration_discovery": 0,
+    "verification_discovery": 0,
+    "calibration_verification": 0,
+    "calibration_controls": 0,
+    "verification_controls": 0
+  },
+  "total_new_discovery_calibration_verification_inputs": 768,
+  "native_checks": 17140,
+  "native_failures": 0,
+  "complete_validation_resume_new_calls": 0,
+  "independent_tcad_or_measurement": false
+}

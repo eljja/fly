@@ -1,0 +1,26 @@
+{
+  "file_sha256": "560e6b12c6c488ab08e591401a52b897a400a9e8619a21744df52327ee95ff4e",
+  "before_labels": true,
+  "models": 18,
+  "rows": 27648,
+  "model_hashes": {
+    "runs/physics_unique64/arms/graph_11/seed_19/flywire/final_model/model.npz": "d1c3918d16a1751a6c6a5b1eecdf3f0bc983ddd2b25fcd976b8e2565fdb4271e",
+    "runs/physics_unique64/arms/graph_11/seed_19/mlp/final_model/model.npz": "5dd919a0d37b5a1a123426b024b824b119b528ca72214dc524d0e0f34e5dcd0b",
+    "runs/physics_unique64/arms/graph_11/seed_19/rewired/final_model/model.npz": "ffb7e7b5aa212440c4f425f027f0989cbeb368febef7aaf6ce48240c47f9d228",
+    "runs/physics_unique64/arms/graph_11/seed_31/flywire/final_model/model.npz": "f7e2579aba862daed0585615b938100433f9dfc7ee3bae66671df83cf9078588",
+    "runs/physics_unique64/arms/graph_11/seed_31/mlp/final_model/model.npz": "43abf3090e57d6464ead72ee8d884ee36e6ca634f4b73f5a4d5a7bda8b8e38fc",
+    "runs/physics_unique64/arms/graph_11/seed_31/rewired/final_model/model.npz": "bc647a15ad1189881ca1f0b906e654f71b8be08d1c404648312137b213f4717d",
+    "runs/physics_unique64/arms/graph_11/seed_7/flywire/final_model/model.npz": "ded3cc1180dc705d27b63a3c92fdf99bd280eaa6a6e930b64c402eabacf21781",
+    "runs/physics_unique64/arms/graph_11/seed_7/mlp/final_model/model.npz": "187730f848670b6fa8b963bd16af8eaee899a1b0e834583532f8553d0df962a0",
+    "runs/physics_unique64/arms/graph_11/seed_7/rewired/final_model/model.npz": "eeec1f9cd053cf74dde15e09a38f01342481d4f69f3782a540b764111bd10f2d",
+    "runs/physics_unique64/arms/graph_29/seed_19/flywire/final_model/model.npz": "0418c16e145d54ff91f7c162158e9d9f04a1cd104a61a89c9544dd90226180e4",
+    "runs/physics_unique64/arms/graph_29/seed_19/mlp/final_model/model.npz": "5dd919a0d37b5a1a123426b024b824b119b528ca72214dc524d0e0f34e5dcd0b",
+    "runs/physics_unique64/arms/graph_29/seed_19/rewired/final_model/model.npz": "2cc12b55fca9501f98d61f222065be796c5b556b6d5202e39d0e8e2170cf0185",
+    "runs/physics_unique64/arms/graph_29/seed_31/flywire/final_model/model.npz": "f7cc4f0b9912e2a0bbb9f1dcce8d76ae80e3942dce6dea0b067746d60a33853e",
+    "runs/physics_unique64/arms/graph_29/seed_31/mlp/final_model/model.npz": "43abf3090e57d6464ead72ee8d884ee36e6ca634f4b73f5a4d5a7bda8b8e38fc",
+    "runs/physics_unique64/arms/graph_29/seed_31/rewired/final_model/model.npz": "0efbe5f065e592eaad83d61e1a7ae7df8c93ebc188999cc3c9c52f9ac2044129",
+    "runs/physics_unique64/arms/graph_29/seed_7/flywire/final_model/model.npz": "6d09e0bc80af0f2e6e12260c98050723642c498d1543d69d59f78790e039bac2",
+    "runs/physics_unique64/arms/graph_29/seed_7/mlp/final_model/model.npz": "187730f848670b6fa8b963bd16af8eaee899a1b0e834583532f8553d0df962a0",
+    "runs/physics_unique64/arms/graph_29/seed_7/rewired/final_model/model.npz": "9724cae4bd08e0110a2399e44d99b75bb39c97a4b5cc398b1172864d22b14671"
+  }
+}

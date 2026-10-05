@@ -1,0 +1,8 @@
+{
+  "total_candidates": 384,
+  "calibration_candidates": 192,
+  "verification_candidates": 192,
+  "calibration_verification_overlap": 0,
+  "prior_validation_overlap": 0,
+  "candidate_sha256": "4e10125a19f36b61eb611889c4c6beca8761812bccd74e05148b952397a2ec7d"
+}
