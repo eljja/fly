@@ -1,21 +1,11 @@
-# 초기 저장소와 실행 환경 감사
+# 저장소와 실행 환경 감사
 
-작업 시작 시 원격 `/workspace`에는 flash/DTOX 프로젝트 파일이나 데이터가 없었습니다. GitHub API로 `eljja/fly`에 접근할 수 있었고 저장소 크기는 0, branch 목록은 비어 있었습니다. `AGENTS.md` 조회는 "This repository is empty"로 반환했습니다. 기존 프로그램·계산식·데이터를 수정하거나 삭제하지 않았습니다. `/workspace/fly`를 새 프로젝트로 만들고 origin을 `https://github.com/eljja/fly.git`로 설정했습니다.
+작업 시작 시 `/workspace`와 `eljja/fly`는 비어 있었다. 기존 파일을 삭제하거나 덮어쓰지 않고 `/workspace/fly`에 독립 실험 모듈을 만들었다. 이후 연결된 사용자 저장소에서 `eljja/dtox_engineering`을 찾아 원본 ONOA/DTOX 엔진을 변경 없는 `vendor` 스냅샷으로 확보했다. 엔진 위치·원본 SHA·단위·입출력·어댑터 한계는 [ONOA_ADAPTER.md](ONOA_ADAPTER.md)에 기록했다. 원본 GitHub와 Sites 배포는 수정하지 않았다.
 
-## 현재 확인할 수 없는 실제 계산기 정보
+원격은 Linux Xeon Platinum 8573C, CPU quota 4 vCPU, cgroup RAM 16 GiB, NVIDIA GPU 없음이다. 사용자 Windows RAM 64 GB/GPU VRAM 8–16 GB와 다른 환경이다. PyTorch CPU, pyarrow, Optuna를 설치하여 공식 feather 파싱/TPE/CPU 학습/재개를 실제 검증했다. GPU/CUDA OOM fallback과 Windows OS에서의 실행은 직접 검증하지 않았다.
 
-기존 계산기의 파일/함수, 입력/출력, N 농도 정의/상한, 층 순서, trap 정의, radius 기준, pulse 조건, retention 평가 조건, solver, scoring 및 평가 속도는 제공되지 않았습니다. fixture의 수치/단위는 이를 대체하지 않습니다. 실제 파일이 없으므로 기존 함수의 위치를 꾸며서 보고하지 않습니다.
+공식 Zenodo connections 파일은 852,022,274 bytes, 16,847,997행이며 공식 MD5와 SHA-256을 검증했다. synapses 파일은 받지 않았다. 출처는 [FLYWIRE_SOURCE.json](FLYWIRE_SOURCE.json)에 저장했다. connected 256-node graph 두 개와 degree-preserving rewired 대조를 사용한다.
 
-연결할 지점은 `user_flash_adapter.example.py`의 `FlashAdapter.describe`, `FlashAdapter.validate`, `FlashAdapter.evaluate`입니다. 필요한 입력은 [ORACLE_CONTRACT.md](ORACLE_CONTRACT.md)에 명시되어 있습니다. transport 식은 어댑터 밖의 기존 compact model/TCAD에 유지합니다.
+초기 합성 그래프/비물리 평가 smoke와 공식 그래프/비물리 평가 smoke는 각각 historical 결과로 보존한다. 그 결과를 물리 성능 증거로 사용하지 않는다. 현재 공식 그래프와 원본 v6 물리 엔진의 별도 실험을 실행하며, 결과는 완료된 run의 manifest/CSV/report와 원시 중간값에 기록한다.
 
-## 이 원격 세션의 실제 환경
-
-Linux, Intel Xeon Platinum 8573C 기반, CPU 처리 한도 4 vCPU, cgroup RAM 한도 16 GiB. NVIDIA GPU와 PyTorch CUDA는 확인되지 않았습니다. 사용자가 제시한 Windows RAM 64 GB / GPU VRAM 8–16 GB는 실행 대상 사양이며 이 원격 환경의 사양과 다릅니다.
-
-설치되어 있던 NumPy/SciPy/Pandas를 사용해 CPU 실행했습니다. PyTorch/pyarrow/Optuna가 없어서 CUDA, 실제 feather 파싱, TPE 실행은 이 환경에서 검증하지 못했습니다. 권한이 필요한 네트워크 명령에서 대기가 발생했으므로 그 단계를 중단하고 네트워크 없는 구현/실험을 완료했습니다. 공식 FlyWire 파일은 아직 내려받지 않았습니다. 공식 파일을 사용한 비교 또는 실제 flash 계산 결과가 있는 것으로 보고하면 안 됩니다.
-
-## 검증 범위
-
-256노드 합성 그래프 두 개, 학습 seed 두 개, 선택기 다섯 종, 12회 예산의 20개 실행을 완료했습니다. 공통 초기점 재사용 정책을 적용한 탐색 실제 호출은 132회입니다. 설명용 호출은 별도 집계했습니다. NumPy 학습과 중단 재개는 실제 테스트했습니다. Windows PowerShell 명령은 작성했으나 Windows OS나 GPU 하드웨어에서 직접 실행하지 않았습니다.
-
-Optuna TPE는 구현되어 있고 실제 연구 설정에서 필수 대조군으로 요청되며, 패키지가 없으면 실행을 거부합니다. 이 환경에서 TPE 자체의 재개 및 CUDA OOM 동작은 실행 검증되지 않았습니다. 공식 feather를 읽는 기능은 pyarrow와 실제 파일을 갖춘 환경에서 검증해야 합니다.
+의존성은 `requirements-validated-cpu.txt`, 실제 runtime 버전은 각 run manifest에 저장한다. 수치 역전파·프로파일·정수 ID·차수 보존·HV·NumPy/PyTorch·TPE/중단 재개와 원본 엔진/어댑터 parity를 검사했다. 원본 ERS/EOT/extreme-condition tests도 통과했다. 정확한 기존 coarse/refine 예산 API와 독립 hole retention/전체 current decomposition의 한계는 어댑터 문서에 명시한다.

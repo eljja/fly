@@ -1,12 +1,12 @@
 # FlyFlash: FlyWire를 이용한 flash 후보 선택 실험
 
-빈 저장소에서 시작한 독립 연구 모듈입니다. **기존 flash/DTOX 계산기는 이 저장소에 없습니다.** FN/DT/PF/TAT 식을 대신 만들어 정답으로 취급하지 않습니다. 실제 연구는 외부 compact model 또는 TCAD 계산기를 어댑터로 연결한 뒤 실행합니다.
+빈 저장소에서 시작한 독립 연구 모듈입니다. **공식 FlyWire connections 파일을 검증했고, 기존 `eljja/dtox_engineering`의 ONOA/DTOX v6 엔진을 수식 변경 없이 연결했습니다.** 원본 엔진은 `vendor/dtox_engineering`에 Git blob SHA가 검증된 스냅샷으로 보존합니다. [어댑터의 단위·조건·제약·제공 한계](docs/ONOA_ADAPTER.md)를 먼저 확인하세요.
 
-현재 실행 가능한 것은 CPU/GPU 후보 선택기, 대조군, 평가 예산 관리, 중단 재개, 후보별 설명 및 반례 실험입니다. 오프라인 smoke run은 명시적인 **비물리 테스트 평가기와 합성 그래프**를 사용합니다. [실제로 실행한 결과](docs/SMOKE_RESULTS.md)를 확인하세요.
+모델은 공식 초파리 배선을 고정한 방향 그래프 신경망입니다. 생물학적 발화/스파이크 시뮬레이터가 아닙니다. 같은 평가 예산에서 재배선 그래프/MLP/Sobol/TPE/일반 coarse-refine과 비교하며, 실제 compact engine을 매번 호출합니다. 독립 정공 retention과 완전한 FN/DT/PF/TAT 분해는 원본 API에 없어 null/미제공으로 표시합니다.
 
 ## Windows PowerShell 설치
 
-Python 3.10 이상을 사용합니다. 코드가 GitHub에 있는 경우:
+Python 3.10 이상과 **Node.js 20 이상**을 사용합니다. Node는 기존 JavaScript 물리 엔진 실행에 필요하며 npm install은 필요 없습니다. 코드가 GitHub에 있는 경우:
 
 ```powershell
 git clone https://github.com/eljja/fly.git
@@ -27,7 +27,33 @@ CUDA를 사용하려면 [PyTorch 공식 설치 선택기](https://pytorch.org/ge
 
 기본 256노드·작은 채널 수는 제시된 Windows RAM 64 GB / GPU VRAM 8–16 GB에서 시작하기 위한 설정입니다. 실제 실행 속도와 메모리는 계산기에 따라 달라집니다. 전체 초파리 뇌 시뮬레이션을 수행하지 않습니다.
 
-## 실제로 수행한 smoke run
+## 공식 그래프 + 기존 물리 엔진 실행
+
+```powershell
+node --version
+.\.venv\Scripts\python.exe -m flyflash download --directory data
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_smoke.json --connections data/proofread_connections_783.feather
+.\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_smoke
+.\.venv\Scripts\python.exe -m flyflash visualize --run runs/physics_smoke
+.\.venv\Scripts\python.exe -m flyflash report --run runs/physics_smoke
+```
+
+이 설정은 공식 부분 그래프 2개 × 학습 seed 3개 × 6종 × 24회, 총 864회 논리 평가/600회 새 계산기 호출입니다. 설명 호출은 최대 36회 별도입니다. 최초 실행은 그래프 전처리와 엔진 기동을 포함합니다. 네트워크가 없으면 `--connections "D:\datasets\proofread_connections_783.feather"`를 사용하세요.
+
+```powershell
+# 최초 실행에서 각 arm을 12회에 중단한 뒤 재개
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_smoke.json --connections data/proofread_connections_783.feather --stop-after 12
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_smoke.json --connections data/proofread_connections_783.feather --resume
+# 더 큰 연구 설정: 새 output, 5 seeds / 3 graphs / 128 calls per arm
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_research.json --connections data/proofread_connections_783.feather
+.\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_research
+.\.venv\Scripts\python.exe -m flyflash report --run runs/physics_research
+```
+
+GPU 탐지는 `doctor`, model.device=`auto`로 실행하며 CUDA가 없으면 CPU로 동작합니다. 이 원격 세션은 4 vCPU/16 GiB RAM이고 GPU가 없어 CUDA/Windows의 실제 속도는 검증하지 않았습니다. 제시된 Windows GPU 8–16 GB/RAM 64 GB보다 작은 CPU 환경에서 실행합니다.
+
+## 초기 비물리 pipeline smoke (물리 결과와 구분)
+
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS = "1"
@@ -68,6 +94,26 @@ $env:OMP_NUM_THREADS = "1"
 
 ## 실제 물리 엔진 연결 및 연구 run
 
+공식 그래프에서 선택기와 TPE/PyTorch까지 먼저 확인하는 명령은 다음과 같습니다. 이 설정의 평가 함수는 비물리 함수이며 FN/DT/PF/TAT를 계산하지 않습니다. 합성 그래프 smoke보다 먼저 공식 데이터로 시작하려면 이 경로를 사용하세요.
+
+```powershell
+.\.venv\Scripts\python.exe -m flyflash download --directory data
+.\.venv\Scripts\python.exe -m flyflash run --config configs/official_graph_smoke.json --connections data/proofread_connections_783.feather
+.\.venv\Scripts\python.exe -m flyflash explain --run runs/official_graph_smoke
+.\.venv\Scripts\python.exe -m flyflash visualize --run runs/official_graph_smoke
+.\.venv\Scripts\python.exe -m flyflash report --run runs/official_graph_smoke
+```
+
+모델 없이 부분 그래프만 추출할 수도 있습니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m flyflash prepare-graph --connections data/proofread_connections_783.feather --output data/graph256_seed11 --nodes 256 --seed 11
+```
+
+공식 데이터 라이선스는 CC BY 4.0이며 출처는 FlyWire Consortium, *FlyWire Whole-brain Connectome Connectivity Data*, DOI 10.5281/zenodo.10676866입니다. 파생 그래프에도 출처와 전처리 규칙을 보존합니다.
+
+다른 compact model/TCAD를 연결할 때만 다음 과정을 사용합니다. 기본 ONOA 엔진에는 필요하지 않습니다.
+
 1. `user_flash_adapter.example.py`를 `user_flash_adapter.py`로 복사합니다.
 2. `describe`, `validate`, `evaluate`에서 기존 엔진을 호출합니다. [정확한 계약과 단위](docs/ORACLE_CONTRACT.md)를 따릅니다.
 3. 실제 계산기의 허용 변수, N 농도 단위/상한, 프로파일 방향, trap 정의, 반경, PGM/ERS 펄스, retention 시간/온도, 평가 지표와 목표를 schema에 기입합니다.
@@ -85,6 +131,22 @@ Copy-Item configs/research.example.json configs/research.json
 
 설정의 `expected_evaluation_seconds`가 있으면 실행 전에 예상 호출 수·시간을 출력합니다. 값이 없으면 추정 불가를 명시하고 공통 초기점에서 측정한 평가 속도로 남은 시간을 추정합니다. 이 시간은 물리 엔진 호출만 포함하며 모델 학습 시간을 포함하지 않습니다.
 
+## 64회 확장 실험
+
+`configs/physics_pilot64.json`은 seed 3개/graph 2개/6종/arm별 64회, initial16회로 총 2,304회 논리 평가/1,776회 새 물리 호출입니다. 최신 실행·재개·전체 후보 해석 명령은 다음과 같습니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_pilot64.json --connections data/proofread_connections_783.feather
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_pilot64.json --resume
+.\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_pilot64
+.\.venv\Scripts\python.exe scripts/Explain-Candidates.py --run runs/physics_pilot64 --paths
+.\.venv\Scripts\python.exe -m flyflash visualize --run runs/physics_pilot64
+.\.venv\Scripts\python.exe scripts/Physics-Report.py --run runs/physics_pilot64
+.\.venv\Scripts\python.exe -m flyflash report --run runs/physics_pilot64
+```
+
+모든 run은 코드 SHA를 고정합니다. 과거 fixture/24회 smoke의 당시 코드는 현재 코드와 달라 재개 시 거부될 수 있습니다. 보존된 source snapshot 또는 당시 commit으로 실행하거나 새 output을 사용하세요.
+
 ## 구조와 비교 기준
 
 - `flyflash/oracle.py`: 기존 물리 엔진 계약, 유효성 검사, 단위와 개별 성능 출력.
@@ -92,12 +154,12 @@ Copy-Item configs/research.example.json configs/research.json
 - `flyflash/graph.py`: 방향 그래프, 연결된 256–512노드 유도 부분 그래프, `log1p(syn_count)` 정규화, 정확한 노드별 입·출력 차수 보존 대조군.
 - `flyflash/models.py`: 입력 투영 → 고정 방향 배선에서 2–3회 전달 → 평균 풀링 → 다중 지표 회귀, bootstrap/학습 시드 ensemble 불확실성. NumPy 역전파 및 선택적 PyTorch/CUDA.
 - `flyflash/search.py`: Sobol, 우수점 주변 변이, DTOX 프로파일 변이, 불확실성 기반 후보 선택, 평가/재학습, 동일 예산 대조군.
-- `flyflash/explain.py`: PGM/ERS/전자 retention/정공 retention별 IG, 입력 변화·상호작용, 뉴런/연결 활성, 경로 차단, 무작위 차단 대조, 별도 예산의 엔진 변화 대조.
+- `flyflash/explain.py`: 사용 가능한 PGM/ERS/전자 retention별 IG; 미제공 정공 retention 표시, 입력 변화·상호작용, 뉴런/연결 활성, 경로 차단, 무작위 차단 대조, 별도 예산의 엔진 변화 대조.
 - `flyflash/metrics.py`: 고정 reference/scale의 정확한 Pareto hypervolume.
 
 MLP는 그래프 모델과 비슷한 학습 파라미터 수로 맞춥니다. 무작위 그래프는 노드별 입·출력 차수와 연결 수, 시냅스 수의 전체 분포를 보존하지만 노드별 가중 강도는 보존하지 않습니다. 시냅스 수나 뉴런 활성은 flash 물리량으로 해석하지 않습니다.
 
-대조군은 MLP/재배선 그래프/새로 작성한 일반 coarse-refine/Sobol/Optuna TPE입니다. 기존 coarse-refine 엔진은 제공되지 않았으므로 재현했다고 주장하지 않습니다. smoke 설정에는 Optuna가 없어 TPE가 **명시적으로 포함되지 않습니다**. 실제 연구 설정에는 TPE를 포함하며, 미설치이면 실패하고 조용히 생략하지 않습니다.
+대조군은 MLP/재배선 그래프/새로 작성한 일반 coarse-refine/Sobol/Optuna TPE입니다. 원본 coarse/refine의 공개 API는 다른 설계 공간과 내부 평가를 사용하여 동일 budget으로 연결할 수 없습니다. 필요한 callback/iterator와 파일/함수 위치는 [ONOA_ADAPTER.md](docs/ONOA_ADAPTER.md)에 명시했습니다. 재현했다고 주장하지 않습니다. 최소 오프라인 `smoke.json`에는 TPE가 포함되지 않습니다. `official_graph_smoke.json` 및 실제 연구 설정에는 TPE를 포함하며, 미설치이면 실패하고 조용히 생략하지 않습니다.
 
 공통 초기점은 seed별로 실제 계산 한 번만 수행하고 모든 비교 실행의 예산에 동일하게 청구합니다. 이후 중복 후보는 각 실행 내에서 제거합니다. 초기점·오류 호출·실제 호출·설명 호출을 분리 기록합니다. 검증 오차는 평가 **이전** 예측으로 계산하며 학습에 쓴 결과를 새 검증 데이터라고 재평가하지 않습니다.
 
@@ -107,6 +169,15 @@ MLP는 그래프 모델과 비슷한 학습 파라미터 수로 맞춥니다. �
 
 manifest에 실험 소스 파일의 SHA-256과 패키지 버전도 저장합니다. 설정·어댑터·선언된 엔진 파일·실험 소스가 바뀌면 재개를 거부합니다. 변경한 코드로 새 실험을 시작하려면 output을 새 폴더로 지정하세요.
 
+모든 평가 후보의 최종 모델 기여도·변수 변경·상호작용과 연결/경로 차단을 추가로 저장하려면:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/Explain-Candidates.py --run runs/physics_smoke --paths
+.\.venv\Scripts\python.exe scripts/Physics-Report.py --run runs/physics_smoke
+```
+
+`candidate_explanations`의 전체 후보 설명은 학습 후 모델의 내부 연관이며 검증 점수가 아닙니다. 추가 계산기 호출은 0회입니다. `explain`의 별도 예산은 arm별 최고 후보 주변의 실제 물리 개입에 사용합니다. 개별 후보의 원본 중간값은 모든 evaluation JSON에 저장됩니다.
+
 설명 결과는 `interpretation/variable_performance_map.csv`, `network_path_map.csv`, `physical_mechanism_map.csv`, `counterexamples.csv`, `explanation_stability.csv`입니다. 경로를 차단해도 예측 변화가 임계값 이하면 `important_in_model=false`로 저장합니다. IG는 모델의 연관이고, 실제 엔진 변화 검증과 독립 TCAD/실측 검증은 다른 증거 수준입니다. 엔진이 제공하지 않는 전계·장벽·trap 점유율 등을 임의 계산으로 채우지 않습니다.
 
 ## 검증 및 연구 근거
@@ -115,4 +186,4 @@ manifest에 실험 소스 파일의 SHA-256과 패키지 버전도 저장합니�
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-수치 미분과 역전파의 일치, 실제 학습, 체크포인트, 방향성, 1 Å 경계, 차수 보존, 알려진 hypervolume, 중단 재개 시 후보/예측/모델의 동일성을 검사합니다. [물리 모델과 논문/TCAD 역할](docs/MODEL_STRATEGY.md), [초기 저장소 감사와 남은 연결 지점](docs/REPOSITORY_AUDIT.md)을 참고하세요.
+수치 미분과 역전파의 일치, 실제 학습, 체크포인트, 방향성, 1 Å 경계, 차수 보존, 알려진 hypervolume, feather 정수 ID 보존, NumPy/PyTorch CPU 학습의 일치, TPE 중단 재개까지 검사합니다. [물리 모델과 논문/TCAD 역할](docs/MODEL_STRATEGY.md), [초기 저장소 감사와 남은 연결 지점](docs/REPOSITORY_AUDIT.md), [물리 입력 목록](docs/PHYSICS_INPUTS_REQUIRED.json)을 참고하세요.

@@ -1,6 +1,6 @@
 # 기존 정답 엔진 연결 계약
 
-이 저장소에는 기존 DTOX 식이 없습니다. `user_flash_adapter.example.py:FlashAdapter.describe/validate/evaluate`가 연결 지점입니다. 내부 GUI 상태를 직접 조작하기보다 계산 함수 또는 명시적인 CLI를 호출하세요. 외부 실행 파일은 입력/출력 JSON 파일을 사용하는 subprocess 어댑터로 연결할 수 있습니다.
+현재 `vendor/dtox_engineering`에 원본 ONOA/DTOX 엔진의 변경 없는 스냅샷이 있습니다. 기본 연결은 `flyflash/onoa_oracle.py`이며 [엔진별 단위와 한계](ONOA_ADAPTER.md)를 참고하세요. 다른 계산기의 `user_flash_adapter.example.py:FlashAdapter.describe/validate/evaluate`가 연결 지점입니다. 내부 GUI 상태를 직접 조작하기보다 계산 함수 또는 명시적인 CLI를 호출하세요. 외부 실행 파일은 입력/출력 JSON 파일을 사용하는 subprocess 어댑터로 연결할 수 있습니다.
 
 ## describe() -> dict
 
@@ -8,7 +8,7 @@
 
 `variables`는 엔진이 허용하는 값만 포함합니다. 각 항목은 `name`, `bounds: [min,max]`, `unit`, `meaning`, 선택적 양자화 `step`입니다. trap이 농도인지 에너지인지 점유율인지 반드시 구별합니다. 원통형 반경은 channel 표면 반경 등 기준 면을 명시합니다. 두께 단위와 층 순서, 적층 방향도 고정합니다. 테스트 fixture의 범위/단위를 실제 물성으로 가져오지 마세요.
 
-`metrics`에는 정확히 별도 `pgm`, `ers`, `retention_e`, `retention_h`, `memory_window`를 포함합니다. 각각 `unit`, `meaning`, `direction: max|min`, `reference`, `scale > 0`, `target`을 설정합니다. 어떤 pulse 후의 ΔVt인지, 어떤 retention 시간의 잔류 전하율인지, leakage 전류인지 등을 구체적으로 정의합니다. 부호만 보고 PGM/ERS의 유리한 방향을 추정하지 않습니다. 엔진의 원시 값을 필요하면 명시적인 변환 이름·단위와 함께 어댑터에서 반환합니다.
+`metrics`에는 정확히 별도 `pgm`, `ers`, `retention_e`, `retention_h`, `memory_window`를 포함합니다. 제공하지 않는 지표는 `available:false`, `reason`을 선언하고 결과에서 null로 남기며 학습/HV/목표에서 제외합니다. 각각 `unit`, `meaning`, `direction: max|min`, `reference`, `scale > 0`, `target`을 설정합니다. 어떤 pulse 후의 ΔVt인지, 어떤 retention 시간의 잔류 전하율인지, leakage 전류인지 등을 구체적으로 정의합니다. 부호만 보고 PGM/ERS의 유리한 방향을 추정하지 않습니다. 엔진의 원시 값을 필요하면 명시적인 변환 이름·단위와 함께 어댑터에서 반환합니다.
 
 `fixed_conditions`에는 PGM/ERS voltage 및 pulse 길이, retention 시간 및 온도, 초기 전하/점유율, 재료·전극 work function, 엔진 solver tolerance 등 실제 평가 조건을 저장합니다. 입력단에도 이 조건을 그대로 전달하므로 run마다 바뀌지 않아야 합니다. 물성/조건 근거와 검증 범위를 schema의 추가 필드로 기록하세요.
 
@@ -26,7 +26,7 @@
 
 ## evaluate(candidate, profile, conditions) -> dict
 
-변경하지 않은 물리 엔진을 호출하고 `metrics`, `violations`, `intermediates`를 반환합니다. metrics 키 집합은 describe의 집합과 동일하며 모든 값은 유한한 실수입니다. 계산 실패는 오류 결과로 남고 탐색 예산을 소모합니다. 위반 결과는 유효 최고 후보/Pareto 집합에서 제외합니다.
+변경하지 않은 물리 엔진을 호출하고 `metrics`, `violations`, `intermediates`를 반환합니다. metrics 키 집합은 describe의 집합과 동일하며 사용 가능한 값은 유한한 실수이고 제공되지 않는 값은 null입니다. 계산 실패는 오류 결과로 남고 탐색 예산을 소모합니다. hard 위반은 최고 후보/Pareto에서 제외합니다. 명시적으로 `hard:false`인 개발 요구는 보존하며 readiness 조건 결과를 별도로 보고합니다.
 
 `intermediates`는 `pgm`, `ers`, `retention_e`, `retention_h`별 dictionary입니다. 지원 키는 위치별 `position_field`, `position_barrier`, `voltage_partition`, `trap_occupancy`, `charge_centroid`, `FN`, `DT`, `PF`, `TAT`입니다. 예:
 
@@ -40,6 +40,6 @@
 
 지표별 utility는 max의 경우 `(value-reference)/scale`, min의 경우 `(reference-value)/scale`입니다. reference와 scale은 **실험 전 고정**합니다. 단순 평균 utility는 최고 후보의 선정 규칙이며 각 지표 원시값도 보존합니다. 후보 선택은 Dirichlet 가중 utility와 ensemble 표준편차 보너스를 합합니다. 불확실성 calibration을 보장하지 않습니다.
 
-Pareto hypervolume은 utility 공간의 고정 원점에서 계산한 정확한 합집합 부피입니다. 모든 차원에서 reference보다 좋아진 점만 양의 부피를 갖습니다. 결과에 따라 reference를 바꾸지 않습니다. PGM/ERS와 window는 상관될 수 있으므로 5차원 HV만으로 독립된 다섯 효과라고 해석하지 마세요. target_count는 위반 없이 **모든** 목표를 동시에 만족한 실제 평가점 수입니다.
+Pareto hypervolume은 utility 공간의 고정 원점에서 계산한 정확한 합집합 부피입니다. 모든 차원에서 reference보다 좋아진 점만 양의 부피를 갖습니다. 결과에 따라 reference를 바꾸지 않습니다. PGM/ERS와 window는 상관될 수 있으므로 HV만으로 독립된 다섯 효과라고 해석하지 마세요. target_count는 hard 위반 없이 사용 가능한 모든 목표를 동시에 만족한 실제 평가점 수입니다. `target_count_material_ready`는 soft 개발 요구도 없는 목표 만족 점 수입니다.
 
 이 모듈에서 중간값 변화는 가능한 동일 단위·동일 위치 배열에만 계산합니다. 모델의 IG/경로는 모델 내부 연관이고, 변수를 바꿔 실제 엔진 출력이 변한 것은 엔진에서 확인한 관계입니다. 별도 TCAD/실측을 수행하지 않았다면 독립 검증으로 표현하지 않습니다.

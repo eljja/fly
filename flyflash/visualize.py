@@ -13,8 +13,10 @@ def visualize(root):
     import matplotlib.pyplot as plt
     root = Path(root)
     schema = read_json(root / "oracle_schema.json")
-    test = not read_json(root / "manifest.json")["comparison_claim_allowed"]
-    prefix = "SYNTHETIC TEST: " if test else ""
+    manifest = read_json(root / "manifest.json")
+    test = not manifest["comparison_claim_allowed"]
+    prefix = ("NONPHYSICAL ORACLE TEST: " if test and not manifest["config"].get("synthetic_graph")
+              else "SYNTHETIC TEST: " if test else "")
     out = root / "interpretation"
     variables = pd.read_csv(out / "variable_performance_map.csv")
     variables["normalized_IG"] = variables.apply(lambda r: r.IG / schema["metrics"][r.phase]["scale"], axis=1)
@@ -58,7 +60,7 @@ def visualize(root):
     ax.axis("off")
     labels = ["Input changes\nN peak / other variables",
               f"Engine intermediates\n{available} available comparisons" if available else "Engine intermediates\nUNAVAILABLE: no inferred field/barrier/trap",
-              "Oracle output changes\nPGM / ERS / retention e,h",
+              "Oracle output changes\n" + " / ".join(k for k, v in schema["metrics"].items() if v.get("available", True)),
               "Independent TCAD / measurements\nNOT PERFORMED"]
     for i, label in enumerate(labels):
         ax.text(i / 3, .5, label, ha="center", va="center", fontsize=9,

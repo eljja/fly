@@ -1,0 +1,29 @@
+{
+  "oracle": "flyflash.fixture_oracle:create",
+  "output": "runs/official_graph_smoke",
+  "allow_test_fixture": true,
+  "synthetic_graph": false,
+  "require_official_checksum": true,
+  "graph_nodes": 256,
+  "graph_seeds": [11, 29],
+  "seeds": [7, 19, 31],
+  "methods": ["flywire", "rewired", "mlp", "coarse_refine", "sobol", "tpe"],
+  "initial": 8,
+  "budget": 24,
+  "pool_size": 128,
+  "mutation_sigma": 0.12,
+  "uncertainty_beta": 0.6,
+  "interpretation_budget": 36,
+  "ablation_tolerance": 0.0001,
+  "expected_evaluation_seconds": 0.001,
+  "model": {
+    "backend": "auto",
+    "device": "cpu",
+    "width": 4,
+    "message_steps": 2,
+    "ensemble": 2,
+    "epochs": 24,
+    "batch_size": 16,
+    "learning_rate": 0.005
+  }
+}

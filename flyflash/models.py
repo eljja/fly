@@ -127,7 +127,8 @@ class Net:
                   for k, v in self.params.items()}
         coo = self.adjacency.tocoo()
         a = torch.sparse_coo_tensor(np.array([coo.row, coo.col]), coo.data,
-                                   coo.shape, device=device, dtype=torch.float64).coalesce()
+                                   coo.shape, device=device, dtype=torch.float64,
+                                   check_invariants=True).coalesce()
         tx, ty = torch.tensor(x, dtype=torch.float64, device=device), torch.tensor(y, dtype=torch.float64, device=device)
         optimizer = torch.optim.Adam(list(params.values()), lr=lr)
         rng = np.random.default_rng(seed)

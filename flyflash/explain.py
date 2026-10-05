@@ -30,7 +30,9 @@ def integrated_gradients(model, x, baseline, output, steps):
 def perturb(oracle, candidate, index, delta):
     u = oracle.space.encode(candidate)
     u[index] = np.clip(u[index] + delta, 0, 1)
-    c = oracle.space.decode(u)
+    decoded = oracle.space.decode(u)
+    c = dict(candidate)
+    c[oracle.space.names[index]] = decoded[oracle.space.names[index]]
     _, violations = oracle.validate(c)
     return c, oracle.space.encode(c), violations
 
@@ -57,7 +59,10 @@ def interactions(model, oracle, candidate, output, indices, delta):
         ci, ui, vi = perturb(oracle, candidate, i, delta)
         cj, uj, vj = perturb(oracle, candidate, j, delta)
         both = x.copy(); both[i], both[j] = ui[i], uj[j]
-        cb = oracle.space.decode(both)
+        decoded = oracle.space.decode(both)
+        cb = dict(candidate)
+        for jx in [i, j]:
+            cb[oracle.space.names[jx]] = decoded[oracle.space.names[jx]]
         _, vb = oracle.validate(cb)
         valid = not (vi or vj or vb)
         effect = None
@@ -177,6 +182,8 @@ def intermediate_changes(before, after, phase):
         if available:
             if av.get("unit") != bv.get("unit"):
                 row["reason"] = "units changed; values not compared"
+            elif any(fingerprint(av.get(axis)) != fingerprint(bv.get(axis)) for axis in ["z_angstrom", "position", "time_s", "axes"]):
+                row["reason"] = "position/time axes changed; raw values retained without subtracting different locations"
             else:
                 aa = av.get("value", av.get("values"))
                 bb = bv.get("value", bv.get("values"))
@@ -253,7 +260,7 @@ def explain(root, ig_steps=64, physical_budget=None):
         provenance = read_json(graph_dir / "provenance.json")
         a = sparse.load_npz(graph_dir / "adjacency.npz")
         model_info = read_json(adir / "final_model" / "model.json")
-        model = Ensemble(len(oracle.space.names), len(oracle.schema["metrics"]), a,
+        model = Ensemble(len(oracle.space.names), len(oracle.metric_names), a,
                          config["model"], model_info["seed"], method == "mlp").load(adir / "final_model")
         records = read_records(adir)
         best = max(successful(records), key=lambda r: oracle.utility(r["metrics"]).mean())
@@ -261,9 +268,9 @@ def explain(root, ig_steps=64, physical_budget=None):
         output_dir.mkdir(parents=True, exist_ok=True)
         write_json(output_dir / "candidate.json", best)
         x = oracle.space.encode(best["candidate"])
-        phase_reports = {}
-        for phase in PHASES:
-            k = list(oracle.schema["metrics"]).index(phase)
+        phase_reports = {p: {"available": False, "reason": oracle.schema["metrics"][p].get("reason", "not supplied by engine")} for p in PHASES if p not in oracle.metric_names}
+        for phase in [p for p in PHASES if p in oracle.metric_names]:
+            k = oracle.metric_names.index(phase)
             spec = oracle.schema["metrics"][phase]
             ig, residual = integrated_gradients(model, x, baseline, k, ig_steps)
             pig, pres = integrated_gradients(model, oracle.space.encode(probe["candidate"]), baseline, k, ig_steps)
@@ -306,8 +313,8 @@ def explain(root, ig_steps=64, physical_budget=None):
         # model explanations remain explicitly surrogate-only without new calls.
         if method == "flywire":
             aggregate = np.zeros(len(x))
-            for phase in PHASES:
-                k = list(oracle.schema["metrics"]).index(phase)
+            for phase in [p for p in PHASES if p in oracle.metric_names]:
+                k = oracle.metric_names.index(phase)
                 ig, _ = integrated_gradients(model, x, baseline, k, ig_steps)
                 aggregate += np.abs(ig) / oracle.schema["metrics"][phase]["scale"]
             top = np.argsort(aggregate)[-2:][::-1]
@@ -324,8 +331,8 @@ def explain(root, ig_steps=64, physical_budget=None):
                         continue
                     actual, source = physics(c)
                     predicted = model.predict(np.array([x, u]))[0]
-                    for phase in PHASES:
-                        k = list(oracle.schema["metrics"]).index(phase)
+                    for phase in [p for p in PHASES if p in oracle.metric_names]:
+                        k = oracle.metric_names.index(phase)
                         pdiff = float(predicted[1, k] - predicted[0, k])
                         actual_delta = float(actual["metrics"][phase] - best["metrics"][phase]) if actual and actual["status"] == "ok" else None
                         evidence = "NONPHYSICAL_TEST_ONLY" if oracle.schema["evidence_level"] == "NONPHYSICAL_TEST_ONLY" else "ORACLE_VERIFIED_CHANGE" if actual_delta is not None else "MODEL_ASSOCIATION_ONLY"
@@ -351,7 +358,7 @@ def explain(root, ig_steps=64, physical_budget=None):
         print(f"Explained {method} seed={seed} graph={gs}; interpretation calls {used}/{budget}", flush=True)
     stable_rows = []
     for method in ["flywire", "rewired", "mlp"]:
-        for phase in PHASES:
+        for phase in [p for p in PHASES if p in oracle.metric_names]:
             entries = [r for r in stability if r["method"] == method and r["phase"] == phase]
             for left, right in itertools.combinations(entries, 2):
                 aa, bb = np.abs(left["ig"]), np.abs(right["ig"])

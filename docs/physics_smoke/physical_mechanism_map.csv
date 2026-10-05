@@ -1,0 +1,571 @@
+method,seed,graph_seed,phase,variable,sign,metric_delta,claim_level,intermediate,available,unit,max_abs_delta,reason
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.00010532774921279131,
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,pgm,dtox_nm,1,-1.4197999999999986,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.011877196935723672,
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.17361413856722407,
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,1.556155283971002e-15,
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,dtox_nm,1,0.03910000000000036,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.011877196935723672,
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,1.7924345410301967,
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,dtox_nm,1,-0.030699999999999505,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.00027145101644254765,
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,pgm,sio_box_nm,1,0.34720000000000084,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.014103048468535606,
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0008340938701563161,
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,2.4156968790866205e-15,
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,sio_box_nm,1,0.17970000000000041,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.014103048468535606,
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0008552084049224806,
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,3.7076163505925024,
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,sio_box_nm,1,1.7377000000000002,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,5.551115123125783e-17,
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.3303813587911426,
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.9373938105161397,
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,17.96765178251387,
+flywire,19,11,pgm,n_peak_pos,-1,-0.03429999999999822,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0008781453571225784,
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.00873695920604245,
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,1.4946790685885056e-16,
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.3303813587911426,
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.892756010015372,
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,-1,0.011499999999999844,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0008781453571225784,
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.022373097129893438,
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,-1,-0.7012,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,1.1102230246251565e-16,
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.33097902557140335,
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.8645758475350132,
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,12.365109619511799,
+flywire,19,11,pgm,n_peak_pos,1,-0.027699999999999392,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0009661938701577832,
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.024348005429112973,
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,1.590474462364422e-16,
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.33097902557140335,
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.8234055690809665,
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,ers,n_peak_pos,1,-0.03559999999999963,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0009661938701577832,
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.037715760305246704,
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,11,retention_e,n_peak_pos,1,0.8466999999999985,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.0,
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.0,
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.0,
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,0.0,
+flywire,31,11,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0,
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0,
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,0.0,
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.0,
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.0,
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0,
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.0,
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.0001072325726393375,
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,11,pgm,dtox_nm,1,-4.5806,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.00857839197550668,
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.19826751363935102,
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,5.599098329705277e-19,
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,11,ers,dtox_nm,1,0.0036999999999984823,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.00857839197550668,
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,2.97885603290878,
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,11,retention_e,dtox_nm,1,0.002899999999996794,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,4.440892098500626e-16,
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.42572007701722336,
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,1.2722128865814746,
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,14.774387820570013,
+flywire,7,11,pgm,n_peak_pos,1,0.13929999999999865,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.00018666279811305198,
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.00695747059008589,
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,2.797404578724722e-44,
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.42572007701722336,
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,1.2116313205537903,
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_peak_pos,1,0.013799999999999812,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.00018666279811305198,
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.023192153142190364,
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_peak_pos,1,0.20699999999999363,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,1.1102230246251565e-16,
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.03208333306597222,
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.12078658599974545,
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,1.5186062743159638,
+flywire,7,11,pgm,n_right,-1,-0.08480000000000132,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.00040452383310959905,
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0039568849236140125,
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,6.014611821415169e-44,
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.03208333306597222,
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.11503484380928342,
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,11,ers,n_right,-1,-0.007400000000000517,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.00040452383310959905,
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.02835491917881683,
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,11,retention_e,n_right,-1,0.45829999999999416,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.0002743816931216059,
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,alo_box_nm,1,0.16720000000000113,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.006990161023968405,
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0022246426223926363,
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,8.004713737454025e-14,
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,alo_box_nm,1,0.07340000000000035,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.006990161023968405,
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.003147155766920179,
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,3.5270205704330664,
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,alo_box_nm,1,0.8864000000000001,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.0001876562472402643,
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,sio_box_nm,-1,-0.2010000000000005,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.009802125269677053,
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0004574221254864952,
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,5.975628257677683e-14,
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,-1,-0.12870000000000026,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.009802125269677053,
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.000561078353878329,
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,2.469276681540805,
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,-1,-1.0503999999999998,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.00027438169312199445,
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,pgm,sio_box_nm,1,0.28999999999999915,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.014175510517019208,
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0006922443126784472,
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,4.852838082399672e-14,
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,sio_box_nm,1,0.19240000000000013,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.014175510517019208,
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0008324845160967778,
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,3.7053991920922016,
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,sio_box_nm,1,1.6963000000000008,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,3.3306690738754696e-16,
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.2875041748584124,
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.8252451272655641,
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,11.980624008114614,
+flywire,19,29,pgm,n_peak_pos,-1,-0.062000000000001165,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0007620662165145342,
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.015496674832098378,
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,2.5717749205590163e-15,
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.2875041748584124,
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.7859477402529187,
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,-1,0.02230000000000043,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0007620662165145342,
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.010640974518253188,
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,-1,-0.5457999999999998,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,1.1102230246251565e-16,
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.3026027158273368,
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.8716327465109508,
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,17.964195025132017,
+flywire,19,29,pgm,n_peak_pos,1,0.04469999999999885,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0008052994332531926,
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.012644535547914337,
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,2.645875004737518e-15,
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.3026027158273368,
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.8301264252485279,
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,ers,n_peak_pos,1,-0.017900000000000027,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0008052994332531926,
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.01884512246837744,
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,19,29,retention_e,n_peak_pos,1,0.6462000000000003,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.0,
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.0,
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.0,
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,0.0,
+flywire,31,29,pgm,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0,
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0,
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,0.0,
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.0,
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.0,
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0,
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.0,
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,n_peak_pos,1,0.0,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.00016249973114840222,
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,29,pgm,alo_box_nm,1,0.027200000000000557,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.005536401136881225,
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0030548677095074694,
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,3.207524846388263e-18,
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,,position/time axes changed; raw values retained without subtracting different locations
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,29,ers,alo_box_nm,1,0.07659999999999911,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.005536401136881225,
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0033402550601849545,
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,3.5433338580481006,
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,31,29,retention_e,alo_box_nm,1,0.5748000000000104,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.00043742576001792877,
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.2531561728055367,
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.9369199965336552,
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,18.589716279303673,
+flywire,7,29,pgm,n_skew,1,0.09580000000000055,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0009743125700577282,
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.015560727845512545,
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,2.20385855800426e-30,
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.2531561728055367,
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.8923047586034834,
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_skew,1,0.024099999999999788,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0009743125700577282,
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.042780069748836524,
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_skew,1,-1.1921999999999997,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.00027401668172810645,
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.06571606694129639,
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.14819941688989324,
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,2.814196508287253,
+flywire,7,29,pgm,n_height,-1,-0.027000000000001023,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.000654105152300577,
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.0046232290599306225,
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,1.413313783195962e-30,
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.06571606694129639,
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,0.14114230179989384,
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_height,-1,0.007400000000000517,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.000654105152300577,
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.038105109188855124,
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_height,-1,1.4099000000000004,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.0005672282830518904,
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.39340849399054534,
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,1.3282122780859424,
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,16.162631721220045,
+flywire,7,29,pgm,n_peak_pos,-1,-0.0945999999999998,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0007225898703641376,
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.005148350013389091,
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,1.5583035090822934e-30,
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.39340849399054534,
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,1.2649640743675583,
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,-1,-0.00790000000000024,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0007225898703641376,
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.03998897347184993,
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,-1,1.0718999999999994,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,charge_centroid,True,fraction,0.0005672761565417295,
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.4387594720608958,
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,1.3025279809522274,
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,trap_occupancy,True,%,21.80399206659561,
+flywire,7,29,pgm,n_peak_pos,1,0.107800000000001,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0006752190397585622,
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,charge_centroid,True,nm,0.01313087386602696,
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,gate_electron_supply,True,A/cm^2,1.5144542459140863e-30,
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,position_barrier,True,eV,0.4387594720608958,
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,position_field,True,MV/cm,1.2405028390021222,
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,ers,n_peak_pos,1,0.02069999999999972,ORACLE_VERIFIED_CHANGE,voltage_partition,True,fraction,0.0006752190397585622,
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,DT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,FN,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,PF,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,TAT,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,TAT_proxy,True,dimensionless,0.0,
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,charge_centroid,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,escape_actions,True,dimensionless,0.03632909155973607,
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,position_barrier,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,position_field,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,trap_occupancy,False,,,not provided by engine; no substitute formula
+flywire,7,29,retention_e,n_peak_pos,1,-0.8445,ORACLE_VERIFIED_CHANGE,voltage_partition,False,,,not provided by engine; no substitute formula

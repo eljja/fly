@@ -1,0 +1,59 @@
+{
+  "oracle": "flyflash.onoa_oracle:create",
+  "output": "runs/physics_smoke",
+  "allow_test_fixture": false,
+  "synthetic_graph": false,
+  "require_official_checksum": true,
+  "graph_nodes": 256,
+  "graph_seeds": [
+    11,
+    29
+  ],
+  "seeds": [
+    7,
+    19,
+    31
+  ],
+  "methods": [
+    "flywire",
+    "rewired",
+    "mlp",
+    "coarse_refine",
+    "sobol",
+    "tpe"
+  ],
+  "initial": 8,
+  "budget": 24,
+  "pool_size": 128,
+  "mutation_sigma": 0.12,
+  "uncertainty_beta": 0.6,
+  "interpretation_budget": 36,
+  "ablation_tolerance": 0.0001,
+  "expected_evaluation_seconds": 0.2,
+  "model": {
+    "backend": "auto",
+    "device": "cpu",
+    "width": 4,
+    "message_steps": 2,
+    "ensemble": 2,
+    "epochs": 24,
+    "batch_size": 16,
+    "learning_rate": 0.005
+  },
+  "initial_candidates": [
+    {
+      "dtox_nm": 4,
+      "trap_nm": 6.5,
+      "trap_e18": 30,
+      "sio_box_nm": 6.5,
+      "alo_box_nm": 5,
+      "radius_nm": 55,
+      "n_peak_pos": 0.5,
+      "n_width": 0.15,
+      "n_height": 0,
+      "n_left": 0,
+      "n_right": 0,
+      "n_skew": 0
+    }
+  ]
+}

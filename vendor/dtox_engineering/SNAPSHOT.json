@@ -1,0 +1,59 @@
+{
+  "repository": "eljja/dtox_engineering",
+  "commit": "d41a75b809d712eb92b05dd1deba7d47fbd7fd16",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "git_blob_sha": "46abcdb2675c72d70542723a858dbcd63acf3cc2"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "275607ef4e07b57a8d17826508cf04b97b170f24"
+    },
+    {
+      "path": "package.json",
+      "git_blob_sha": "122fb6111ab3418566e2ceba09620652753bff18"
+    },
+    {
+      "path": "lib/onoa-core.js",
+      "git_blob_sha": "24a7da3f382d4e618130cfd3869101ac3eb0c4d9"
+    },
+    {
+      "path": "lib/ers-transport.js",
+      "git_blob_sha": "3ffd6d4a67476bb5e9e505942a1dc5cc4cbf6c14"
+    },
+    {
+      "path": "lib/tox-legacy-adapter.js",
+      "git_blob_sha": "c5a8f2dbebd264b951e84bacae4c02b7051fd2d5"
+    },
+    {
+      "path": "lib/onoa-workflow.js",
+      "git_blob_sha": "352d9b319a94db388d1e9c3ee5d79aa45eae9713"
+    },
+    {
+      "path": "docs/eot-ers-window-2026-09-25.md",
+      "git_blob_sha": "9e54d3823acd24478c72aa0005d1041170e9ba55"
+    },
+    {
+      "path": "docs/engine-unification-2026-09-09.md",
+      "git_blob_sha": "fa4a0777bc0087e9ef0157ac631ffd6f61591de5"
+    },
+    {
+      "path": "docs/audit-fixes-2026-09-17.md",
+      "git_blob_sha": "ded0bf6cea3b99bdad7eb14720933da9b10cdc35"
+    },
+    {
+      "path": "tests/onoa-core.test.mjs",
+      "git_blob_sha": "c0607f1e618fa26b11c507d16bebf426c58d77cf"
+    },
+    {
+      "path": "tests/ers-eot-objective.test.mjs",
+      "git_blob_sha": "19eeb699dbe3bccce08d332618845e5dd569ea86"
+    },
+    {
+      "path": "tests/extreme-conditions.test.mjs",
+      "git_blob_sha": "f9432046f3113bf96b2d29209897f37de513687d"
+    }
+  ],
+  "policy": "Read-only source snapshot. No transport equations changed. Source repository and Sites deployment were not modified."
+}

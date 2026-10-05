@@ -1,0 +1,374 @@
+{
+  "engine_id": "preserved_onoa_dtox",
+  "engine_version": "ctf-shared-local-bin-transient-wkb/v6",
+  "evidence_level": "EXISTING_COMPACT_MODEL_NOT_INDEPENDENTLY_CALIBRATED",
+  "variables": [
+    {
+      "name": "dtox_nm",
+      "bounds": [
+        2,
+        6
+      ],
+      "unit": "nm",
+      "meaning": "DTOX thickness",
+      "step": 0.1
+    },
+    {
+      "name": "trap_nm",
+      "bounds": [
+        4,
+        10
+      ],
+      "unit": "nm",
+      "meaning": "charge trap layer thickness",
+      "step": 0.1
+    },
+    {
+      "name": "trap_e18",
+      "bounds": [
+        10,
+        60
+      ],
+      "unit": "1e18 cm^-3",
+      "meaning": "primary electron trap density",
+      "step": null
+    },
+    {
+      "name": "sio_box_nm",
+      "bounds": [
+        4,
+        10
+      ],
+      "unit": "nm",
+      "meaning": "SiO2 blocking oxide thickness",
+      "step": 0.1
+    },
+    {
+      "name": "alo_box_nm",
+      "bounds": [
+        3,
+        9
+      ],
+      "unit": "nm",
+      "meaning": "Al2O3 blocking oxide thickness",
+      "step": 0.1
+    },
+    {
+      "name": "radius_nm",
+      "bounds": [
+        10,
+        500
+      ],
+      "unit": "nm",
+      "meaning": "channel-side cylindrical radius",
+      "step": null
+    },
+    {
+      "name": "n_peak_pos",
+      "bounds": [
+        0.15,
+        0.85
+      ],
+      "unit": "fraction",
+      "meaning": "N bump center; channel=0, trap=1",
+      "step": null
+    },
+    {
+      "name": "n_width",
+      "bounds": [
+        0.05,
+        0.3
+      ],
+      "unit": "fraction",
+      "meaning": "N bump width relative to DTOX thickness",
+      "step": null
+    },
+    {
+      "name": "n_height",
+      "bounds": [
+        0,
+        40
+      ],
+      "unit": "at.%",
+      "meaning": "additive N bump coefficient",
+      "step": null
+    },
+    {
+      "name": "n_left",
+      "bounds": [
+        0,
+        10
+      ],
+      "unit": "at.%",
+      "meaning": "channel boundary N concentration",
+      "step": null
+    },
+    {
+      "name": "n_right",
+      "bounds": [
+        0,
+        10
+      ],
+      "unit": "at.%",
+      "meaning": "trap boundary N concentration",
+      "step": null
+    },
+    {
+      "name": "n_skew",
+      "bounds": [
+        -0.7,
+        0.7
+      ],
+      "unit": "dimensionless",
+      "meaning": "relative right/left width asymmetry",
+      "step": null
+    }
+  ],
+  "metrics": {
+    "pgm": {
+      "unit": "V",
+      "meaning": "fixed +21 V / 10 us PGM threshold shift",
+      "direction": "max",
+      "reference": 0.0,
+      "scale": 10,
+      "target": 4,
+      "available": true
+    },
+    "ers": {
+      "unit": "V",
+      "meaning": "magnitude of fixed -20 V / 100 us ERS threshold shift",
+      "direction": "max",
+      "reference": 0.0,
+      "scale": 10,
+      "target": 2,
+      "available": true
+    },
+    "retention_e": {
+      "unit": "%",
+      "meaning": "PGM-stored electron retention at 10 years and 85 C (native semiempirical envelope)",
+      "direction": "max",
+      "reference": 0.0,
+      "scale": 100,
+      "target": 85,
+      "available": true
+    },
+    "retention_h": {
+      "unit": "%",
+      "meaning": "independent hole retention unavailable",
+      "direction": "max",
+      "reference": 0.0,
+      "scale": 100,
+      "target": 85,
+      "available": false,
+      "reason": "evaluateStackHighFidelity only exports retention of the PGM electron-stored state"
+    },
+    "memory_window": {
+      "unit": "V",
+      "meaning": "native fixed-pulse PGM/ERS threshold separation",
+      "direction": "max",
+      "reference": 0.0,
+      "scale": 10,
+      "target": 6,
+      "available": true
+    }
+  },
+  "fixed_conditions": {
+    "name": "ONOA development project",
+    "geometry": "cylinder",
+    "radiusNm": 55,
+    "temperatureC": 85,
+    "pgmBiasV": 21,
+    "ersBiasV": -20,
+    "pgmPulseUs": 10,
+    "ersPulseUs": 100,
+    "isppStartV": 0,
+    "isppMaxV": 30,
+    "ispeStartV": 0,
+    "ispeMaxV": -30,
+    "isPulseStepV": 0.1,
+    "retentionStretchBeta": 0.4,
+    "pgmTargetVthV": 4,
+    "ersTargetVthV": -2,
+    "breakdownStrengthFactor": 1.2,
+    "breakdownSiO2MVcm": 10.5,
+    "breakdownSiONMVcm": 8.1,
+    "breakdownSiNMVcm": 13,
+    "breakdownAl2O3MVcm": 10,
+    "breakdownHfO2MVcm": 6.5,
+    "ctfDtoxThicknessNm": 4,
+    "ctfDtoxK": 3.9,
+    "dtoxTrapThicknessNm": 6.5,
+    "dtoxTrapK": 6,
+    "dtoxElectronTrapDensityE18": 30,
+    "dtoxElectronTrapLevelEV": 0.8,
+    "dtoxHoleTrapDensityE18": 15,
+    "dtoxHoleTrapLevelEV": 0.7,
+    "dtoxSioBoxThicknessNm": 6.5,
+    "dtoxSioBoxK": 3.9,
+    "dtoxAloBoxThicknessNm": 5,
+    "dtoxAloBoxK": 10,
+    "toxBandTrapAnchors": [
+      {
+        "nAtPercent": 0,
+        "egEV": 8.8,
+        "cboEV": 3.15,
+        "vboEV": 4.53,
+        "dielectricConstant": 3.9,
+        "log10TrapDensityCm3": 16,
+        "trapLevelBelowCbEV": 1.2
+      },
+      {
+        "nAtPercent": 9.090909,
+        "egEV": 7.85,
+        "cboEV": 2.95,
+        "vboEV": 3.78,
+        "dielectricConstant": 4.7,
+        "log10TrapDensityCm3": 18.2,
+        "trapLevelBelowCbEV": 1.05
+      },
+      {
+        "nAtPercent": 20,
+        "egEV": 6.85,
+        "cboEV": 2.65,
+        "vboEV": 3.08,
+        "dielectricConstant": 5.6,
+        "log10TrapDensityCm3": 19.2,
+        "trapLevelBelowCbEV": 0.9
+      },
+      {
+        "nAtPercent": 33.333333,
+        "egEV": 5.85,
+        "cboEV": 2.35,
+        "vboEV": 2.38,
+        "dielectricConstant": 6.5,
+        "log10TrapDensityCm3": 19.5,
+        "trapLevelBelowCbEV": 0.82
+      },
+      {
+        "nAtPercent": 50,
+        "egEV": 5,
+        "cboEV": 2.05,
+        "vboEV": 1.83,
+        "dielectricConstant": 7.2,
+        "log10TrapDensityCm3": 19,
+        "trapLevelBelowCbEV": 1
+      }
+    ],
+    "trapProfileAnchors": {
+      "primary": {
+        "k": 6,
+        "cboEV": 2.05,
+        "vboEV": 1.83,
+        "electronDensityE18": 30,
+        "electronDepthEV": 0.8,
+        "holeDensityE18": 15,
+        "holeDepthEV": 0.7,
+        "energySigmaEV": 0.16,
+        "defectDensityE18": 0.2
+      },
+      "secondary": {
+        "k": 3.9,
+        "cboEV": 3.15,
+        "vboEV": 4.53,
+        "electronDensityE18": 0.05,
+        "electronDepthEV": 0.25,
+        "holeDensityE18": 0.02,
+        "holeDepthEV": 0.25,
+        "energySigmaEV": 0.06,
+        "defectDensityE18": 0.01
+      }
+    },
+    "sioBoxProfileAnchors": {
+      "primary": {
+        "k": 3.9,
+        "cboEV": 3.15,
+        "vboEV": 4.53,
+        "defectDensityE18": 0.04
+      },
+      "secondary": {
+        "k": 6,
+        "cboEV": 2.05,
+        "vboEV": 1.83,
+        "defectDensityE18": 0.32
+      }
+    },
+    "aloBoxProfileAnchors": {
+      "primary": {
+        "k": 10,
+        "bandgapEV": 7.52,
+        "cboEV": 2.8,
+        "vboEV": 3.6,
+        "electronDensityE18": 0.12,
+        "electronDepthEV": 1.05,
+        "holeDensityE18": 0.08,
+        "holeDepthEV": 1.1,
+        "energySigmaEV": 0.14,
+        "defectDensityE18": 0.12
+      },
+      "secondary": {
+        "k": 20,
+        "bandgapEV": 5.62,
+        "cboEV": 1.5,
+        "vboEV": 3,
+        "electronDensityE18": 0.38,
+        "electronDepthEV": 0.65,
+        "holeDensityE18": 0.22,
+        "holeDepthEV": 0.75,
+        "energySigmaEV": 0.22,
+        "defectDensityE18": 0.38
+      }
+    },
+    "retentionTargetPct": 85,
+    "mwTargetV": 5,
+    "chargeScoreMode": "pgm",
+    "memoryWindowTargetV": 6,
+    "gateElectronBarrierOffsetEV": 0.65,
+    "gateElectronMassRelative": 0.5,
+    "gateInjectionScale": 1,
+    "voltageCeilingV": 30,
+    "screeningDepth": "deep",
+    "screeningDiversityRmsPercent": 2,
+    "screeningCoarseSeedCount": 40,
+    "screeningLocalRounds": 2,
+    "screeningShoulderSpanPercent": 30,
+    "screeningPolishStepPercent": 0.25,
+    "screeningTrialsPerSeed": 2000,
+    "screeningJitterPercent": 0.2,
+    "screeningJointPoints": 6,
+    "screeningBeamWidth": 8,
+    "weights": {
+      "pgm": 1,
+      "ers": 1,
+      "retention": 1,
+      "mw": 1
+    }
+  },
+  "source_files": [
+    "/workspace/fly/scripts/onoa-worker.mjs",
+    "/workspace/fly/vendor/dtox_engineering/lib/onoa-core.js",
+    "/workspace/fly/vendor/dtox_engineering/lib/ers-transport.js",
+    "/workspace/fly/vendor/dtox_engineering/SNAPSHOT.json"
+  ],
+  "source_commit": "d41a75b809d712eb92b05dd1deba7d47fbd7fd16",
+  "profile": {
+    "thickness_variable": "dtox_nm",
+    "thickness_unit": "nm",
+    "peak_position": "n_peak_pos",
+    "peak_width": "n_width",
+    "peak_height": "n_height",
+    "left_boundary": "n_left",
+    "right_boundary": "n_right",
+    "asymmetry": "n_skew",
+    "N_unit": "at.%",
+    "N_bounds": [
+      0,
+      50
+    ]
+  },
+  "limitations": [
+    "EBD preserved as soft material-development requirement; readiness reported separately",
+    "FN/DT/PF/TAT decomposition and independent hole retention not supplied",
+    "Exact legacy coarse/refine does not share this bounded compact parameter space or per-call budget API",
+    "Nominal 1 Angstrom profile indices and native material bin-center spacing differ; both preserved"
+  ]
+}

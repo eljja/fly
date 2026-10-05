@@ -14,7 +14,7 @@ TCAD는 더 자세한 electrostatics/transport를 다룰 수 있으나 물성·t
 - Simmons (1963), *Generalized Formula for the Electric Tunnel Effect between Similar Electrodes Separated by a Thin Insulating Film*, DOI [10.1063/1.1702682](https://doi.org/10.1063/1.1702682): 터널링 근사와 적용 조건 참고.
 - Frenkel (1938), *On Pre-Breakdown Phenomena in Insulators and Electronic Semi-Conductors*, DOI [10.1103/PhysRev.54.647](https://doi.org/10.1103/PhysRev.54.647): field-assisted trap emission의 출발점.
 
-이 문헌 목록은 실제 gate stack 파라미터를 제공하는 calibration 표가 아닙니다. TAT는 선택한 재료와 엔진의 모델을 별도로 명시해야 하고, SRH recombination을 곧바로 flash TAT 식이라고 대체하면 안 됩니다. 현재 저장소에는 검증된 재료 테이블이나 compact model/TCAD deck이 제공되지 않았으므로 transport 식을 구현했다고 주장하지 않습니다.
+이 문헌 목록은 실제 gate stack 파라미터를 제공하는 calibration 표가 아닙니다. TAT는 선택한 재료와 엔진의 모델을 별도로 명시해야 하고, SRH recombination을 곧바로 flash TAT 식이라고 대체하면 안 됩니다. 현재는 원본 ONOA/DTOX compact engine과 기존 material anchor를 변경 없이 보존해 연결했다. 이 anchor의 독립 calibration을 새로 수행하지 않았고 TCAD deck은 없다. 연결한 engine의 제공 범위는 [ONOA_ADAPTER.md](ONOA_ADAPTER.md)에 명시한다. 이 문헌을 인용했다는 이유로 원본 엔진의 모든 수식/계수가 검증됐다고 주장하지 않는다.
 
 ## 단계별 실험
 

@@ -1,0 +1,32 @@
+{
+  "baseline_normalized": [
+    0.475,
+    0.5395833333333335,
+    0.4745728711830452,
+    0.4791666666666667,
+    0.5020833333333334,
+    0.5015621562512136,
+    0.5559623228618875,
+    0.5282613741699607,
+    0.43990139407105744,
+    0.45512472616974264,
+    0.5004041828215122,
+    0.5532777841435745
+  ],
+  "probe_candidate": {
+    "dtox_nm": 4.0,
+    "trap_nm": 6.5,
+    "trap_e18": 30.0,
+    "sio_box_nm": 6.5,
+    "alo_box_nm": 5.0,
+    "radius_nm": 55.0,
+    "n_peak_pos": 0.5,
+    "n_width": 0.15,
+    "n_height": 0.0,
+    "n_left": 0.0,
+    "n_right": 0.0,
+    "n_skew": 0.0
+  },
+  "probe_sha256": "2dfbb4d185353772f646f8768ee2a3bf02aa527ded1315fd8992774232eddd62",
+  "IG_limitation": "Interpolation may leave the feasible set; IG is a model attribution, not a physically validated path"
+}

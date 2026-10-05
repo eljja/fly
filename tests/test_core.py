@@ -1,6 +1,7 @@
 import contextlib
 import copy
 import io
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,8 +9,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import sparse
+from scipy.sparse.csgraph import connected_components
 
-from flyflash.graph import fixture, normalized_adjacency, rewire
+from flyflash.graph import fixture, normalized_adjacency, prepare, rewire
 from flyflash.metrics import hypervolume
 from flyflash.models import Ensemble, Net
 from flyflash.oracle import Oracle
@@ -79,6 +81,61 @@ class ScientificInvariants(unittest.TestCase):
                 np.testing.assert_array_equal(np.bincount(a[key], minlength=24), np.bincount(b[key], minlength=24))
             self.assertFalse(a[["source_index", "target_index"]].equals(b[["source_index", "target_index"]]))
             self.assertEqual(sorted(a.syn_count), sorted(b.syn_count))
+
+    @unittest.skipUnless(importlib.util.find_spec("pyarrow"), "pyarrow unavailable")
+    def test_feather_ids_and_connected_subgraph(self):
+        n = 512
+        ids = np.uint64(72057594037927936) + np.arange(n, dtype=np.uint64)
+        f = pd.DataFrame({"pre_pt_root_id": np.r_[ids, ids[:1], ids[:1]],
+                          "post_pt_root_id": np.r_[np.roll(ids, -1), ids[1:2], ids[:1]],
+                          "syn_count": np.r_[np.ones(n, dtype=np.int64), [3, 10]]})
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "proofread_connections_783.feather"
+            f.to_feather(path)
+            out = Path(t) / "graph"
+            a = prepare(path, out, 256, 11)
+            p = read_json(out / "provenance.json")
+            self.assertEqual(connected_components(a, directed=False)[0], 1)
+            self.assertEqual(len(p["neuron_ids"]), 256)
+            self.assertTrue(set(map(int, p["neuron_ids"])) <= set(map(int, ids)))
+            self.assertEqual(a.diagonal().sum(), 0)
+            self.assertFalse(p["official_checksum_verified"])
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "PyTorch unavailable")
+    def test_torch_cpu_matches_numpy_backprop_and_adam(self):
+        a = normalized_adjacency(5, np.arange(5), np.roll(np.arange(5), -1), np.ones(5))
+        x = np.random.default_rng(2).random((9, 3))
+        y = np.c_[x[:, 0] - x[:, 1], x[:, 2] ** 2]
+        for mlp in [False, True]:
+            left, right = Net(3, 2, a, 3, 2, 5, mlp), Net(3, 2, a, 3, 2, 5, mlp)
+            left.train_numpy(x, y, epochs=8, batch=4, lr=.003, seed=8)
+            right.train_torch(x, y, epochs=8, batch=4, lr=.003, seed=8, device="cpu")
+            np.testing.assert_allclose(left.forward(x), right.forward(x), atol=1e-7, rtol=1e-6)
+
+    @unittest.skipUnless(importlib.util.find_spec("optuna"), "Optuna unavailable")
+    def test_tpe_resume_including_interrupted_replay_write(self):
+        base = read_json(Path(__file__).resolve().parents[1] / "configs" / "smoke.json")
+        base.update(graph_nodes=16, graph_seeds=[3], seeds=[5], initial=4, budget=14, methods=["tpe"])
+        with tempfile.TemporaryDirectory() as t:
+            config = Path(t) / "config.json"
+            base["output"] = str(Path(t) / "full"); write_json(config, base)
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(config)
+            base["output"] = str(Path(t) / "resumed"); write_json(config, base)
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(config, stop_after=11)
+            adir = Path(t) / "resumed/arms/graph_3/seed_5/tpe"
+            replay_path = adir / "tpe_replay.json"
+            replay = read_json(replay_path)
+            # Simulate termination after the oracle result was committed but
+            # before the last accepted trial was added to the sampler replay.
+            write_json(replay_path, replay[:-1])
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(config, resume=True)
+            left = read_records(Path(t) / "full/arms/graph_3/seed_5/tpe")
+            right = read_records(adir)
+            self.assertEqual([r["candidate"] for r in left], [r["candidate"] for r in right])
+            self.assertEqual([r["metrics"] for r in left], [r["metrics"] for r in right])
 
     def test_resume_identical_candidates_and_predictions(self):
         base = read_json(Path(__file__).resolve().parents[1] / "configs" / "smoke.json")

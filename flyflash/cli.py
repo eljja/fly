@@ -14,6 +14,11 @@ def main(argv=None):
     sub.add_parser("doctor", help="Detect CPU, GPU, PyTorch, and CUDA without requiring them")
     dl = sub.add_parser("download", help="Only proofread_connections_783.feather from official Zenodo record")
     dl.add_argument("--directory", default="data")
+    graph = sub.add_parser("prepare-graph", help="Extract a connected official FlyWire subgraph without evaluating any physics")
+    graph.add_argument("--connections", required=True)
+    graph.add_argument("--output", required=True)
+    graph.add_argument("--nodes", type=int, default=256)
+    graph.add_argument("--seed", type=int, default=11)
     run = sub.add_parser("run")
     run.add_argument("--config", required=True)
     run.add_argument("--connections", help="Local path to proofread_connections_783.feather")
@@ -37,6 +42,15 @@ def main(argv=None):
                 print(download(args.directory))
             except Exception as e:
                 raise RuntimeError(f"Download unavailable: {e}. Copy the official connections file and pass --connections LOCAL_PATH. No synapses file is needed.") from e
+        elif args.command == "prepare-graph":
+            from .graph import prepare
+            from .util import read_json
+            output = Path(args.output)
+            if (output / "provenance.json").exists():
+                raise RuntimeError("Graph output already exists; choose a new directory")
+            prepare(args.connections, output, args.nodes, args.seed)
+            prov = read_json(output / "provenance.json")
+            print(json.dumps({k: prov.get(k) for k in ["nodes", "edges", "doi", "version", "official_checksum_verified", "adjacency_sha256"]}, indent=2))
         elif args.command == "run":
             from .search import run
             print(run(args.config, args.connections, args.resume, args.stop_after))

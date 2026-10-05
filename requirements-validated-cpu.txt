@@ -1,0 +1,10 @@
+# Validated Linux CPU environment; CUDA/Windows were not tested.
+# CPU torch wheel is supplied by this additional official index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.2.3
+pyarrow==23.0.1
+optuna==4.9.0
+torch==2.14.1+cpu
+matplotlib==3.10.8

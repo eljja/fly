@@ -32,6 +32,9 @@ class Oracle:
                     raise ValueError(f"Metric {k} missing {field}")
             if spec["direction"] not in ["max", "min"] or spec["scale"] <= 0:
                 raise ValueError("Invalid metric direction/scale")
+        self.metric_names = [k for k, spec in self.schema["metrics"].items() if spec.get("available", True)]
+        if not self.metric_names:
+            raise ValueError("No available oracle metrics")
         self.space = Space(self.schema)
         self.specification = specification
         source = inspect.getsourcefile(type(self.engine))
@@ -60,8 +63,11 @@ class Oracle:
             result = self.engine.evaluate(candidate, profile, self.schema["fixed_conditions"])
             if set(result["metrics"]) != set(self.schema["metrics"]):
                 raise ValueError("Returned metric names differ from schema")
-            if not all(np.isfinite(float(v)) for v in result["metrics"].values()):
+            if not all(np.isfinite(float(result["metrics"][k])) for k in self.metric_names):
                 raise ValueError("Oracle returned nonfinite metric")
+            for k in set(self.schema["metrics"]) - set(self.metric_names):
+                if result["metrics"][k] is not None:
+                    raise ValueError("Unavailable metric must be null: " + k)
             result.setdefault("violations", [])
             # The engine must tag intermediate units and availability. We do not
             # reconstruct fields or infer current contributions from final outputs.
@@ -87,8 +93,8 @@ class Oracle:
     def utility(self, metrics):
         return np.array([(1 if s["direction"] == "max" else -1) *
                          (metrics[k] - s["reference"]) / s["scale"]
-                         for k, s in self.schema["metrics"].items()], dtype=float)
+                         for k, s in self.schema["metrics"].items() if k in self.metric_names], dtype=float)
 
     def meets_targets(self, metrics):
         return all(metrics[k] >= s["target"] if s["direction"] == "max"
-                   else metrics[k] <= s["target"] for k, s in self.schema["metrics"].items())
+                   else metrics[k] <= s["target"] for k, s in self.schema["metrics"].items() if k in self.metric_names)

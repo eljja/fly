@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def read_records(directory):
 
 
 def successful(records):
-    return [r for r in records if r["status"] == "ok" and not r["violations"]]
+    return [r for r in records if r["status"] == "ok" and not any(v.get("hard", True) for v in r["violations"])]
 
 
 def table(records):
@@ -34,6 +35,9 @@ def table(records):
         row = {k: r.get(k) for k in ["index", "status", "elapsed_s", "source", "candidate_sha256"]}
         row.update(r["candidate"])
         row.update(r.get("metrics", {}))
+        row["material_ready"] = r["status"] == "ok" and not r.get("violations")
+        native = r.get("native", {}).get("metrics", {})
+        row.update({"native_" + k: native[k] for k in ["score", "pgmRequiredV", "ersRequiredV", "retention10sPct", "operable", "mw0V"] if k in native})
         row["violations_json"] = json.dumps(r.get("violations", []))
         row["error"] = r.get("error")
         if r.get("prediction_before_evaluation"):
@@ -58,11 +62,12 @@ def evaluate_record(oracle, directory, candidate, index, source, prediction=None
     return result
 
 
-def initial_pool(oracle, directory, count, seed):
+def initial_pool(oracle, directory, count, seed, initial_candidates=None):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     records = read_records(directory)
-    candidates = oracle.space.sobol(max(4096, count * 64), seed)
+    candidates = list(oracle.space.sobol(max(4096, count * 64), seed))
+    candidates = [oracle.space.encode(c) for c in (initial_candidates or [])] + candidates
     seen = set()
     attempted = 0
     for u in candidates:
@@ -134,7 +139,7 @@ def train_model(oracle, records, adjacency, config, seed, mlp):
     good = successful(records)
     x = np.array([oracle.space.encode(r["candidate"]) for r in good])
     # Reorder explicitly against schema instead of trusting engine dict order.
-    y = np.array([[r["metrics"][k] for k in oracle.schema["metrics"]] for r in good])
+    y = np.array([[r["metrics"][k] for k in oracle.metric_names] for r in good])
     return Ensemble(x.shape[1], y.shape[1], adjacency, config, seed, mlp).fit(x, y)
 
 
@@ -152,8 +157,12 @@ def summary(oracle, records, method, seed, graph_seed, elapsed):
             "shared_initial_charged": sum(r["source"] == "shared_initial" for r in records),
             "successful": len(good), "failed_calls": sum(r["status"] == "error" for r in records),
             "target_count": sum(oracle.meets_targets(r["metrics"]) for r in good),
+            "target_count_material_ready": sum(oracle.meets_targets(r["metrics"]) and not r["violations"] for r in good),
+            "material_ready_count": sum(not r["violations"] for r in good),
+            "soft_constraint_count": sum(bool(r["violations"]) for r in good),
             "pareto_count": len(pareto(utilities)) if len(utilities) else 0,
-            "hypervolume": hypervolume(utilities), "wall_elapsed_s": elapsed,
+            "hypervolume": hypervolume(utilities),
+            "hypervolume_material_ready": hypervolume([oracle.utility(r["metrics"]) for r in good if not r["violations"]]), "wall_elapsed_s": elapsed,
             "charged_oracle_s": sum(r["elapsed_s"] for r in records),
             "prequential_prediction_count": len(prediction_errors),
             "prequential_utility_rmse": float(np.sqrt(np.mean(np.array(prediction_errors) ** 2))) if prediction_errors else None,
@@ -190,7 +199,7 @@ def run_arm(oracle, directory, initial, adjacency, config, method, seed, graph_s
             params = dict(r["candidate"])
             distributions = {v["name"]: optuna.distributions.FloatDistribution(*v["bounds"], step=v.get("step"))
                              for v in oracle.space.variables}
-            value = float(oracle.utility(r["metrics"]).mean()) if r["status"] == "ok" and not r["violations"] else -1e6
+            value = float(oracle.utility(r["metrics"]).mean()) if r["status"] == "ok" and not any(v.get("hard", True) for v in r["violations"]) else -1e6
             tpe.add_trial(optuna.trial.create_trial(params=params, distributions=distributions, value=value))
         replay = read_json(directory / "tpe_replay.json") if (directory / "tpe_replay.json").exists() else []
         for saved in replay:
@@ -210,7 +219,7 @@ def run_arm(oracle, directory, initial, adjacency, config, method, seed, graph_s
                        for v in oracle.space.variables}
             if fingerprint(sampled) != r["candidate_sha256"]:
                 raise RuntimeError("Interrupted TPE evaluation cannot be replayed with current Optuna")
-            value = float(oracle.utility(r["metrics"]).mean()) if r["status"] == "ok" and not r["violations"] else -1e6
+            value = float(oracle.utility(r["metrics"]).mean()) if r["status"] == "ok" and not any(v.get("hard", True) for v in r["violations"]) else -1e6
             tpe.tell(trial, value)
             replay.append({"candidate": sampled, "value": value, "record_index": r["index"]})
             write_json(directory / "tpe_replay.json", replay)
@@ -249,12 +258,12 @@ def run_arm(oracle, directory, initial, adjacency, config, method, seed, graph_s
             if method in ["flywire", "rewired", "mlp"]:
                 model = train_model(oracle, records, adjacency, config["model"], iteration_seed, method == "mlp")
                 mean, uncertainty = model.predict(x)
-                utilities = np.array([oracle.utility(dict(zip(oracle.schema["metrics"], row))) for row in mean])
-                scales = np.array([s["scale"] for s in oracle.schema["metrics"].values()])
+                utilities = np.array([oracle.utility(dict(zip(oracle.metric_names, row))) for row in mean])
+                scales = np.array([oracle.schema["metrics"][k]["scale"] for k in oracle.metric_names])
                 weights = np.random.default_rng(iteration_seed).dirichlet(np.ones(mean.shape[1]))
                 scores = (utilities + config["uncertainty_beta"] * uncertainty / scales) @ weights
                 chosen = int(np.argmax(scores))
-                predicted = dict(zip(oracle.schema["metrics"], map(float, mean[chosen])))
+                predicted = dict(zip(oracle.metric_names, map(float, mean[chosen])))
                 candidate = candidates[chosen]
                 model.save(directory / "acquisition_model")
             else:
@@ -275,7 +284,7 @@ def run_arm(oracle, directory, initial, adjacency, config, method, seed, graph_s
         record = evaluate_record(oracle, directory, candidate, iteration, method, predicted)
         records.append(record)
         if tpe is not None:
-            value = float(oracle.utility(record["metrics"]).mean()) if record["status"] == "ok" and not record["violations"] else -1e6
+            value = float(oracle.utility(record["metrics"]).mean()) if record["status"] == "ok" and not any(v.get("hard", True) for v in record["violations"]) else -1e6
             tpe.tell(trial, value)
             replay.append({"candidate": candidate, "value": value, "record_index": iteration})
             write_json(directory / "tpe_replay.json", replay)
@@ -333,19 +342,43 @@ def run(config_path, connections=None, resume=False, stop_after=None):
                                             "budget_policy": "Common initial calls computed once per search seed and charged identically to all arms; later calls unique within each arm. Errors consume budget."})
         write_json(root / "config.json", config)
         write_json(root / "oracle_schema.json", oracle.schema)
+    snapshot = root / "source_snapshot"
+    if not snapshot.exists():
+        for src in Path(__file__).parent.glob("*.py"):
+            target = snapshot / "flyflash" / src.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target)
+        repository_root = Path(__file__).resolve().parents[1]
+        for source_file in oracle.schema.get("source_files", []):
+            src = Path(source_file)
+            try:
+                relative = src.relative_to(repository_root)
+            except ValueError:
+                relative = Path("external") / src.name
+            target = snapshot / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target)
     seeds, graph_seeds = config["seeds"], config["graph_seeds"]
     if len(set(seeds)) != len(seeds) or len(set(graph_seeds)) != len(graph_seeds):
         raise ValueError("Seeds must be unique")
     logical = len(seeds) * len(graph_seeds) * len(methods) * config["budget"]
     physical = len(seeds) * config["initial"] + len(seeds) * len(graph_seeds) * len(methods) * (config["budget"] - config["initial"])
+    completed_initial = sum(len(read_records(root / "initial" / f"seed_{s}")) for s in seeds)
+    completed_arms = sum(len(read_records(root / "arms" / f"graph_{g}" / f"seed_{s}" / m)) -
+                         min(config["initial"], len(read_records(root / "arms" / f"graph_{g}" / f"seed_{s}" / m)))
+                         for s in seeds for g in graph_seeds for m in methods)
+    pending_calls = max(0, physical - completed_initial - completed_arms)
     print(f"Planned search budget: {logical} charged evaluations; {physical} new oracle calls before resume/cache", flush=True)
+    print(f"Remaining search calls after saved results: {pending_calls}", flush=True)
     hint = config.get("expected_evaluation_seconds")
     if hint is None:
         print("Initial oracle time estimate: unknown until common initial pool is timed; set expected_evaluation_seconds for a planning estimate", flush=True)
     else:
-        print(f"Initial oracle-only estimate: {physical * hint:.2f} s from configured {hint} s/call; training excluded", flush=True)
+        print(f"Initial remaining oracle-only estimate: {pending_calls * hint:.2f} s from configured {hint} s/call; training excluded", flush=True)
     print(f"Interpretability oracle budget (separate): <= {config.get('interpretation_budget', 0)} calls", flush=True)
-    print("WARNING: NONPHYSICAL/SYNTHETIC pipeline test" if test_only or config.get("synthetic_graph") else "External physics oracle + FlyWire experiment", flush=True)
+    print("WARNING: official FlyWire graph + NONPHYSICAL test oracle" if test_only and not config.get("synthetic_graph")
+          else "WARNING: NONPHYSICAL/SYNTHETIC pipeline test" if test_only or config.get("synthetic_graph")
+          else "External physics oracle + FlyWire experiment", flush=True)
     graphs = {}
     for gs in graph_seeds:
         gd = root / "graphs" / f"graph_{gs}"
@@ -372,11 +405,20 @@ def run(config_path, connections=None, resume=False, stop_after=None):
         else:
             ra = rewire(gd, rd, gs + 123456)
         graphs[gs] = a, ra
+    saved_manifest = read_json(root / "manifest.json")
+    saved_manifest["graph_provenance"] = {
+        str(g): read_json(root / "graphs" / f"graph_{g}" / "provenance.json") for g in graph_seeds}
+    saved_manifest["official_graph_available"] = all(
+        p.get("graph_kind") == "flywire" and p.get("official_checksum_verified")
+        for p in saved_manifest["graph_provenance"].values())
+    saved_manifest["physical_oracle_available"] = not test_only
+    saved_manifest["comparison_claim_allowed"] = not test_only and saved_manifest["official_graph_available"]
+    write_json(root / "manifest.json", saved_manifest)
     rows = []
     for seed in seeds:
-        initial = initial_pool(oracle, root / "initial" / f"seed_{seed}", config["initial"], seed)
+        initial = initial_pool(oracle, root / "initial" / f"seed_{seed}", config["initial"], seed, config.get("initial_candidates"))
         mean_seconds = np.mean([r["elapsed_s"] for r in initial])
-        remaining = max(0, physical - len(seeds) * config["initial"])
+        remaining = max(0, pending_calls - config["initial"])
         print(f"Measured initial oracle latency {mean_seconds:.6f} s/call; estimated remaining oracle-only time {remaining * mean_seconds:.2f} s (training excluded)", flush=True)
         for gs in graph_seeds:
             for method in methods:

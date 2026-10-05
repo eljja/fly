@@ -1,0 +1,29 @@
+{
+  "status": "PRESERVED_EXISTING_ONOA_ORACLE_CONNECTED",
+  "source_repository": "eljja/dtox_engineering",
+  "source_commit": "d41a75b809d712eb92b05dd1deba7d47fbd7fd16",
+  "factory": "flyflash.onoa_oracle:create",
+  "engine_entry": "vendor/dtox_engineering/lib/onoa-core.js:evaluateStackHighFidelity",
+  "available": [
+    "PGM",
+    "ERS",
+    "electron retention",
+    "memory window",
+    "native fields/barrier offsets/PGM occupancy/voltage shares/traces/centroids"
+  ],
+  "unavailable": [
+    "independent hole retention",
+    "complete FN/DT/PF/TAT current decomposition",
+    "retention time-resolved spatial intermediates",
+    "exact equal-budget legacy coarse/refine callback"
+  ],
+  "remaining_for_independent_validation": [
+    "documented parameter calibration range",
+    "independent TCAD or measurements of selected candidates"
+  ],
+  "separation_of_evidence": [
+    "model association",
+    "observed change in preserved compact oracle",
+    "independent TCAD/measured verification"
+  ]
+}
