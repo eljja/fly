@@ -35,7 +35,7 @@ class NativeAdapter(unittest.TestCase):
           const {stack,project}=JSON.parse(text);console.log(JSON.stringify(evaluateStackHighFidelity(stack,project).metrics));"""
         original=oracle.engine.request(dict(op='validate',candidate=c,profile=oracle.space.profile(c)))
         direct=json.loads(subprocess.check_output(['node','--input-type=module','-e',script],
-            input=json.dumps(original),text=True,cwd=ROOT))
+            input=json.dumps(original),text=True,encoding='utf-8',cwd=ROOT))
         self.assertEqual(m,direct)
         oracle.engine.close()
 
