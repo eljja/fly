@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "candidates": 1152,
+  "rows": 55296,
+  "oracle_calls": 0,
+  "unsupported_phases": [
+    "retention_h"
+  ]
+}

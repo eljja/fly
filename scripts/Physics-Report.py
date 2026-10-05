@@ -23,9 +23,10 @@ if len(valid):
     # Each column has its native units; normalize only for color visibility.
     color=matrix / matrix.max(axis=0).replace(0,1)
     fig,ax=plt.subplots(figsize=(max(10,len(matrix.columns)*1.25),max(5,len(matrix)*.4)))
-    im=ax.imshow(color.fillna(0),aspect='auto',cmap='YlGnBu',vmin=0,vmax=1)
+    cmap=plt.get_cmap('YlGnBu').copy();cmap.set_bad('#bbbbbb')
+    im=ax.imshow(np.ma.masked_invalid(color.to_numpy()),aspect='auto',cmap=cmap,vmin=0,vmax=1)
     ax.set_yticks(range(len(matrix)),[f'{i[0]} / {i[1]}' for i in matrix.index]);ax.set_xticks(range(len(matrix.columns)),matrix.columns,rotation=40,ha='right')
-    ax.set_title('Preserved compact-engine intervention map\nMean absolute intermediate change; column-normalized color, mixed native units')
+    ax.set_title('Preserved compact-engine intervention map\nMean absolute intermediate change; mixed native units; gray = unavailable / incomparable')
     fig.colorbar(im,ax=ax,label='Relative to max in each column');fig.tight_layout();fig.savefig(out/'physical_intervention_map.png',dpi=160);plt.close(fig)
 # Find a fully recorded N-peak move with unchanged geometry, then show exactly
 # the native nominal field/CBO profiles before and after; do not reconstruct.
@@ -38,11 +39,11 @@ for adir in sorted((root/'arms').glob('graph_*/seed_*/flywire')):
             examples.append(dict(arm=str(adir.relative_to(root)),before=best['candidate'],after=other['candidate'],
                 metrics_before=best['metrics'],metrics_after=other['metrics'],
                 metric_delta={k:other['metrics'][k]-best['metrics'][k] for k in best['metrics'] if best['metrics'][k] is not None},
-                evidence='CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE',independent_TCAD_measurement='NOT_PERFORMED'))
+                evidence='OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE' if any(abs(other['metrics'][k]-best['metrics'][k])>1e-4 for k in best['metrics'] if best['metrics'][k] is not None) else 'ORACLE_NULL_EFFECT_AT_REPORTED_PRECISION',independent_TCAD_measurement='NOT_PERFORMED'))
             if len(examples)==1:
                 b=best['native']['profile_bins'];c=other['native']['profile_bins'];b=[r for r in b if r['kind']=='dtox'];c=[r for r in c if r['kind']=='dtox']
                 fig,axes=plt.subplots(1,3,figsize=(12,4))
-                for ax,field,label in zip(axes,['compositionPercent','cboEV','pgmFieldMVcm'],['N (at.%)','Untiltted CBO (eV)','Native nominal PGM field (MV/cm)']):
+                for ax,field,label in zip(axes,['compositionPercent','cboEV','pgmFieldMVcm'],['N (at.%)','Untilted CBO (eV)','Native nominal PGM field (MV/cm)']):
                     ax.plot([r['zNm'] for r in b],[r[field] for r in b],label='before');ax.plot([r['zNm'] for r in c],[r[field] for r in c],label='peak moved');ax.set_xlabel('Channel-side position (nm)');ax.set_ylabel(label)
                 axes[0].legend();fig.suptitle('N peak intervention: original engine outputs, no independent TCAD validation');fig.tight_layout();fig.savefig(out/'n_peak_mechanism_example.png',dpi=160);plt.close(fig)
 (root/'n_peak_interventions.json').write_text(json.dumps(examples,indent=2)+'\n')

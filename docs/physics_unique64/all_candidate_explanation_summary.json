@@ -1,0 +1,7 @@
+{
+  "model_candidate_pairs": 1152,
+  "IG_rows": 55296,
+  "paths_tested": 24352,
+  "paths_above_model_deletion_threshold": 20271,
+  "physical_calls_from_all_candidate_explanations": 0
+}

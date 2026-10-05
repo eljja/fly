@@ -1,6 +1,6 @@
 # FlyFlash: FlyWire를 이용한 flash 후보 선택 실험
 
-빈 저장소에서 시작한 독립 연구 모듈입니다. **공식 FlyWire connections 파일을 검증했고, 기존 `eljja/dtox_engineering`의 ONOA/DTOX v6 엔진을 수식 변경 없이 연결했습니다.** 원본 엔진은 `vendor/dtox_engineering`에 Git blob SHA가 검증된 스냅샷으로 보존합니다. [어댑터의 단위·조건·제약·제공 한계](docs/ONOA_ADAPTER.md)를 먼저 확인하세요.
+빈 저장소에서 시작한 독립 연구 모듈입니다. **공식 FlyWire connections 파일을 검증했고, 기존 `eljja/dtox_engineering`의 ONOA/DTOX v6 엔진을 수식 변경 없이 연결했습니다.** [최종 실제 실험 결과](docs/PHYSICS_RESULTS.md)를 확인하세요. .gitattributes로 Windows에서도 LF를 보존해 원본 SHA 검사를 유지합니다. 원본 엔진은 `vendor/dtox_engineering`에 Git blob SHA가 검증된 스냅샷으로 보존합니다. [어댑터의 단위·조건·제약·제공 한계](docs/ONOA_ADAPTER.md)를 먼저 확인하세요.
 
 모델은 공식 초파리 배선을 고정한 방향 그래프 신경망입니다. 생물학적 발화/스파이크 시뮬레이터가 아닙니다. 같은 평가 예산에서 재배선 그래프/MLP/Sobol/TPE/일반 coarse-refine과 비교하며, 실제 compact engine을 매번 호출합니다. 독립 정공 retention과 완전한 FN/DT/PF/TAT 분해는 원본 API에 없어 null/미제공으로 표시합니다.
 

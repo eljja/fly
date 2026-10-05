@@ -1,0 +1,585 @@
+[
+  {
+    "arm": "arms/graph_11/seed_19/flywire",
+    "before": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 5.2,
+      "alo_box_nm": 4.2,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.20774265648270815,
+      "n_width": 0.06017274206922492,
+      "n_height": 38.47907091181766,
+      "n_left": 4.530523210665935,
+      "n_right": 10.0,
+      "n_skew": 0.6872684871404939
+    },
+    "after": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 5.2,
+      "alo_box_nm": 4.2,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.17274265648270815,
+      "n_width": 0.06017274206922492,
+      "n_height": 38.47907091181766,
+      "n_left": 4.530523210665935,
+      "n_right": 10.0,
+      "n_skew": 0.6872684871404939
+    },
+    "metrics_before": {
+      "pgm": 19.0375,
+      "ers": 5.216,
+      "retention_e": 39.1719,
+      "retention_h": null,
+      "memory_window": 24.2535
+    },
+    "metrics_after": {
+      "pgm": 18.9839,
+      "ers": 5.2264,
+      "retention_e": 39.9585,
+      "retention_h": null,
+      "memory_window": 24.2102
+    },
+    "metric_delta": {
+      "pgm": -0.05360000000000298,
+      "ers": 0.010399999999999743,
+      "retention_e": 0.7866,
+      "memory_window": -0.04329999999999856
+    },
+    "evidence": "OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_11/seed_19/flywire",
+    "before": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 5.2,
+      "alo_box_nm": 4.2,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.20774265648270815,
+      "n_width": 0.06017274206922492,
+      "n_height": 38.47907091181766,
+      "n_left": 4.530523210665935,
+      "n_right": 10.0,
+      "n_skew": 0.6872684871404939
+    },
+    "after": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 5.2,
+      "alo_box_nm": 4.2,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.24274265648270815,
+      "n_width": 0.06017274206922492,
+      "n_height": 38.47907091181766,
+      "n_left": 4.530523210665935,
+      "n_right": 10.0,
+      "n_skew": 0.6872684871404939
+    },
+    "metrics_before": {
+      "pgm": 19.0375,
+      "ers": 5.216,
+      "retention_e": 39.1719,
+      "retention_h": null,
+      "memory_window": 24.2535
+    },
+    "metrics_after": {
+      "pgm": 19.0586,
+      "ers": 5.199,
+      "retention_e": 39.8269,
+      "retention_h": null,
+      "memory_window": 24.2576
+    },
+    "metric_delta": {
+      "pgm": 0.02109999999999701,
+      "ers": -0.017000000000000348,
+      "retention_e": 0.6550000000000011,
+      "memory_window": 0.004100000000001103
+    },
+    "evidence": "OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_11/seed_31/flywire",
+    "before": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15699828454268905,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "after": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "metrics_before": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metrics_after": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metric_delta": {
+      "pgm": 0.0,
+      "ers": 0.0,
+      "retention_e": 0.0,
+      "memory_window": 0.0
+    },
+    "evidence": "ORACLE_NULL_EFFECT_AT_REPORTED_PRECISION",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_11/seed_31/flywire",
+    "before": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15699828454268905,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "after": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.19199828454268905,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "metrics_before": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metrics_after": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metric_delta": {
+      "pgm": 0.0,
+      "ers": 0.0,
+      "retention_e": 0.0,
+      "memory_window": 0.0
+    },
+    "evidence": "ORACLE_NULL_EFFECT_AT_REPORTED_PRECISION",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_11/seed_7/flywire",
+    "before": {
+      "dtox_nm": 4.300000000000001,
+      "trap_nm": 8.4,
+      "trap_e18": 59.09390285611153,
+      "sio_box_nm": 8.2,
+      "alo_box_nm": 5.5,
+      "radius_nm": 48.06313524954021,
+      "n_peak_pos": 0.605499220918864,
+      "n_width": 0.26073147119022905,
+      "n_height": 21.172513253986835,
+      "n_left": 8.781432881951332,
+      "n_right": 8.672673078253865,
+      "n_skew": -0.009173053689300992
+    },
+    "after": {
+      "dtox_nm": 4.300000000000001,
+      "trap_nm": 8.4,
+      "trap_e18": 59.09390285611153,
+      "sio_box_nm": 8.2,
+      "alo_box_nm": 5.5,
+      "radius_nm": 48.06313524954021,
+      "n_peak_pos": 0.570499220918864,
+      "n_width": 0.26073147119022905,
+      "n_height": 21.172513253986835,
+      "n_left": 8.781432881951332,
+      "n_right": 8.672673078253865,
+      "n_skew": -0.009173053689300992
+    },
+    "metrics_before": {
+      "pgm": 7.9851,
+      "ers": 8.0722,
+      "retention_e": 65.0276,
+      "retention_h": null,
+      "memory_window": 16.0573
+    },
+    "metrics_after": {
+      "pgm": 7.7029,
+      "ers": 8.086,
+      "retention_e": 64.8692,
+      "retention_h": null,
+      "memory_window": 15.789
+    },
+    "metric_delta": {
+      "pgm": -0.28220000000000045,
+      "ers": 0.013799999999999812,
+      "retention_e": -0.15840000000000032,
+      "memory_window": -0.26830000000000176
+    },
+    "evidence": "OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_11/seed_7/flywire",
+    "before": {
+      "dtox_nm": 4.300000000000001,
+      "trap_nm": 8.4,
+      "trap_e18": 59.09390285611153,
+      "sio_box_nm": 8.2,
+      "alo_box_nm": 5.5,
+      "radius_nm": 48.06313524954021,
+      "n_peak_pos": 0.605499220918864,
+      "n_width": 0.26073147119022905,
+      "n_height": 21.172513253986835,
+      "n_left": 8.781432881951332,
+      "n_right": 8.672673078253865,
+      "n_skew": -0.009173053689300992
+    },
+    "after": {
+      "dtox_nm": 4.300000000000001,
+      "trap_nm": 8.4,
+      "trap_e18": 59.09390285611153,
+      "sio_box_nm": 8.2,
+      "alo_box_nm": 5.5,
+      "radius_nm": 48.06313524954021,
+      "n_peak_pos": 0.640499220918864,
+      "n_width": 0.26073147119022905,
+      "n_height": 21.172513253986835,
+      "n_left": 8.781432881951332,
+      "n_right": 8.672673078253865,
+      "n_skew": -0.009173053689300992
+    },
+    "metrics_before": {
+      "pgm": 7.9851,
+      "ers": 8.0722,
+      "retention_e": 65.0276,
+      "retention_h": null,
+      "memory_window": 16.0573
+    },
+    "metrics_after": {
+      "pgm": 7.7196,
+      "ers": 8.051,
+      "retention_e": 65.2793,
+      "retention_h": null,
+      "memory_window": 15.7706
+    },
+    "metric_delta": {
+      "pgm": -0.2655000000000003,
+      "ers": -0.02120000000000033,
+      "retention_e": 0.2516999999999996,
+      "memory_window": -0.2867000000000015
+    },
+    "evidence": "OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_29/seed_19/flywire",
+    "before": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 5.1,
+      "alo_box_nm": 3.2,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.05,
+      "n_height": 38.03094147210426,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "after": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 5.1,
+      "alo_box_nm": 3.2,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.185,
+      "n_width": 0.05,
+      "n_height": 38.03094147210426,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "metrics_before": {
+      "pgm": 18.4207,
+      "ers": 4.9866,
+      "retention_e": 40.72,
+      "retention_h": null,
+      "memory_window": 23.4073
+    },
+    "metrics_after": {
+      "pgm": 18.4347,
+      "ers": 4.9664,
+      "retention_e": 41.9718,
+      "retention_h": null,
+      "memory_window": 23.4011
+    },
+    "metric_delta": {
+      "pgm": 0.013999999999999346,
+      "ers": -0.020199999999999996,
+      "retention_e": 1.251800000000003,
+      "memory_window": -0.006199999999999761
+    },
+    "evidence": "OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_29/seed_31/flywire",
+    "before": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.19068224547776874,
+      "n_width": 0.2978509317214837,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "after": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15568224547776874,
+      "n_width": 0.2978509317214837,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "metrics_before": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metrics_after": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metric_delta": {
+      "pgm": 0.0,
+      "ers": 0.0,
+      "retention_e": 0.0,
+      "memory_window": 0.0
+    },
+    "evidence": "ORACLE_NULL_EFFECT_AT_REPORTED_PRECISION",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_29/seed_31/flywire",
+    "before": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.19068224547776874,
+      "n_width": 0.2978509317214837,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "after": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.22568224547776874,
+      "n_width": 0.2978509317214837,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "metrics_before": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metrics_after": {
+      "pgm": 13.6706,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.5717
+    },
+    "metric_delta": {
+      "pgm": 0.0,
+      "ers": 0.0,
+      "retention_e": 0.0,
+      "memory_window": 0.0
+    },
+    "evidence": "ORACLE_NULL_EFFECT_AT_REPORTED_PRECISION",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_29/seed_7/flywire",
+    "before": {
+      "dtox_nm": 3.7,
+      "trap_nm": 8.4,
+      "trap_e18": 60.0,
+      "sio_box_nm": 8.0,
+      "alo_box_nm": 5.800000000000001,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.8161137623850475,
+      "n_width": 0.3,
+      "n_height": 33.88623703761487,
+      "n_left": 6.151468822533416,
+      "n_right": 10.0,
+      "n_skew": -0.26027871701934385
+    },
+    "after": {
+      "dtox_nm": 3.7,
+      "trap_nm": 8.4,
+      "trap_e18": 60.0,
+      "sio_box_nm": 8.0,
+      "alo_box_nm": 5.800000000000001,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.85,
+      "n_width": 0.3,
+      "n_height": 33.88623703761487,
+      "n_left": 6.151468822533416,
+      "n_right": 10.0,
+      "n_skew": -0.26027871701934385
+    },
+    "metrics_before": {
+      "pgm": 20.6215,
+      "ers": 6.3227,
+      "retention_e": 53.8101,
+      "retention_h": null,
+      "memory_window": 26.9442
+    },
+    "metrics_after": {
+      "pgm": 20.4493,
+      "ers": 6.302,
+      "retention_e": 54.5763,
+      "retention_h": null,
+      "memory_window": 26.7513
+    },
+    "metric_delta": {
+      "pgm": -0.17220000000000013,
+      "ers": -0.020700000000000607,
+      "retention_e": 0.7662000000000049,
+      "memory_window": -0.19289999999999807
+    },
+    "evidence": "OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  },
+  {
+    "arm": "arms/graph_29/seed_7/flywire",
+    "before": {
+      "dtox_nm": 3.7,
+      "trap_nm": 8.4,
+      "trap_e18": 60.0,
+      "sio_box_nm": 8.0,
+      "alo_box_nm": 5.800000000000001,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.8161137623850475,
+      "n_width": 0.3,
+      "n_height": 33.88623703761487,
+      "n_left": 6.151468822533416,
+      "n_right": 10.0,
+      "n_skew": -0.26027871701934385
+    },
+    "after": {
+      "dtox_nm": 3.7,
+      "trap_nm": 8.4,
+      "trap_e18": 60.0,
+      "sio_box_nm": 8.0,
+      "alo_box_nm": 5.800000000000001,
+      "radius_nm": 10.0,
+      "n_peak_pos": 0.7811137623850475,
+      "n_width": 0.3,
+      "n_height": 33.88623703761487,
+      "n_left": 6.151468822533416,
+      "n_right": 10.0,
+      "n_skew": -0.26027871701934385
+    },
+    "metrics_before": {
+      "pgm": 20.6215,
+      "ers": 6.3227,
+      "retention_e": 53.8101,
+      "retention_h": null,
+      "memory_window": 26.9442
+    },
+    "metrics_after": {
+      "pgm": 20.8026,
+      "ers": 6.3474,
+      "retention_e": 53.1454,
+      "retention_h": null,
+      "memory_window": 27.15
+    },
+    "metric_delta": {
+      "pgm": 0.1811000000000007,
+      "ers": 0.024700000000000166,
+      "retention_e": -0.6646999999999963,
+      "memory_window": 0.20579999999999998
+    },
+    "evidence": "OUTPUT_CHANGE_VERIFIED_IN_PRESERVED_COMPACT_ENGINE",
+    "independent_TCAD_measurement": "NOT_PERFORMED"
+  }
+]

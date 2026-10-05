@@ -1,0 +1,514 @@
+{
+  "arm": "arms/graph_11/seed_31/flywire",
+  "index": 36,
+  "candidate": {
+    "dtox_nm": 2.0,
+    "trap_nm": 10.0,
+    "trap_e18": 60.0,
+    "sio_box_nm": 10.0,
+    "alo_box_nm": 3.0,
+    "radius_nm": 500.0,
+    "n_peak_pos": 0.15699828454268905,
+    "n_width": 0.05,
+    "n_height": 0.0,
+    "n_left": 0.0,
+    "n_right": 10.0,
+    "n_skew": 0.7
+  },
+  "metrics": {
+    "pgm": 13.6706,
+    "ers": 9.9011,
+    "retention_e": 86.7832,
+    "retention_h": null,
+    "memory_window": 23.5717
+  },
+  "native_metrics": {
+    "pgmRequiredV": 11.8535,
+    "pgmTargetReached": true,
+    "ersRequiredV": 0.0059,
+    "ersTargetReached": true,
+    "operable": true,
+    "breakdown": false,
+    "breakdownLayers": [],
+    "breakdownVoltageV": 23.9424,
+    "breakdownStrengthFactor": 1.2,
+    "currentMaterialReady": true,
+    "materialTargetRequired": false,
+    "materialDevelopmentTargets": [
+      {
+        "key": "dtox",
+        "layer": "TOX",
+        "material": "SiO\u2082 / SiON / SiN",
+        "fieldMVcm": 11.051504016789695,
+        "limitMVcm": 12.6,
+        "utilizationPct": 87.71034933960075,
+        "depthA": 0,
+        "failed": false,
+        "operation": "PGM",
+        "currentReady": true,
+        "nominalCurrentMVcm": 10.5,
+        "nominalRequiredMVcm": 9.2096,
+        "improvementPct": 0
+      },
+      {
+        "key": "trap",
+        "layer": "Trap",
+        "material": "SiN \u2192 SiO\u2082 \u00b7 O 0\u201366.7 at.%",
+        "fieldMVcm": 7.154834017731851,
+        "limitMVcm": 15.6,
+        "utilizationPct": 45.86432062648622,
+        "depthA": 0,
+        "failed": false,
+        "operation": "PGM",
+        "currentReady": true,
+        "nominalCurrentMVcm": 13,
+        "nominalRequiredMVcm": 5.9624,
+        "improvementPct": 0
+      },
+      {
+        "key": "sioBox",
+        "layer": "SiO\u2082 BOX",
+        "material": "SiO\u2082 \u2194 SiN",
+        "fieldMVcm": 10.79246873121097,
+        "limitMVcm": 12.6,
+        "utilizationPct": 85.65451373976961,
+        "depthA": 0,
+        "failed": false,
+        "operation": "PGM",
+        "currentReady": true,
+        "nominalCurrentMVcm": 10.5,
+        "nominalRequiredMVcm": 8.9937,
+        "improvementPct": 0
+      },
+      {
+        "key": "aloBox",
+        "layer": "Al\u2082O\u2083 BOX",
+        "material": "Al\u2082O\u2083 \u2194 HfO\u2082",
+        "fieldMVcm": 4.1284459035243675,
+        "limitMVcm": 12,
+        "utilizationPct": 34.40371586270306,
+        "depthA": 0,
+        "failed": false,
+        "operation": "PGM",
+        "currentReady": true,
+        "nominalCurrentMVcm": 10,
+        "nominalRequiredMVcm": 3.4404,
+        "improvementPct": 0
+      },
+      {
+        "operation": "PGM",
+        "currentReady": false,
+        "nominalCurrentMVcm": null,
+        "nominalRequiredMVcm": null,
+        "improvementPct": null
+      }
+    ],
+    "pgmTargetMaterialGap": false,
+    "ersTargetMaterialGap": false,
+    "breakdownChecks": {
+      "pgm": {
+        "operation": "PGM",
+        "gateV": 21,
+        "failed": false,
+        "failedLayers": [],
+        "rows": [
+          {
+            "key": "dtox",
+            "layer": "TOX",
+            "material": "SiO\u2082 / SiON / SiN",
+            "fieldMVcm": 11.051504016789695,
+            "limitMVcm": 12.6,
+            "utilizationPct": 87.71034933960075,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "trap",
+            "layer": "Trap",
+            "material": "SiN \u2192 SiO\u2082 \u00b7 O 0\u201366.7 at.%",
+            "fieldMVcm": 7.154834017731851,
+            "limitMVcm": 15.6,
+            "utilizationPct": 45.86432062648622,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "sioBox",
+            "layer": "SiO\u2082 BOX",
+            "material": "SiO\u2082 \u2194 SiN",
+            "fieldMVcm": 10.79246873121097,
+            "limitMVcm": 12.6,
+            "utilizationPct": 85.65451373976961,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "aloBox",
+            "layer": "Al\u2082O\u2083 BOX",
+            "material": "Al\u2082O\u2083 \u2194 HfO\u2082",
+            "fieldMVcm": 4.1284459035243675,
+            "limitMVcm": 12,
+            "utilizationPct": 34.40371586270306,
+            "depthA": 0,
+            "failed": false
+          }
+        ]
+      },
+      "ers": {
+        "operation": "ERS",
+        "gateV": -20,
+        "failed": false,
+        "failedLayers": [],
+        "rows": [
+          {
+            "key": "dtox",
+            "layer": "TOX",
+            "material": "SiO\u2082 / SiON / SiN",
+            "fieldMVcm": 10.52524192075209,
+            "limitMVcm": 12.6,
+            "utilizationPct": 83.53366603771501,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "trap",
+            "layer": "Trap",
+            "material": "SiN \u2192 SiO\u2082 \u00b7 O 0\u201366.7 at.%",
+            "fieldMVcm": 6.814127635935097,
+            "limitMVcm": 15.6,
+            "utilizationPct": 43.680305358558314,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "sioBox",
+            "layer": "SiO\u2082 BOX",
+            "material": "SiO\u2082 \u2194 SiN",
+            "fieldMVcm": 10.278541648772352,
+            "limitMVcm": 12.6,
+            "utilizationPct": 81.57572737120915,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "aloBox",
+            "layer": "Al\u2082O\u2083 BOX",
+            "material": "Al\u2082O\u2083 \u2194 HfO\u2082",
+            "fieldMVcm": 3.9318532414517775,
+            "limitMVcm": 12,
+            "utilizationPct": 32.76544367876481,
+            "depthA": 0,
+            "failed": false
+          }
+        ]
+      }
+    },
+    "fixedPgmDeltaVthV": 13.6706,
+    "fixedErsDeltaVthV": -9.9011,
+    "retention10sPct": 96.4459,
+    "retention10yPct": 86.7832,
+    "mw0V": 13.6706,
+    "mw10sV": 13.1847,
+    "mw10yV": 11.8638,
+    "capacitanceFcm2": 1.817426206694112e-07,
+    "equivalentSiO2Nm": 19.4742,
+    "effectiveEotNm": 19.0001,
+    "pgmWkbAction": 21.26429,
+    "ersWkbAction": 24.69438,
+    "leakageAcm2": 2.3404811585783145e-26,
+    "retentionIndex": 3.90343,
+    "wlRetentionEscapeRateRatio": 1.043748,
+    "wlRetentionLossSeverityPct": 1.3608,
+    "wlGateEscapeWkbAction": 159.29261,
+    "wlGateWeightedSiNFraction": 0,
+    "wlGateWeightedHfO2Fraction": 0,
+    "trapStoredChargeCentroid": 0.487677,
+    "trapChannelEscapeWkbAction": 54.4916,
+    "trapGateEscapeWkbAction": 191.69475,
+    "trapCentroidEscapeRateRatio": 1.043748,
+    "fieldsPgmMVcm": {
+      "dtox": 9.9512,
+      "trap": 7.0852,
+      "sioBox": 10.6895,
+      "aloBox": 4.117
+    },
+    "fieldsErsMVcm": {
+      "dtox": 9.4773,
+      "trap": 6.7478,
+      "sioBox": 10.1804,
+      "aloBox": 3.921
+    },
+    "voltageShares": {
+      "dtox": 0.094773,
+      "trap": 0.337391,
+      "sioBox": 0.509022,
+      "aloBox": 0.058814
+    },
+    "dtoxAverageNAtPercent": 5,
+    "electronSheetCapacityCm2": 60978895933704.7,
+    "holeSheetCapacityCm2": 15286970766852.621,
+    "trapSecondaryPercent": 0,
+    "trapOAtPercent": 0,
+    "trapCompositionCentroid": 0.5,
+    "sioBoxSecondaryPercent": 0,
+    "sioBoxCompositionCentroid": 0.5,
+    "aloBoxSecondaryPercent": 0,
+    "aloBoxCompositionCentroid": 0.5,
+    "score": 88.6145,
+    "scoreComponents": {
+      "pgm": 1,
+      "ers": 1,
+      "retention": 0.5445799999999998,
+      "mw": 1
+    },
+    "memoryWindowV": 23.5717,
+    "chargeScoreMode": "pgm",
+    "eraseDiagnostics": {
+      "gateElectronCurrentAcm2": 2.456638621500156e-18,
+      "gateWkbAction": 57.025723888718076,
+      "gateBarrierEV": 3.4499999999999997,
+      "channelHoleSupplyCm2PerUs": 393095264113936.5,
+      "electronSheetCm2": 0,
+      "holeSheetCm2": 15286970766852.621,
+      "electronCentroidNm": null,
+      "holeCentroidNm": 7.03027796654996,
+      "centroidOrigin": "channel / TOX interface",
+      "gateElectronSource": "gate",
+      "holeSource": "channel"
+    },
+    "physicsEngine": "ctf-shared-local-bin-transient-wkb/v6",
+    "physicsFidelity": "1 \u00c5 local-bin \u00b7 12-step PGM/ERS \u00b7 charge-field feedback \u00b7 8-iteration target solve",
+    "programTransientSteps": 12,
+    "eraseTransientSteps": 12,
+    "targetSearchIterations": 8,
+    "localTransientBinCount": 254,
+    "chargeFieldTrace": {
+      "program": [
+        {
+          "step": 1,
+          "effectiveVoltageV": 20.55296,
+          "storedV": 1.953055,
+          "boxWkbAction": 156.284375,
+          "backLoss": 0.00795065,
+          "feedbackIterations": 3
+        },
+        {
+          "step": 2,
+          "effectiveVoltageV": 20.55296,
+          "storedV": 3.79446,
+          "boxWkbAction": 156.284375,
+          "backLoss": 0.00794993,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 3,
+          "effectiveVoltageV": 20.09965,
+          "storedV": 5.379118,
+          "boxWkbAction": 156.390246,
+          "backLoss": 0.00788951,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 4,
+          "effectiveVoltageV": 19.68482,
+          "storedV": 6.759482,
+          "boxWkbAction": 156.48705,
+          "backLoss": 0.00783464,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 5,
+          "effectiveVoltageV": 19.30483,
+          "storedV": 7.974623,
+          "boxWkbAction": 156.575656,
+          "backLoss": 0.00778472,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 6,
+          "effectiveVoltageV": 18.95595,
+          "storedV": 9.054106,
+          "boxWkbAction": 156.656948,
+          "backLoss": 0.00773917,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 7,
+          "effectiveVoltageV": 18.63475,
+          "storedV": 10.020673,
+          "boxWkbAction": 156.731746,
+          "backLoss": 0.00769748,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 8,
+          "effectiveVoltageV": 18.33814,
+          "storedV": 10.8921,
+          "boxWkbAction": 156.800776,
+          "backLoss": 0.00765918,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 9,
+          "effectiveVoltageV": 18.06343,
+          "storedV": 11.682482,
+          "boxWkbAction": 156.864675,
+          "backLoss": 0.00762389,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 10,
+          "effectiveVoltageV": 17.80828,
+          "storedV": 12.40315,
+          "boxWkbAction": 156.923992,
+          "backLoss": 0.00759125,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 11,
+          "effectiveVoltageV": 17.57068,
+          "storedV": 13.063327,
+          "boxWkbAction": 156.979204,
+          "backLoss": 0.007561,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 12,
+          "effectiveVoltageV": 17.34887,
+          "storedV": 13.670602,
+          "boxWkbAction": 157.030724,
+          "backLoss": 0.00753286,
+          "feedbackIterations": 0
+        }
+      ],
+      "erase": [
+        {
+          "step": 1,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.900988,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01017939,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 18
+        },
+        {
+          "step": 2,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901057,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 3,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 4,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 5,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 6,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 7,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 8,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 9,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 10,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 11,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 12,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 9.901061,
+          "boxWkbAction": 156.413507,
+          "emissionBoost": 0.01018031,
+          "gateElectronCurrentAcm2": 2.456638621500156e-18,
+          "feedbackIterations": 0
+        }
+      ]
+    },
+    "saturation": {
+      "capacityCeilingV": 39.52306,
+      "fillPercent": 34.5889,
+      "screeningPenaltyV": 0,
+      "backTunnelingPenaltyV": 0.94601
+    }
+  }
+}

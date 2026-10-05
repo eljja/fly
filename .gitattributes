@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.npz -text
+*.png -text
+*.feather -text
+*.parquet -text
+*.pt -text
+*.zip -text
