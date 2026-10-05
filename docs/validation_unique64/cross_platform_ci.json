@@ -1,0 +1,145 @@
+{
+  "workflow_url": "https://github.com/eljja/fly/actions/runs/37390679365",
+  "run_id": 37390679365,
+  "tested_commit_sha": "14ad0357ee805ba8c15beaf297b976e36b156a7a",
+  "tested_tree_sha": "4444fb498d66f76bf9387f0d0e1733ae2b255a94",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "job_id": 112034746161,
+      "name": "validate (ubuntu-latest)",
+      "conclusion": "success",
+      "started_at": "2026-10-05T23:49:37Z",
+      "completed_at": "2026-10-05T23:51:10Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install research dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install CPU PyTorch",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python invariants, adapter parity and validation protocol",
+          "conclusion": "success"
+        },
+        {
+          "name": "Original engine EOT, bipolar transport and extreme conditions",
+          "conclusion": "success"
+        },
+        {
+          "name": "CPU pipeline smoke",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "job_id": 112034746647,
+      "name": "validate (windows-latest)",
+      "conclusion": "success",
+      "started_at": "2026-10-05T23:49:37Z",
+      "completed_at": "2026-10-05T23:52:49Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install research dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install CPU PyTorch",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python invariants, adapter parity and validation protocol",
+          "conclusion": "success"
+        },
+        {
+          "name": "Original engine EOT, bipolar transport and extreme conditions",
+          "conclusion": "success"
+        },
+        {
+          "name": "CPU pipeline smoke",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": [
+    "23 Python tests",
+    "original native EOT/bipolar and extreme-condition files",
+    "CPU fixture pipeline smoke"
+  ],
+  "not_tested": [
+    "full official dataset search on Windows",
+    "CUDA/GPU",
+    "independent TCAD or measurements"
+  ],
+  "prior_windows_failure": {
+    "run_id": 37390349630,
+    "reason": "Direct comparison test used Windows default decoding for UTF-8 Node output; explicit UTF-8 fixed the test. Production adapter already used UTF-8."
+  }
+}

@@ -76,7 +76,7 @@ node --test vendor/dtox_engineering/tests/ers-eot-objective.test.mjs vendor/dtox
 .\.venv\Scripts\python.exe scripts/Package-Validation.py --destination ..
 ```
 
-GitHub Actions는 Windows/Ubuntu에서 같은 Python/native 검사와 CPU smoke를 실행합니다. 원래 source bytes와 실제 graph/node/seed provenance를 검사하며, CI에서 대용량 공식 데이터는 내려받지 않습니다.
+[GitHub Actions](https://github.com/eljja/fly/actions/runs/37390679365)는 Windows/Ubuntu 두 환경에서 Python 테스트 23개, 원본 엔진 검사와 CPU smoke를 모두 통과했습니다. Windows에서 Node 출력의 UTF-8 직접 비교 테스트도 확인했습니다. 원래 source bytes와 실제 graph/node/seed provenance를 검사하며, CI에서 대용량 공식 데이터는 내려받지 않습니다. 전체 공식 데이터의 Windows 탐색과 CUDA/GPU는 아직 실행하지 않았습니다.
 
 ## 초기 비물리 pipeline smoke (물리 결과와 구분)
 

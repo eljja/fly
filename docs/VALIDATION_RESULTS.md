@@ -95,4 +95,4 @@ $env:OMP_NUM_THREADS = "1"
 
 `--stop-after 2`로 원자적 저장 후 중단/재개를 시험했습니다. source/config/model 해시가 바뀌면 기존 검증에 이어 붙이지 않습니다. 다른 컴퓨터에서 원래 학습 run을 옮기면 먼저 `Relocate-Run.py`로 원본 해시와 경로를 검사하고, 새 output 경로의 검증 설정으로 실행하세요. 검증 manifest의 경로를 손으로 수정하면 안 됩니다.
 
-Python 테스트 23개와 원본 엔진 EOT/양극성·극한 조건 테스트 2개가 이 Linux CPU 환경에서 통과했습니다. GitHub Actions에는 Windows/Ubuntu 검증을 추가했으며 실제 실행 상태는 별도 확인해야 합니다. GPU CUDA/독립 TCAD/실측은 아직 검증되지 않았습니다.
+Python 테스트 23개와 원본 엔진 EOT/양극성·극한 조건 테스트 2개가 이 Linux CPU 환경에서 통과했습니다. [GitHub Actions](https://github.com/eljja/fly/actions/runs/37390679365)의 Windows/Ubuntu 두 환경에서 Python 테스트 23개, 원본 엔진 검사, CPU smoke가 모두 통과했습니다. 테스트한 commit은 `14ad0357ee805ba8c15beaf297b976e36b156a7a`입니다. Windows 기본 디코딩에 의존하던 직접 비교 테스트는 UTF-8을 명시해 수정했고, 실제 어댑터는 이미 UTF-8을 사용했습니다. 전체 공식 데이터의 Windows 탐색 run과 CUDA는 CI 범위에 포함하지 않았습니다. GPU CUDA/독립 TCAD/실측은 아직 검증되지 않았습니다.

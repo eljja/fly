@@ -93,6 +93,12 @@ def main():
         beststeps=convergence[convergence.physical_input_sha256==bestkey]
         metrics48={row.metric:row.value_48 for row in beststeps.itertuples()}
         worst=convergence[convergence.comparison=='24_to_48'].groupby('metric').agg(max_delta=('abs_difference','max'),passes=('passed','sum'),n=('passed','size'))
+        ci_text='GitHub Actions에 Windows/Ubuntu 검증을 추가했으며 실제 실행 상태는 별도 확인해야 합니다.'
+        if (root/'cross_platform_ci.json').exists():
+            ci=read_json(root/'cross_platform_ci.json')
+            if ci['conclusion']!='success' or len(ci['jobs'])!=2 or any(j['conclusion']!='success' for j in ci['jobs']):
+                raise RuntimeError('Cross-platform evidence is not a two-OS success')
+            ci_text=f"[GitHub Actions]({ci['workflow_url']})의 Windows/Ubuntu 두 환경에서 Python 테스트 23개, 원본 엔진 검사, CPU smoke가 모두 통과했습니다. 테스트한 commit은 `{ci['tested_commit_sha']}`입니다. Windows 기본 디코딩에 의존하던 직접 비교 테스트는 UTF-8을 명시해 수정했고, 실제 어댑터는 이미 UTF-8을 사용했습니다. 전체 공식 데이터의 Windows 탐색 run과 CUDA는 CI 범위에 포함하지 않았습니다."
         report=f'''# 고정 모델의 새 후보·수치·불확실성 검증
 
 원래 탐색 모델과 물리 수식은 그대로 보존했습니다. **초파리 구조의 일반적인 우위는 확인되지 않았고, 원래 앙상블의 불확실성은 과소평가되었습니다.** 별도 데이터로 예측 구간을 보정하고 추가 보류 데이터에서 확인했습니다. 모든 물리 평가는 동일한 기존 compact engine입니다. 독립 TCAD/실측 검증은 수행하지 않았습니다.
@@ -185,7 +191,7 @@ $env:OMP_NUM_THREADS = "1"
 
 `--stop-after 2`로 원자적 저장 후 중단/재개를 시험했습니다. source/config/model 해시가 바뀌면 기존 검증에 이어 붙이지 않습니다. 다른 컴퓨터에서 원래 학습 run을 옮기면 먼저 `Relocate-Run.py`로 원본 해시와 경로를 검사하고, 새 output 경로의 검증 설정으로 실행하세요. 검증 manifest의 경로를 손으로 수정하면 안 됩니다.
 
-Python 테스트 23개와 원본 엔진 EOT/양극성·극한 조건 테스트 2개가 이 Linux CPU 환경에서 통과했습니다. GitHub Actions에는 Windows/Ubuntu 검증을 추가했으며 실제 실행 상태는 별도 확인해야 합니다. GPU CUDA/독립 TCAD/실측은 아직 검증되지 않았습니다.
+Python 테스트 23개와 원본 엔진 EOT/양극성·극한 조건 테스트 2개가 이 Linux CPU 환경에서 통과했습니다. {ci_text} GPU CUDA/독립 TCAD/실측은 아직 검증되지 않았습니다.
 '''
         (root/'report.md').write_text(report,encoding='utf-8')
         print(report[:report.find('## 물리 중간값')],flush=True)
