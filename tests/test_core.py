@@ -20,6 +20,17 @@ from flyflash.util import read_json, write_json
 
 
 class ScientificInvariants(unittest.TestCase):
+    def test_repeated_physical_input_not_validation(self):
+        from flyflash.search import summary
+        oracle=Oracle('flyflash.fixture_oracle:create')
+        c=oracle.space.decode([.5]*len(oracle.space.names))
+        first=oracle.evaluate(c);first.update(source='shared_initial',index=0,physical_input_sha256='same')
+        second=dict(first,source='flywire',index=1,prediction_before_evaluation=first['metrics'])
+        r=summary(oracle,[first,second],'flywire',1,1,0)
+        self.assertEqual(r['prequential_prediction_count'],0)
+        self.assertEqual(r['duplicate_physical_inputs_excluded_from_validation'],1)
+        self.assertEqual(r['unique_physical_inputs'],1)
+
     def test_fixed_reference_hypervolume(self):
         self.assertAlmostEqual(hypervolume([[1, 1], [.5, 2]]), 1.5)
         self.assertAlmostEqual(hypervolume([[1, 1], [.5, .5], [1, 1], [-1, 4]]), 1.)

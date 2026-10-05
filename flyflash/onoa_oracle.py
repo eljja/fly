@@ -92,6 +92,12 @@ class ONOA:
             errors.append(dict(name='native_profile_grid',magnitude=1))
         return errors
 
+    def canonical_input(self, candidate, profile, conditions):
+        # Exactly the varying inputs forwarded to the preserved Node engine.
+        # Zero bump height makes its center/width/skew physically redundant.
+        return {"design": {k:candidate[k] for k in ["dtox_nm","trap_nm","trap_e18",
+            "sio_box_nm","alo_box_nm","radius_nm"]}, "N_at_percent":profile["N"]}
+
     def evaluate(self, candidate, profile, conditions):
         return self.request(dict(op='evaluate',candidate=candidate,profile=profile))
 

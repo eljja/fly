@@ -338,10 +338,15 @@ def explain(root, ig_steps=64, physical_budget=None):
                         evidence = "NONPHYSICAL_TEST_ONLY" if oracle.schema["evidence_level"] == "NONPHYSICAL_TEST_ONLY" else "ORACLE_VERIFIED_CHANGE" if actual_delta is not None else "MODEL_ASSOCIATION_ONLY"
                         deadband = oracle.schema["metrics"][phase]["scale"] * 1e-6
                         counter = bool(pdiff * actual_delta < 0) if actual_delta is not None and abs(actual_delta) > deadband and abs(pdiff) > deadband else None
+                        null_effect = actual_delta is not None and abs(actual_delta) <= deadband
+                        if evidence == "ORACLE_VERIFIED_CHANGE" and null_effect:
+                            evidence = "ORACLE_VERIFIED_NULL_EFFECT"
                         counter_rows.append({"method": method, "seed": seed, "graph_seed": gs, "phase": phase,
                                              "kind": "oracle_variable_intervention", "variable": oracle.space.names[int(j)],
                                              "sign": sign, "valid": True, "predicted_delta": pdiff,
                                              "actual_delta": actual_delta, "counterexample": counter,
+                                             "oracle_null_effect": null_effect,
+                                             "spurious_predicted_effect": bool(null_effect and abs(pdiff) > oracle.schema["metrics"][phase]["scale"] * config.get("ablation_tolerance", .0001)),
                                              "claim_level": evidence, "oracle_source": source,
                                              "independent_verification": "NOT_PERFORMED"})
                         if actual is not None and actual["status"] == "ok":

@@ -51,6 +51,16 @@ class NativeAdapter(unittest.TestCase):
             if k!='n_peak_pos':self.assertEqual(c[k],changed[k])
         oracle.engine.close()
 
+    def test_physically_identical_profiles_have_one_key(self):
+        oracle=Oracle('flyflash.onoa_oracle:create')
+        c=oracle.space.decode([.37]*12);c['n_height']=0
+        other=dict(c,n_peak_pos=.7,n_width=.2,n_skew=-.6)
+        self.assertNotEqual(c,other)
+        self.assertEqual(oracle.input_key(c),oracle.input_key(other))
+        c['n_height']=other['n_height']=10
+        self.assertNotEqual(oracle.input_key(c),oracle.input_key(other))
+        oracle.engine.close()
+
     def test_soft_constraints_retained(self):
         r=dict(status='ok',violations=[dict(name='EBD',hard=False)])
         self.assertEqual(successful([r]),[r])

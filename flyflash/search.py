@@ -55,7 +55,8 @@ def save_tables(directory, records):
 
 def evaluate_record(oracle, directory, candidate, index, source, prediction=None):
     result = oracle.evaluate(candidate)
-    result.update(index=index, source=source, candidate_sha256=fingerprint(candidate))
+    result.update(index=index, source=source, candidate_sha256=fingerprint(candidate),
+                  physical_input_sha256=oracle.input_key(candidate))
     if prediction is not None:
         result["prediction_before_evaluation"] = prediction
     write_json(Path(directory) / "evaluations" / f"{index:06d}.json", result)
@@ -73,12 +74,13 @@ def initial_pool(oracle, directory, count, seed, initial_candidates=None):
     for u in candidates:
         c = oracle.space.decode(u)
         key = fingerprint(c)
-        if key in seen:
-            continue
-        seen.add(key)
-        _, violations = oracle.validate(c)
+        profile, violations = oracle.validate(c)
         if violations:
             continue
+        physical_key = oracle.input_key(c, profile)
+        if physical_key in seen:
+            continue
+        seen.add(physical_key)
         if attempted < len(records):
             if records[attempted]["candidate_sha256"] != key:
                 raise RuntimeError("Common initial pool mismatch on resume")
@@ -117,17 +119,18 @@ def candidate_pool(oracle, records, config, seed):
         raw = np.vstack([fresh, mutated, pm])
     else:
         raw = fresh
-    seen = {r["candidate_sha256"] for r in records}
+    seen = {r.get("physical_input_sha256", oracle.input_key(r["candidate"], r.get("profile"))) for r in records}
     candidates, encoded = [], []
     for u in raw:
         c = space.decode(u)
         key = fingerprint(c)
-        if key in seen:
-            continue
-        seen.add(key)
-        _, violations = oracle.validate(c)
+        profile, violations = oracle.validate(c)
         if violations:
             continue
+        physical_key = oracle.input_key(c, profile)
+        if physical_key in seen:
+            continue
+        seen.add(physical_key)
         candidates.append(c)
         encoded.append(space.encode(c))
     if not candidates:
@@ -148,10 +151,16 @@ def summary(oracle, records, method, seed, graph_seed, elapsed):
     utilities = np.array([oracle.utility(r["metrics"]) for r in good])
     best = max(good, key=lambda r: oracle.utility(r["metrics"]).mean()) if good else None
     prediction_errors = []
-    for r in good:
+    seen_physical = set()
+    repeated_validation = 0
+    for r in records:
+        key = r.get("physical_input_sha256", oracle.input_key(r["candidate"], r.get("profile")))
         pred = r.get("prediction_before_evaluation")
-        if pred:
+        if key in seen_physical and pred:
+            repeated_validation += 1
+        if pred and key not in seen_physical and r in good:
             prediction_errors.append(oracle.utility(pred) - oracle.utility(r["metrics"]))
+        seen_physical.add(key)
     return {"method": method, "seed": seed, "graph_seed": graph_seed,
             "budget_used": len(records), "physical_oracle_calls_this_arm": sum(r["source"] != "shared_initial" and r.get("oracle_called", r["status"] != "invalid") for r in records),
             "shared_initial_charged": sum(r["source"] == "shared_initial" for r in records),
@@ -165,6 +174,8 @@ def summary(oracle, records, method, seed, graph_seed, elapsed):
             "hypervolume_material_ready": hypervolume([oracle.utility(r["metrics"]) for r in good if not r["violations"]]), "wall_elapsed_s": elapsed,
             "charged_oracle_s": sum(r["elapsed_s"] for r in records),
             "prequential_prediction_count": len(prediction_errors),
+            "duplicate_physical_inputs_excluded_from_validation": repeated_validation,
+            "unique_physical_inputs": len(seen_physical),
             "prequential_utility_rmse": float(np.sqrt(np.mean(np.array(prediction_errors) ** 2))) if prediction_errors else None,
             "best_selection_rule": "unweighted mean of fixed scaled metric utilities",
             "best_metrics": best["metrics"] if best else {},
@@ -231,13 +242,13 @@ def run_arm(oracle, directory, initial, adjacency, config, method, seed, graph_s
         model = None
         predicted = None
         if method == "tpe":
-            existing = {r["candidate_sha256"] for r in records}
+            existing = {r.get("physical_input_sha256", oracle.input_key(r["candidate"], r.get("profile"))) for r in records}
             for _ in range(10000):
                 trial = tpe.ask()
                 candidate = {v["name"]: trial.suggest_float(v["name"], *v["bounds"], step=v.get("step"))
                              for v in oracle.space.variables}
                 _, violations = oracle.validate(candidate)
-                if not violations and fingerprint(candidate) not in existing:
+                if not violations and oracle.input_key(candidate) not in existing:
                     break
                 tpe.tell(trial, -1e6)
                 replay.append({"candidate": candidate, "value": -1e6})
@@ -245,11 +256,11 @@ def run_arm(oracle, directory, initial, adjacency, config, method, seed, graph_s
             else:
                 raise RuntimeError("TPE valid candidate generation exhausted")
         elif method == "sobol":
-            seen = {r["candidate_sha256"] for r in records}
+            seen = {r.get("physical_input_sha256", oracle.input_key(r["candidate"], r.get("profile"))) for r in records}
             for u in oracle.space.sobol(max(4096, config["budget"] * 64), seed):
                 candidate = oracle.space.decode(u)
                 _, violations = oracle.validate(candidate)
-                if not violations and fingerprint(candidate) not in seen:
+                if not violations and oracle.input_key(candidate) not in seen:
                     break
             else:
                 raise RuntimeError("Sobol pool exhausted")
@@ -280,7 +291,7 @@ def run_arm(oracle, directory, initial, adjacency, config, method, seed, graph_s
                     step = config["mutation_sigma"] * max(.1, (config["budget"] - iteration) / config["budget"])
                     proposal = oracle.space.decode(np.clip(u + step * direction, 0, 1))
                     _, violations = oracle.validate(proposal)
-                    candidate = proposal if not violations and fingerprint(proposal) not in {r["candidate_sha256"] for r in records} else candidates[0]
+                    candidate = proposal if not violations and oracle.input_key(proposal) not in {r.get("physical_input_sha256", oracle.input_key(r["candidate"], r.get("profile"))) for r in records} else candidates[0]
         record = evaluate_record(oracle, directory, candidate, iteration, method, predicted)
         records.append(record)
         if tpe is not None:

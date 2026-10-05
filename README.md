@@ -32,18 +32,18 @@ CUDA를 사용하려면 [PyTorch 공식 설치 선택기](https://pytorch.org/ge
 ```powershell
 node --version
 .\.venv\Scripts\python.exe -m flyflash download --directory data
-.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_smoke.json --connections data/proofread_connections_783.feather
-.\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_smoke
-.\.venv\Scripts\python.exe -m flyflash visualize --run runs/physics_smoke
-.\.venv\Scripts\python.exe -m flyflash report --run runs/physics_smoke
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_unique64.json --connections data/proofread_connections_783.feather
+.\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_unique64
+.\.venv\Scripts\python.exe -m flyflash visualize --run runs/physics_unique64
+.\.venv\Scripts\python.exe -m flyflash report --run runs/physics_unique64
 ```
 
-이 설정은 공식 부분 그래프 2개 × 학습 seed 3개 × 6종 × 24회, 총 864회 논리 평가/600회 새 계산기 호출입니다. 설명 호출은 최대 36회 별도입니다. 최초 실행은 그래프 전처리와 엔진 기동을 포함합니다. 네트워크가 없으면 `--connections "D:\datasets\proofread_connections_783.feather"`를 사용하세요.
+이 설정은 공식 부분 그래프 2개 × 학습 seed 3개 × 6종 × 64회, 총 2,304회 논리 평가/1,776회 새 계산기 API 호출입니다. 설명 호출은 최대 36회 별도입니다. 최초 실행은 그래프 전처리와 엔진 기동을 포함합니다. 네트워크가 없으면 `--connections "D:\datasets\proofread_connections_783.feather"`를 사용하세요.
 
 ```powershell
-# 최초 실행에서 각 arm을 12회에 중단한 뒤 재개
-.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_smoke.json --connections data/proofread_connections_783.feather --stop-after 12
-.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_smoke.json --connections data/proofread_connections_783.feather --resume
+# 최초 실행에서 각 arm을 32회에 중단한 뒤 재개
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_unique64.json --connections data/proofread_connections_783.feather --stop-after 32
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_unique64.json --connections data/proofread_connections_783.feather --resume
 # 더 큰 연구 설정: 새 output, 5 seeds / 3 graphs / 128 calls per arm
 .\.venv\Scripts\python.exe -m flyflash run --config configs/physics_research.json --connections data/proofread_connections_783.feather
 .\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_research
@@ -131,18 +131,25 @@ Copy-Item configs/research.example.json configs/research.json
 
 설정의 `expected_evaluation_seconds`가 있으면 실행 전에 예상 호출 수·시간을 출력합니다. 값이 없으면 추정 불가를 명시하고 공통 초기점에서 측정한 평가 속도로 남은 시간을 추정합니다. 이 시간은 물리 엔진 호출만 포함하며 모델 학습 시간을 포함하지 않습니다.
 
-## 64회 확장 실험
+## 64회 확장 실험 (계산기 입력 기준 중복 제거)
 
-`configs/physics_pilot64.json`은 seed 3개/graph 2개/6종/arm별 64회, initial16회로 총 2,304회 논리 평가/1,776회 새 물리 호출입니다. 최신 실행·재개·전체 후보 해석 명령은 다음과 같습니다.
+`configs/physics_unique64.json`은 seed 3개/graph 2개/6종/arm별 64회, initial16회로 총 2,304회 논리 평가/1,776회 새 물리 호출입니다. 최신 실행·재개·전체 후보 해석 명령은 다음과 같습니다.
 
 ```powershell
-.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_pilot64.json --connections data/proofread_connections_783.feather
-.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_pilot64.json --resume
-.\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_pilot64
-.\.venv\Scripts\python.exe scripts/Explain-Candidates.py --run runs/physics_pilot64 --paths
-.\.venv\Scripts\python.exe -m flyflash visualize --run runs/physics_pilot64
-.\.venv\Scripts\python.exe scripts/Physics-Report.py --run runs/physics_pilot64
-.\.venv\Scripts\python.exe -m flyflash report --run runs/physics_pilot64
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_unique64.json --connections data/proofread_connections_783.feather
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_unique64.json --resume
+.\.venv\Scripts\python.exe -m flyflash explain --run runs/physics_unique64
+.\.venv\Scripts\python.exe scripts/Explain-Candidates.py --run runs/physics_unique64 --paths
+.\.venv\Scripts\python.exe -m flyflash visualize --run runs/physics_unique64
+.\.venv\Scripts\python.exe scripts/Physics-Report.py --run runs/physics_unique64
+.\.venv\Scripts\python.exe -m flyflash report --run runs/physics_unique64
+```
+
+Linux에서 받은 결과 폴더를 Windows 등 다른 checkout 경로에서 이어할 때는 먼저 다음 명령을 실행하세요. 코드·엔진 SHA와 물리 schema가 완전히 같을 때만 경로를 바꾸며 원본 manifest/schema를 백업합니다. Windows OS 자체에서의 재개는 이 세션에서 직접 검증하지 않았습니다.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/Relocate-Run.py --run runs/physics_unique64
+.\.venv\Scripts\python.exe -m flyflash run --config configs/physics_unique64.json --resume
 ```
 
 모든 run은 코드 SHA를 고정합니다. 과거 fixture/24회 smoke의 당시 코드는 현재 코드와 달라 재개 시 거부될 수 있습니다. 보존된 source snapshot 또는 당시 commit으로 실행하거나 새 output을 사용하세요.
@@ -172,8 +179,8 @@ manifest에 실험 소스 파일의 SHA-256과 패키지 버전도 저장합니�
 모든 평가 후보의 최종 모델 기여도·변수 변경·상호작용과 연결/경로 차단을 추가로 저장하려면:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/Explain-Candidates.py --run runs/physics_smoke --paths
-.\.venv\Scripts\python.exe scripts/Physics-Report.py --run runs/physics_smoke
+.\.venv\Scripts\python.exe scripts/Explain-Candidates.py --run runs/physics_unique64 --paths
+.\.venv\Scripts\python.exe scripts/Physics-Report.py --run runs/physics_unique64
 ```
 
 `candidate_explanations`의 전체 후보 설명은 학습 후 모델의 내부 연관이며 검증 점수가 아닙니다. 추가 계산기 호출은 0회입니다. `explain`의 별도 예산은 arm별 최고 후보 주변의 실제 물리 개입에 사용합니다. 개별 후보의 원본 중간값은 모든 evaluation JSON에 저장됩니다.
@@ -187,3 +194,5 @@ manifest에 실험 소스 파일의 SHA-256과 패키지 버전도 저장합니�
 ```
 
 수치 미분과 역전파의 일치, 실제 학습, 체크포인트, 방향성, 1 Å 경계, 차수 보존, 알려진 hypervolume, feather 정수 ID 보존, NumPy/PyTorch CPU 학습의 일치, TPE 중단 재개까지 검사합니다. [물리 모델과 논문/TCAD 역할](docs/MODEL_STRATEGY.md), [초기 저장소 감사와 남은 연결 지점](docs/REPOSITORY_AUDIT.md), [물리 입력 목록](docs/PHYSICS_INPUTS_REQUIRED.json)을 참고하세요.
+
+초기 64회 실험(`physics_pilot64`)에서 높이 0인 N 피크의 위치/폭만 다른 입력 64개가 같은 물리 입력임을 감사로 확인했다. 해당 실험의 목표 개수와 prequential 통계를 최종 검증으로 사용하지 않는다. 최신 `physics_unique64`는 전달되는 물리 설계·N 배열의 SHA로 후보를 제거하고, 학습한 물리 입력이 재등장하면 검증에서 제외한다. 과거 결과와 감사 CSV를 보존한다.

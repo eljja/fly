@@ -43,3 +43,5 @@
 Pareto hypervolume은 utility 공간의 고정 원점에서 계산한 정확한 합집합 부피입니다. 모든 차원에서 reference보다 좋아진 점만 양의 부피를 갖습니다. 결과에 따라 reference를 바꾸지 않습니다. PGM/ERS와 window는 상관될 수 있으므로 HV만으로 독립된 다섯 효과라고 해석하지 마세요. target_count는 hard 위반 없이 사용 가능한 모든 목표를 동시에 만족한 실제 평가점 수입니다. `target_count_material_ready`는 soft 개발 요구도 없는 목표 만족 점 수입니다.
 
 이 모듈에서 중간값 변화는 가능한 동일 단위·동일 위치 배열에만 계산합니다. 모델의 IG/경로는 모델 내부 연관이고, 변수를 바꿔 실제 엔진 출력이 변한 것은 엔진에서 확인한 관계입니다. 별도 TCAD/실측을 수행하지 않았다면 독립 검증으로 표현하지 않습니다.
+
+어댑터는 선택적으로 `canonical_input(candidate, profile, conditions)`를 제공해 실제 전달되는 입력을 반환할 수 있다. ONOA는 실제 변화하는 두께/밀도/반경과 N 배열을 사용한다. N height=0에서 peak/width/skew만 다른 후보도 같은 물리 입력으로 제거한다. 후보 JSON의 hash와 물리 입력 hash를 분리 기록하며, 이미 학습한 물리 입력의 예측은 prequential 검증에서 제외한다. 다른 외부 엔진은 이 메서드가 없으면 원래 candidate hash를 사용하므로 엔진의 중복 의미를 직접 정의해야 한다.

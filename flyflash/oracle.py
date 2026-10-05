@@ -52,6 +52,12 @@ class Oracle:
         violations.extend(self.engine.validate(candidate, profile, self.schema["fixed_conditions"]))
         return profile, violations
 
+    def input_key(self, candidate, profile=None):
+        if profile is None:
+            profile = self.space.profile(candidate)
+        canonical = getattr(self.engine, "canonical_input", None)
+        return fingerprint(canonical(candidate, profile, self.schema["fixed_conditions"]) if canonical else candidate)
+
     def evaluate(self, candidate):
         profile, violations = self.validate(candidate)
         start = time.perf_counter()
