@@ -36,7 +36,9 @@ python scripts/Replay-Gate-Stacks.py --conservative
 ```
 
 [원본 출력·공식 그래프·6개 최종 모델 증거 묶음](docs/gate_stack_shortlist/evidence.tar.xz)을 GitHub에도 보존합니다. `python -m tarfile -e docs/gate_stack_shortlist/evidence.tar.xz runs/gate_stack_evidence`로 풀 수 있습니다. 원본 계산식은 변경하지 않았습니다.
-<!-- gate-stack-shortlist:end -->\n\n후보 10개의 [Windows·Ubuntu 검증](https://github.com/eljja/fly/actions/runs/38749594575)도 완료했습니다. 두 환경에서 Python 테스트 27개, 원본 엔진 검사, CPU smoke와 두 운전조건의 후보 재계산이 모두 통과했습니다. [검증 기록](docs/gate_stack_shortlist/ci_validation.json)을 보존합니다.
+<!-- gate-stack-shortlist:end -->
+
+후보 10개의 [Windows·Ubuntu 검증](https://github.com/eljja/fly/actions/runs/38749594575)도 완료했습니다. 두 환경에서 Python 테스트 27개, 원본 엔진 검사, CPU smoke와 두 운전조건의 후보 재계산이 모두 통과했습니다. [검증 기록](docs/gate_stack_shortlist/ci_validation.json)을 보존합니다.
 
 ## Windows PowerShell 설치
 
