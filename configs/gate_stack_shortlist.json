@@ -1,0 +1,17 @@
+{
+  "run": "runs/flywire_shortlist_20261015",
+  "output": "docs/gate_stack_shortlist",
+  "count": 10,
+  "steps": [12, 24, 48],
+  "rank_independent_metrics": ["pgm", "ers", "retention_e"],
+  "ranking": "mean relative gain vs reference on PGM, ERS, electron retention; window reported separately to avoid double counting",
+  "require_all_targets": true,
+  "require_material_ready": true,
+  "require_no_metric_regression": true,
+  "minimum_normalized_geometry_difference": 0.02,
+  "minimum_profile_rms_at_percent": 0.5,
+  "convergence_tolerance": {"pgm": 0.05, "ers": 0.05, "retention_e": 0.5, "memory_window": 0.1},
+  "strict_strength_factor": 1.0,
+  "matched_radius_nm": 55,
+  "expected_evaluation_seconds": 0.2
+}

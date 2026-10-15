@@ -1,0 +1,26 @@
+{
+  "config": {
+    "shortlist": "docs/gate_stack_shortlist",
+    "run": "runs/flywire_shortlist_20261015",
+    "project_patch": {
+      "pgmBiasV": 19.0,
+      "ersBiasV": -19.0,
+      "breakdownStrengthFactor": 1.0
+    },
+    "steps": [
+      24,
+      48
+    ],
+    "convergence_tolerance": {
+      "pgm": 0.05,
+      "ers": 0.05,
+      "retention_e": 0.5,
+      "memory_window": 0.1
+    },
+    "purpose": "Common lower-bias operating check for the already selected designs, with matched reference and native nominal EBD; original shortlist order is unchanged"
+  },
+  "source_sha256": "7bdd1a1e93094f044f7cd501610be5bbd57b1169d9701b8375e29eecf9ade844",
+  "candidate_inputs_sha256": "e9632ea0bc294769d0ae44ebe0ddd7d899f1bc3fb4789d26280a6d4cd4418b66",
+  "original_rank_unchanged": true,
+  "independent_validation": false
+}

@@ -1,0 +1,70 @@
+{
+  "settings": {
+    "run": "runs/flywire_shortlist_20261015",
+    "output": "docs/gate_stack_shortlist",
+    "count": 10,
+    "steps": [
+      12,
+      24,
+      48
+    ],
+    "rank_independent_metrics": [
+      "pgm",
+      "ers",
+      "retention_e"
+    ],
+    "ranking": "mean relative gain vs reference on PGM, ERS, electron retention; window reported separately to avoid double counting",
+    "require_all_targets": true,
+    "require_material_ready": true,
+    "require_no_metric_regression": true,
+    "minimum_normalized_geometry_difference": 0.02,
+    "minimum_profile_rms_at_percent": 0.5,
+    "convergence_tolerance": {
+      "pgm": 0.05,
+      "ers": 0.05,
+      "retention_e": 0.5,
+      "memory_window": 0.1
+    },
+    "strict_strength_factor": 1.0,
+    "matched_radius_nm": 55,
+    "expected_evaluation_seconds": 0.2
+  },
+  "oracle": {
+    "factory": "flyflash.onoa_oracle:create",
+    "schema_sha256": "b01aef1129afc8780193c86886080c5e46d3d8370ea0ccda46c8caee7447387d",
+    "source_file": "/workspace/fly/flyflash/onoa_oracle.py",
+    "source_sha256": "bac001c3419ff6b14d72a03821b5e6a5e5e8caad98aec15245883eeab08cb561",
+    "declared_engine_files": {
+      "/workspace/fly/scripts/onoa-worker.mjs": "bc366ffe8032c92dd1f9dfa33b04c40a4f93f0b1d909da99df6b6819f0ddfc50",
+      "/workspace/fly/vendor/dtox_engineering/lib/onoa-core.js": "a9dd165334d0cc54481681405bb364cf1dfe88ddb2496e9377ae11866598cea0",
+      "/workspace/fly/vendor/dtox_engineering/lib/ers-transport.js": "968e6a0652f8e77952da8c240f014b885d3492422e5d06144d4624317d84508e",
+      "/workspace/fly/vendor/dtox_engineering/SNAPSHOT.json": "4d95b9d6c112ce4422967fd5bdaf137ce7e5caf0ee2a59e7326b89986cd8ea35"
+    }
+  },
+  "search_manifest_sha256": "bf592855427877b157c1bff50d22520ab8a066e4922f47a0bd81c86d510d934b",
+  "source_sha256": {
+    "/workspace/fly/scripts/Shortlist-Gate-Stacks.py": "053312c8266ddb9a493c0d2edde3112de55d2cc09345e14e5c144abe3e700e05",
+    "/workspace/fly/shortlist/selection.py": "319166708474732267d339c17517511abe9090625aaf985c563c1791d1ef1df8",
+    "/workspace/fly/validation/native-worker.mjs": "1708c1629790f4e92c30b366abc0884c71b9141db9f65978a113d0ba739bf706",
+    "/workspace/fly/validation/protocol.py": "d24382ac72ade14a8c3987cbc59bbb6588dfcafa5c97d22fe99314360f9ffc8a",
+    "configs/gate_stack_shortlist.json": "2403419b847d70823326f841c401eb68ac507ffc3fe5828f2c20b9cac9cf8532"
+  },
+  "fixed_search_code": {
+    "__init__.py": "91ed5c24470296380ff3c9cdb98aa522fb927fba25c53ce2143cc3c2e775eb7b",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "cli.py": "ef68874df8ad85673663153998f6b3d827b22047f8119346d8b882a99b7b0277",
+    "explain.py": "9469fa0395ad969c4a848269ea8cc35125da87c174abf6219853e0e03ffe81c5",
+    "fixture_oracle.py": "f0a246fd4ca304d9e07ff969630f2428eab910fec6000b9c94656a0fd9049c3a",
+    "graph.py": "21a4c4f4daaf32f60e923879048c8a40cbf1ee53bddb6c2694caab602bd4c621",
+    "metrics.py": "0b9bfd09f882371660f9190797e86b79b085514faf39a513477199eeca1d5945",
+    "models.py": "b22931d6573a71517edeeae2a7847b2c31a6ae8cf9bc60777af3f35e693fa1af",
+    "onoa_oracle.py": "bac001c3419ff6b14d72a03821b5e6a5e5e8caad98aec15245883eeab08cb561",
+    "oracle.py": "55cea7e66adf1721e66ae5cc8db50871790f76f98013581015693f56de8c231e",
+    "report.py": "a5ced2e763c04fd75e0f8fe1da5fe66e1bd54569b1debdf099b1c3113303b8a5",
+    "search.py": "4f5395eab7c4d7cff2abf3429305f1caddaaa481a48c23a21178aeb099a94520",
+    "space.py": "f25ca7787b9d0cf2c5e4b711f4c57c293df0292a542a0af7665f556decf8e0ab",
+    "util.py": "44332b68979895db43d1496fbe0b17131135a4b9bad5f375c897dc7dbaf2085f",
+    "visualize.py": "466435f93db1b2e36421d825ba616d2055edbbac6f82520cc87535f1888c4dfd"
+  },
+  "claim": "EXISTING_COMPACT_MODEL_ONLY; no independent literature/TCAD/measurement validation"
+}

@@ -1,0 +1,1274 @@
+{
+  "candidate": {
+    "dtox_nm": 4.0,
+    "trap_nm": 6.5,
+    "trap_e18": 30.0,
+    "sio_box_nm": 6.5,
+    "alo_box_nm": 5.0,
+    "radius_nm": 55.0,
+    "n_peak_pos": 0.5,
+    "n_width": 0.15,
+    "n_height": 0.0,
+    "n_left": 0.0,
+    "n_right": 0.0,
+    "n_skew": 0.0
+  },
+  "profile": {
+    "z_angstrom": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0,
+      16.0,
+      17.0,
+      18.0,
+      19.0,
+      20.0,
+      21.0,
+      22.0,
+      23.0,
+      24.0,
+      25.0,
+      26.0,
+      27.0,
+      28.0,
+      29.0,
+      30.0,
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "N": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "N_unit": "at.%",
+    "grid_angstrom": 1.0,
+    "representation": "asymmetric_gaussian_endpoint_taper_v1"
+  },
+  "metrics_by_steps": {
+    "12": {
+      "pgm": 4.9456,
+      "ers": 4.3283,
+      "retention_e": 82.1824,
+      "retention_h": null,
+      "memory_window": 9.2739
+    },
+    "24": {
+      "pgm": 4.9737,
+      "ers": 4.3283,
+      "retention_e": 82.1824,
+      "retention_h": null,
+      "memory_window": 9.302
+    },
+    "48": {
+      "pgm": 4.969,
+      "ers": 4.3283,
+      "retention_e": 82.1824,
+      "retention_h": null,
+      "memory_window": 9.2974
+    }
+  },
+  "native_metrics_48step": {
+    "pgmRequiredV": 20.2734,
+    "pgmTargetReached": true,
+    "ersRequiredV": 16.7813,
+    "ersTargetReached": true,
+    "operable": false,
+    "breakdown": true,
+    "breakdownLayers": [
+      "dtox"
+    ],
+    "breakdownVoltageV": 17.9603,
+    "breakdownStrengthFactor": 1.2,
+    "currentMaterialReady": false,
+    "materialTargetRequired": true,
+    "materialDevelopmentTargets": [
+      {
+        "key": "dtox",
+        "layer": "TOX",
+        "material": "SiO₂ / SiON / SiN",
+        "fieldMVcm": 14.732492313230798,
+        "limitMVcm": 12.6,
+        "utilizationPct": 116.92454216849842,
+        "depthA": 0,
+        "failed": true,
+        "operation": "PGM",
+        "currentReady": false,
+        "nominalCurrentMVcm": 10.5,
+        "nominalRequiredMVcm": 12.2771,
+        "improvementPct": 16.9245
+      },
+      {
+        "key": "trap",
+        "layer": "Trap",
+        "material": "SiN → SiO₂ · O 0–66.7 at.%",
+        "fieldMVcm": 8.92735775397972,
+        "limitMVcm": 15.6,
+        "utilizationPct": 57.226652269100775,
+        "depthA": 0,
+        "failed": false,
+        "operation": "PGM",
+        "currentReady": true,
+        "nominalCurrentMVcm": 13,
+        "nominalRequiredMVcm": 7.4395,
+        "improvementPct": 0
+      },
+      {
+        "key": "sioBox",
+        "layer": "SiO₂ BOX",
+        "material": "SiO₂ ↔ SiN",
+        "fieldMVcm": 12.37246451189911,
+        "limitMVcm": 12.6,
+        "utilizationPct": 98.19416279285008,
+        "depthA": 0,
+        "failed": false,
+        "operation": "PGM",
+        "currentReady": true,
+        "nominalCurrentMVcm": 10.5,
+        "nominalRequiredMVcm": 10.3104,
+        "improvementPct": 0
+      },
+      {
+        "key": "aloBox",
+        "layer": "Al₂O₃ BOX",
+        "material": "Al₂O₃ ↔ HfO₂",
+        "fieldMVcm": 4.389958455221994,
+        "limitMVcm": 12,
+        "utilizationPct": 36.58298712684995,
+        "depthA": 0,
+        "failed": false,
+        "operation": "PGM",
+        "currentReady": true,
+        "nominalCurrentMVcm": 10,
+        "nominalRequiredMVcm": 3.6583,
+        "improvementPct": 0
+      },
+      {
+        "operation": "PGM",
+        "currentReady": false,
+        "nominalCurrentMVcm": null,
+        "nominalRequiredMVcm": null,
+        "improvementPct": null
+      }
+    ],
+    "pgmTargetMaterialGap": true,
+    "ersTargetMaterialGap": false,
+    "breakdownChecks": {
+      "pgm": {
+        "operation": "PGM",
+        "gateV": 21,
+        "failed": true,
+        "failedLayers": [
+          "dtox"
+        ],
+        "rows": [
+          {
+            "key": "dtox",
+            "layer": "TOX",
+            "material": "SiO₂ / SiON / SiN",
+            "fieldMVcm": 14.732492313230798,
+            "limitMVcm": 12.6,
+            "utilizationPct": 116.92454216849842,
+            "depthA": 0,
+            "failed": true
+          },
+          {
+            "key": "trap",
+            "layer": "Trap",
+            "material": "SiN → SiO₂ · O 0–66.7 at.%",
+            "fieldMVcm": 8.92735775397972,
+            "limitMVcm": 15.6,
+            "utilizationPct": 57.226652269100775,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "sioBox",
+            "layer": "SiO₂ BOX",
+            "material": "SiO₂ ↔ SiN",
+            "fieldMVcm": 12.37246451189911,
+            "limitMVcm": 12.6,
+            "utilizationPct": 98.19416279285008,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "aloBox",
+            "layer": "Al₂O₃ BOX",
+            "material": "Al₂O₃ ↔ HfO₂",
+            "fieldMVcm": 4.389958455221994,
+            "limitMVcm": 12,
+            "utilizationPct": 36.58298712684995,
+            "depthA": 0,
+            "failed": false
+          }
+        ]
+      },
+      "ers": {
+        "operation": "ERS",
+        "gateV": -20,
+        "failed": true,
+        "failedLayers": [
+          "dtox"
+        ],
+        "rows": [
+          {
+            "key": "dtox",
+            "layer": "TOX",
+            "material": "SiO₂ / SiON / SiN",
+            "fieldMVcm": 14.030945060219809,
+            "limitMVcm": 12.6,
+            "utilizationPct": 111.35670682714134,
+            "depthA": 0,
+            "failed": true
+          },
+          {
+            "key": "trap",
+            "layer": "Trap",
+            "material": "SiN → SiO₂ · O 0–66.7 at.%",
+            "fieldMVcm": 8.502245479980688,
+            "limitMVcm": 15.6,
+            "utilizationPct": 54.5015735896198,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "sioBox",
+            "layer": "SiO₂ BOX",
+            "material": "SiO₂ ↔ SiN",
+            "fieldMVcm": 11.78329953514201,
+            "limitMVcm": 12.6,
+            "utilizationPct": 93.51825027890484,
+            "depthA": 0,
+            "failed": false
+          },
+          {
+            "key": "aloBox",
+            "layer": "Al₂O₃ BOX",
+            "material": "Al₂O₃ ↔ HfO₂",
+            "fieldMVcm": 4.180912814497137,
+            "limitMVcm": 12,
+            "utilizationPct": 34.84094012080947,
+            "depthA": 0,
+            "failed": false
+          }
+        ]
+      }
+    },
+    "fixedPgmDeltaVthV": 4.969,
+    "fixedErsDeltaVthV": -4.3283,
+    "retention10sPct": 96.4465,
+    "retention10yPct": 82.1824,
+    "mw0V": 4.969,
+    "mw10sV": 4.7925,
+    "mw10yV": 4.0837,
+    "capacitanceFcm2": 2.424684099877871e-07,
+    "equivalentSiO2Nm": 16.675,
+    "effectiveEotNm": 14.2416,
+    "pgmWkbAction": 20.15334,
+    "ersWkbAction": 29.38202,
+    "leakageAcm2": 1.2100838143689215e-23,
+    "retentionIndex": 3.60746,
+    "wlRetentionEscapeRateRatio": 1.003694,
+    "wlRetentionLossSeverityPct": 0.1179,
+    "wlGateEscapeWkbAction": 140.27562,
+    "wlGateWeightedSiNFraction": 0,
+    "wlGateWeightedHfO2Fraction": 0,
+    "trapStoredChargeCentroid": 0.498348,
+    "trapChannelEscapeWkbAction": 68.72851,
+    "trapGateEscapeWkbAction": 160.89832,
+    "trapCentroidEscapeRateRatio": 1.003694,
+    "fieldsPgmMVcm": {
+      "dtox": 14.234,
+      "trap": 8.476,
+      "sioBox": 11.8052,
+      "aloBox": 4.2471
+    },
+    "fieldsErsMVcm": {
+      "dtox": 13.5562,
+      "trap": 8.0724,
+      "sioBox": 11.2431,
+      "aloBox": 4.0449
+    },
+    "voltageShares": {
+      "dtox": 0.271124,
+      "trap": 0.262354,
+      "sioBox": 0.3654,
+      "aloBox": 0.101122
+    },
+    "dtoxAverageNAtPercent": 0,
+    "electronSheetCapacityCm2": 22161722727272.95,
+    "holeSheetCapacityCm2": 11095381818181.932,
+    "trapSecondaryPercent": 0,
+    "trapOAtPercent": 0,
+    "trapCompositionCentroid": 0.5,
+    "sioBoxSecondaryPercent": 0,
+    "sioBoxCompositionCentroid": 0.5,
+    "aloBoxSecondaryPercent": 0,
+    "aloBoxCompositionCentroid": 0.5,
+    "score": 53.6411,
+    "scoreComponents": {
+      "pgm": 0.5403666666666668,
+      "ers": 0.6788166666666666,
+      "retention": 0.42956000000000005,
+      "mw": 0.4969
+    },
+    "memoryWindowV": 9.2974,
+    "chargeScoreMode": "pgm",
+    "eraseDiagnostics": {
+      "gateElectronCurrentAcm2": 1.763331829404726e-22,
+      "gateWkbAction": 66.85762049156398,
+      "gateBarrierEV": 3.4499999999999997,
+      "channelHoleSupplyCm2PerUs": 8933203011822.658,
+      "electronSheetCm2": 0,
+      "holeSheetCm2": 11093689006195.568,
+      "electronCentroidNm": null,
+      "holeCentroidNm": 7.366649428794808,
+      "centroidOrigin": "channel / TOX interface",
+      "gateElectronSource": "gate",
+      "holeSource": "channel"
+    },
+    "physicsEngine": "ctf-shared-local-bin-transient-wkb/v6",
+    "physicsFidelity": "1 Å local-bin · 12-step PGM/ERS · charge-field feedback · 8-iteration target solve",
+    "programTransientSteps": 48,
+    "eraseTransientSteps": 48,
+    "targetSearchIterations": 8,
+    "localTransientBinCount": 224,
+    "chargeFieldTrace": {
+      "program": [
+        {
+          "step": 1,
+          "effectiveVoltageV": 21,
+          "storedV": 0.322501,
+          "boxWkbAction": 137.15673,
+          "backLoss": 0.00295096,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 2,
+          "effectiveVoltageV": 20.92689,
+          "storedV": 0.617902,
+          "boxWkbAction": 137.169383,
+          "backLoss": 0.00294714,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 3,
+          "effectiveVoltageV": 20.85612,
+          "storedV": 0.88923,
+          "boxWkbAction": 137.181629,
+          "backLoss": 0.00294362,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 4,
+          "effectiveVoltageV": 20.78793,
+          "storedV": 1.139148,
+          "boxWkbAction": 137.193429,
+          "backLoss": 0.00294024,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 5,
+          "effectiveVoltageV": 20.7224,
+          "storedV": 1.369992,
+          "boxWkbAction": 137.204765,
+          "backLoss": 0.002937,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 6,
+          "effectiveVoltageV": 20.65957,
+          "storedV": 1.583799,
+          "boxWkbAction": 137.215634,
+          "backLoss": 0.00293389,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 7,
+          "effectiveVoltageV": 20.5994,
+          "storedV": 1.782352,
+          "boxWkbAction": 137.226042,
+          "backLoss": 0.00293092,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 8,
+          "effectiveVoltageV": 20.54182,
+          "storedV": 1.967205,
+          "boxWkbAction": 137.236002,
+          "backLoss": 0.00292808,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 9,
+          "effectiveVoltageV": 20.48674,
+          "storedV": 2.139719,
+          "boxWkbAction": 137.245528,
+          "backLoss": 0.00292536,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 10,
+          "effectiveVoltageV": 20.43406,
+          "storedV": 2.301088,
+          "boxWkbAction": 137.254639,
+          "backLoss": 0.00292277,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 11,
+          "effectiveVoltageV": 20.38365,
+          "storedV": 2.45236,
+          "boxWkbAction": 137.263355,
+          "backLoss": 0.00292028,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 12,
+          "effectiveVoltageV": 20.33542,
+          "storedV": 2.594457,
+          "boxWkbAction": 137.271694,
+          "backLoss": 0.00291791,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 13,
+          "effectiveVoltageV": 20.28925,
+          "storedV": 2.728195,
+          "boxWkbAction": 137.279678,
+          "backLoss": 0.00291564,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 14,
+          "effectiveVoltageV": 20.24502,
+          "storedV": 2.854295,
+          "boxWkbAction": 137.287323,
+          "backLoss": 0.00291347,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 15,
+          "effectiveVoltageV": 20.20264,
+          "storedV": 2.9734,
+          "boxWkbAction": 137.29465,
+          "backLoss": 0.00291139,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 16,
+          "effectiveVoltageV": 20.16201,
+          "storedV": 3.086081,
+          "boxWkbAction": 137.301674,
+          "backLoss": 0.0029094,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 17,
+          "effectiveVoltageV": 20.12302,
+          "storedV": 3.192849,
+          "boxWkbAction": 137.308413,
+          "backLoss": 0.00290749,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 18,
+          "effectiveVoltageV": 20.08559,
+          "storedV": 3.294162,
+          "boxWkbAction": 137.314883,
+          "backLoss": 0.00290566,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 19,
+          "effectiveVoltageV": 20.04963,
+          "storedV": 3.39043,
+          "boxWkbAction": 137.321097,
+          "backLoss": 0.0029039,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 20,
+          "effectiveVoltageV": 20.01507,
+          "storedV": 3.482023,
+          "boxWkbAction": 137.32707,
+          "backLoss": 0.00290221,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 21,
+          "effectiveVoltageV": 19.98183,
+          "storedV": 3.569276,
+          "boxWkbAction": 137.332814,
+          "backLoss": 0.00290058,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 22,
+          "effectiveVoltageV": 19.94984,
+          "storedV": 3.652492,
+          "boxWkbAction": 137.338342,
+          "backLoss": 0.00289902,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 23,
+          "effectiveVoltageV": 19.91904,
+          "storedV": 3.731944,
+          "boxWkbAction": 137.343665,
+          "backLoss": 0.00289752,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 24,
+          "effectiveVoltageV": 19.88936,
+          "storedV": 3.807884,
+          "boxWkbAction": 137.348793,
+          "backLoss": 0.00289607,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 25,
+          "effectiveVoltageV": 19.86075,
+          "storedV": 3.880537,
+          "boxWkbAction": 137.353737,
+          "backLoss": 0.00289467,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 26,
+          "effectiveVoltageV": 19.83315,
+          "storedV": 3.950112,
+          "boxWkbAction": 137.358505,
+          "backLoss": 0.00289333,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 27,
+          "effectiveVoltageV": 19.80651,
+          "storedV": 4.0168,
+          "boxWkbAction": 137.363107,
+          "backLoss": 0.00289203,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 28,
+          "effectiveVoltageV": 19.78079,
+          "storedV": 4.080774,
+          "boxWkbAction": 137.36755,
+          "backLoss": 0.00289078,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 29,
+          "effectiveVoltageV": 19.75595,
+          "storedV": 4.142195,
+          "boxWkbAction": 137.371843,
+          "backLoss": 0.00288957,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 30,
+          "effectiveVoltageV": 19.73193,
+          "storedV": 4.201212,
+          "boxWkbAction": 137.375991,
+          "backLoss": 0.0028884,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 31,
+          "effectiveVoltageV": 19.70871,
+          "storedV": 4.257959,
+          "boxWkbAction": 137.380003,
+          "backLoss": 0.00288727,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 32,
+          "effectiveVoltageV": 19.68624,
+          "storedV": 4.312563,
+          "boxWkbAction": 137.383884,
+          "backLoss": 0.00288618,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 33,
+          "effectiveVoltageV": 19.6645,
+          "storedV": 4.36514,
+          "boxWkbAction": 137.387639,
+          "backLoss": 0.00288512,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 34,
+          "effectiveVoltageV": 19.64344,
+          "storedV": 4.415798,
+          "boxWkbAction": 137.391276,
+          "backLoss": 0.0028841,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 35,
+          "effectiveVoltageV": 19.62305,
+          "storedV": 4.464637,
+          "boxWkbAction": 137.394799,
+          "backLoss": 0.00288311,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 36,
+          "effectiveVoltageV": 19.60328,
+          "storedV": 4.511751,
+          "boxWkbAction": 137.398212,
+          "backLoss": 0.00288215,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 37,
+          "effectiveVoltageV": 19.58412,
+          "storedV": 4.557225,
+          "boxWkbAction": 137.401521,
+          "backLoss": 0.00288122,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 38,
+          "effectiveVoltageV": 19.56554,
+          "storedV": 4.601142,
+          "boxWkbAction": 137.40473,
+          "backLoss": 0.00288032,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 39,
+          "effectiveVoltageV": 19.54752,
+          "storedV": 4.643575,
+          "boxWkbAction": 137.407843,
+          "backLoss": 0.00287944,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 40,
+          "effectiveVoltageV": 19.53003,
+          "storedV": 4.684596,
+          "boxWkbAction": 137.410863,
+          "backLoss": 0.00287859,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 41,
+          "effectiveVoltageV": 19.51305,
+          "storedV": 4.724271,
+          "boxWkbAction": 137.413796,
+          "backLoss": 0.00287777,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 42,
+          "effectiveVoltageV": 19.49655,
+          "storedV": 4.762661,
+          "boxWkbAction": 137.416644,
+          "backLoss": 0.00287697,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 43,
+          "effectiveVoltageV": 19.48053,
+          "storedV": 4.799824,
+          "boxWkbAction": 137.41941,
+          "backLoss": 0.00287619,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 44,
+          "effectiveVoltageV": 19.46497,
+          "storedV": 4.835816,
+          "boxWkbAction": 137.422098,
+          "backLoss": 0.00287544,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 45,
+          "effectiveVoltageV": 19.44984,
+          "storedV": 4.870686,
+          "boxWkbAction": 137.42471,
+          "backLoss": 0.00287471,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 46,
+          "effectiveVoltageV": 19.43513,
+          "storedV": 4.904484,
+          "boxWkbAction": 137.42725,
+          "backLoss": 0.002874,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 47,
+          "effectiveVoltageV": 19.42082,
+          "storedV": 4.937255,
+          "boxWkbAction": 137.42972,
+          "backLoss": 0.0028733,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 48,
+          "effectiveVoltageV": 19.40691,
+          "storedV": 4.969041,
+          "boxWkbAction": 137.432123,
+          "backLoss": 0.00287263,
+          "feedbackIterations": 0
+        }
+      ],
+      "erase": [
+        {
+          "step": 1,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 1.819719,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359432,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 18
+        },
+        {
+          "step": 2,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 3.863431,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 17
+        },
+        {
+          "step": 3,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.240175,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 4,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.31001,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 5,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.323123,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 6,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.325704,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 7,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.326312,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 8,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.326542,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 9,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.32669,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 10,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.326814,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 11,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.326926,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 12,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327029,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 13,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327123,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 14,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.32721,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 15,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.32729,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 16,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327364,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 17,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327433,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 18,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327497,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 19,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327556,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 20,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327611,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 21,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327663,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 22,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327711,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 23,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327756,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 24,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327798,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 25,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327837,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 26,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327874,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 27,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327909,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 28,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327942,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 29,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.327973,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 30,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328002,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 31,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.32803,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 32,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328056,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 33,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328081,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 34,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328104,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 35,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328126,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 36,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328148,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 37,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328168,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 38,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328187,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 39,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328205,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 40,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328223,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 41,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.32824,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 42,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328255,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 43,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328271,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 44,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328285,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 45,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328299,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 46,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328313,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 47,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328325,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        },
+        {
+          "step": 48,
+          "effectiveVoltageV": 20,
+          "electronV": 0,
+          "holeV": 4.328338,
+          "boxWkbAction": 137.329675,
+          "emissionBoost": 0.00359456,
+          "gateElectronCurrentAcm2": 1.763331829404726e-22,
+          "feedbackIterations": 0
+        }
+      ]
+    },
+    "saturation": {
+      "capacityCeilingV": 8.65615,
+      "fillPercent": 57.4048,
+      "screeningPenaltyV": 0,
+      "backTunnelingPenaltyV": 0.47364
+    }
+  },
+  "original_initial_reference": true
+}

@@ -6,6 +6,38 @@
 
 모델은 공식 초파리 배선을 고정한 방향 그래프 신경망입니다. 생물학적 발화/스파이크 시뮬레이터가 아닙니다. 같은 평가 예산에서 재배선 그래프/MLP/Sobol/TPE/일반 coarse-refine과 비교하며, 실제 compact engine을 매번 호출합니다. 독립 정공 retention과 완전한 FN/DT/PF/TAT 분해는 원본 API에 없어 null/미제공으로 표시합니다.
 
+<!-- gate-stack-shortlist:start -->
+## 초파리가 실제로 제안한 gate stack 10개
+
+**제안 방향은 DTOX 2 nm + 두껍고 trap 밀도가 높은 SiN + 두꺼운 SiO₂ BOX + 얇은 Al₂O₃ BOX입니다.** 10개 모두 DTOX N 피크 높이는 0이며, N은 channel→trap 방향의 선형 프로파일입니다. 공식 그래프 두 개/검색 seed 세 개로 새 NumPy CPU 탐색을 실행하고 실제 초파리 제안 280개에서 중복·공통 초기점을 제외해 추렸습니다. 상세한 [설계·개선·제약·출처](docs/gate_stack_shortlist/README.md), [CSV](docs/gate_stack_shortlist/candidates.csv), [정확한 입력 JSON](docs/gate_stack_shortlist/replay_inputs.json)을 제공합니다.
+
+후보군은 Sobol·기존 우수점 변이·N 프로파일 변이로 만들었고 초파리 배선 신경망이 그중 다음 평가 대상을 선택했습니다. 층 순서는 **DTOX / SiN trap / SiO₂ BOX / Al₂O₃ BOX**, 두께와 반경 R은 nm입니다. Nt 단위는 ×10¹⁸ cm⁻³, N은 at.%입니다. 순위는 원래 +21/−20 V 조건에서 PGM·ERS·전자 retention의 평균 상대 개선율로 정했고, 파생 memory window를 중복 가산하지 않았습니다. 같은 설계군의 변형 10개이며 모두 seed31에서 나와 독립 seed 재현성이 입증된 결과가 아닙니다.
+
+아래 성능은 추가 검사한 **PGM +19 V/10 µs, ERS −19 V/100 µs, 85°C/10년, 원본 48단계, EBD 강도 계수 1.0** 조건입니다. 같은 조건의 기준 B0는 `4 / 6.5 / 6.5 / 5 nm`, Nt30, R55, N0이며 window **6.6254 V**, retention **82.1824%**입니다. B0 자체는 retention/EBD 목표 미달이므로 상용·기성 소자를 이긴 비교가 아닙니다.
+
+| 후보 | 층별 두께 nm | Nt | R nm | N: channel→trap | window V | Δwindow % | retention % |
+|---|---|---:|---:|---|---:|---:|---:|
+| [F01](docs/gate_stack_shortlist/designs/F01.json) | 2 / 10 / 10 / 3 | 60.000 | 500.000 | 0.000→10.000 | 20.6376 | +211.5 | 86.7832 |
+| [F02](docs/gate_stack_shortlist/designs/F02.json) | 2 / 10 / 10 / 3 | 60.000 | 500.000 | 0.000→9.132 | 20.4694 | +209.0 | 87.1989 |
+| [F03](docs/gate_stack_shortlist/designs/F03.json) | 2 / 10 / 10 / 3 | 58.409 | 500.000 | 0.000→10.000 | 20.4076 | +208.0 | 86.7833 |
+| [F04](docs/gate_stack_shortlist/designs/F04.json) | 2 / 10 / 9.7 / 3 | 60.000 | 500.000 | 0.000→10.000 | 20.4303 | +208.4 | 85.6094 |
+| [F05](docs/gate_stack_shortlist/designs/F05.json) | 2 / 9.8 / 10 / 3 | 60.000 | 500.000 | 0.000→10.000 | 20.3345 | +206.9 | 86.7927 |
+| [F06](docs/gate_stack_shortlist/designs/F06.json) | 2 / 10 / 9.7 / 3 | 58.801 | 494.867 | 0.000→10.000 | 20.2602 | +205.8 | 85.6099 |
+| [F07](docs/gate_stack_shortlist/designs/F07.json) | 2 / 10 / 9.9 / 3 | 56.867 | 487.357 | 0.000→10.000 | 20.1192 | +203.7 | 86.4063 |
+| [F08](docs/gate_stack_shortlist/designs/F08.json) | 2 / 10 / 10 / 3.2 | 55.423 | 500.000 | 0.000→10.000 | 20.0427 | +202.5 | 87.1729 |
+| [F09](docs/gate_stack_shortlist/designs/F09.json) | 2 / 9.4 / 10 / 3 | 60.000 | 500.000 | 0.000→10.000 | 19.7282 | +197.8 | 86.8114 |
+| [F10](docs/gate_stack_shortlist/designs/F10.json) | 2 / 9.8 / 10 / 3 | 55.639 | 500.000 | 0.466→10.000 | 19.6807 | +197.0 | 86.5629 |
+
+**+19/−19 V 조건에서는 10개 모두 원본 EBD×1.0·목표·24→48 수렴 기준을 통과했습니다.** 원래 +21/−20 V에서는 EBD×1.2만 충족하고 엄격한 수렴/EBD×1.0은 미달했습니다. 두 조건의 개선율을 섞지 않았습니다. R≈487~500 nm는 채널 지름 약1 µm로, 좁은 최신 NAND 셀과 같은 스케일이 아닙니다. 반경 고정 대조도 상세 보고서에 있습니다. **독립 TCAD/실측/논문 수치 대조는 미완료이며, 초파리 구조의 일반적 우위를 입증한 결과도 아닙니다.**
+
+```powershell
+python scripts/Replay-Gate-Stacks.py
+python scripts/Replay-Gate-Stacks.py --conservative
+```
+
+[원본 출력·공식 그래프·6개 최종 모델 증거 묶음](docs/gate_stack_shortlist/evidence.tar.xz)을 GitHub에도 보존합니다. `python -m tarfile -e docs/gate_stack_shortlist/evidence.tar.xz runs/gate_stack_evidence`로 풀 수 있습니다. 원본 계산식은 변경하지 않았습니다.
+<!-- gate-stack-shortlist:end -->
+
 ## Windows PowerShell 설치
 
 Python 3.10 이상과 **Node.js 22.13 이상**을 사용합니다. Node는 기존 JavaScript 물리 엔진 실행에 필요하며 npm install은 필요 없습니다. 코드가 GitHub에 있는 경우:

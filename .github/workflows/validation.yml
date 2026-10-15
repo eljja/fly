@@ -35,3 +35,7 @@ jobs:
         run: node --test vendor/dtox_engineering/tests/ers-eot-objective.test.mjs vendor/dtox_engineering/tests/extreme-conditions.test.mjs
       - name: CPU pipeline smoke
         run: python -m flyflash run --config configs/smoke.json
+      - name: Published gate-stack candidate replay at original pulses
+        run: python scripts/Replay-Gate-Stacks.py
+      - name: Published gate-stack candidate replay at conservative pulses
+        run: python scripts/Replay-Gate-Stacks.py --conservative

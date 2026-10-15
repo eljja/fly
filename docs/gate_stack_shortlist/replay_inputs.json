@@ -1,0 +1,252 @@
+[
+  {
+    "id": "F01",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15699828454268905,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.5433,
+      "ers": 9.9011,
+      "retention_e": 86.7832,
+      "retention_h": null,
+      "memory_window": 23.4443
+    },
+    "physical_input_sha256": "a30d241fd7977556b9441d41cbdd75f96641a6d005c09349c6de8f48beb1dec3"
+  },
+  {
+    "id": "F02",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.3,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 9.132317690685474,
+      "n_skew": 0.6958936135847393
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.3759,
+      "ers": 9.8908,
+      "retention_e": 87.1989,
+      "retention_h": null,
+      "memory_window": 23.2667
+    },
+    "physical_input_sha256": "78fb59177378bc25982c62bab347ffa220a341845ea22fd5fe10e6bc3cee16fc"
+  },
+  {
+    "id": "F03",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 58.408872296314996,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.3,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.6454539612260985
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.2684,
+      "ers": 9.9011,
+      "retention_e": 86.7833,
+      "retention_h": null,
+      "memory_window": 23.1694
+    },
+    "physical_input_sha256": "236dacb5eea63130722c107528260d46170121b7c0001c8a7cb7c195cefec4ce"
+  },
+  {
+    "id": "F04",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 60.0,
+      "sio_box_nm": 9.7,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.6889625075092163
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.5585,
+      "ers": 9.698,
+      "retention_e": 85.6094,
+      "retention_h": null,
+      "memory_window": 23.2565
+    },
+    "physical_input_sha256": "fa57e7c8c1ae995388db80926c46793b4a740de1361b0b1101e1f58f3ff4da5d"
+  },
+  {
+    "id": "F05",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 9.8,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.4705,
+      "ers": 9.6612,
+      "retention_e": 86.7927,
+      "retention_h": null,
+      "memory_window": 23.1317
+    },
+    "physical_input_sha256": "b7c5b3fc1a945fb5ec83a6e393036aa9fe21c369e1f9d3c8d208a6c862a34f8f"
+  },
+  {
+    "id": "F06",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 58.80136014554758,
+      "sio_box_nm": 9.7,
+      "alo_box_nm": 3.0,
+      "radius_nm": 494.8672256047965,
+      "n_peak_pos": 0.15,
+      "n_width": 0.3,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.3573,
+      "ers": 9.6963,
+      "retention_e": 85.6099,
+      "retention_h": null,
+      "memory_window": 23.0536
+    },
+    "physical_input_sha256": "41954a3ed28cc98293c13ba69d6c6b77742405bfe1239f0bd345147bca3fb242"
+  },
+  {
+    "id": "F07",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 56.86655426679266,
+      "sio_box_nm": 9.9,
+      "alo_box_nm": 3.0,
+      "radius_nm": 487.35693014056096,
+      "n_peak_pos": 0.15,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.5775083839228419
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.0163,
+      "ers": 9.829,
+      "retention_e": 86.4063,
+      "retention_h": null,
+      "memory_window": 22.8453
+    },
+    "physical_input_sha256": "611d9f01a681f4e6fcf2290cc47e117cf0b7a69625c3b5b959feea4d488ea2e4"
+  },
+  {
+    "id": "F08",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 10.0,
+      "trap_e18": 55.422568451016794,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.2,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "expected_metrics_48step": {
+      "pgm": 12.7619,
+      "ers": 9.9537,
+      "retention_e": 87.1729,
+      "retention_h": null,
+      "memory_window": 22.7157
+    },
+    "physical_input_sha256": "4be608bfbab67f52030952aa8e70723d2a485d63b7bae4c5214bcd6e94fe8c15"
+  },
+  {
+    "id": "F09",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 9.4,
+      "trap_e18": 60.0,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.3,
+      "n_height": 0.0,
+      "n_left": 0.0,
+      "n_right": 10.0,
+      "n_skew": 0.6520439312805064
+    },
+    "expected_metrics_48step": {
+      "pgm": 13.3172,
+      "ers": 9.1867,
+      "retention_e": 86.8114,
+      "retention_h": null,
+      "memory_window": 22.5039
+    },
+    "physical_input_sha256": "d51f4ea109f103e5559d260b6498582e453e0094ac9847f827c137fc08a8869b"
+  },
+  {
+    "id": "F10",
+    "candidate": {
+      "dtox_nm": 2.0,
+      "trap_nm": 9.8,
+      "trap_e18": 55.63894613523403,
+      "sio_box_nm": 10.0,
+      "alo_box_nm": 3.0,
+      "radius_nm": 500.0,
+      "n_peak_pos": 0.15,
+      "n_width": 0.05,
+      "n_height": 0.0,
+      "n_left": 0.4658584015454307,
+      "n_right": 10.0,
+      "n_skew": 0.7
+    },
+    "expected_metrics_48step": {
+      "pgm": 12.6726,
+      "ers": 9.6629,
+      "retention_e": 86.5629,
+      "retention_h": null,
+      "memory_window": 22.3356
+    },
+    "physical_input_sha256": "c446c0b282195f130175b02639fb154b018af1bd1cdc2e6b7e231a77671d0c48"
+  }
+]

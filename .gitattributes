@@ -1,4 +1,6 @@
 * text=auto eol=lf
+*.xz -text
+*.gz -text
 *.npz -text
 *.png -text
 *.feather -text

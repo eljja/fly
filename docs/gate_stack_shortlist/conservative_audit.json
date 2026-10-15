@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "new_calls_this_invocation": 0,
+  "saved_physical_contexts": 22,
+  "selected": 10,
+  "selected_material_ready": 10,
+  "selected_targets_met": 10,
+  "selected_converged": 10,
+  "invariant_failures": 0,
+  "original_shortlist_ranking_unchanged": true,
+  "independent_TCAD_measurement": false
+}
