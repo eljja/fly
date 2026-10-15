@@ -1,0 +1,61 @@
+{
+  "workflow_url": "https://github.com/eljja/fly/actions/runs/38749594575",
+  "run_id": 38749594575,
+  "tested_commit_sha": "7d404957b7289fa2dc26d974a64c3dac2f818112",
+  "tested_tree_sha": "7cdd6d073e504d1f3c2c61e2a6acfdb283469990",
+  "conclusion": "success",
+  "scope": [
+    "27 Python tests on each OS",
+    "original native engine EOT/bipolar and extreme-condition tests",
+    "CPU pipeline smoke",
+    "10 published designs replayed at +21/-20 V",
+    "same 10 designs replayed at +19/-19 V with EBD factor 1.0"
+  ],
+  "jobs": [
+    {
+      "job_id": 116472190708,
+      "name": "validate (ubuntu-latest)",
+      "conclusion": "success",
+      "steps": [
+        "Set up job",
+        "Run actions/checkout@v4",
+        "Run actions/setup-python@v5",
+        "Run actions/setup-node@v4",
+        "Install research dependencies",
+        "Install CPU PyTorch",
+        "Python invariants, adapter parity and validation protocol",
+        "Original engine EOT, bipolar transport and extreme conditions",
+        "CPU pipeline smoke",
+        "Published gate-stack candidate replay at original pulses",
+        "Published gate-stack candidate replay at conservative pulses",
+        "Post Run actions/setup-node@v4",
+        "Post Run actions/setup-python@v5",
+        "Post Run actions/checkout@v4",
+        "Complete job"
+      ]
+    },
+    {
+      "job_id": 116472191040,
+      "name": "validate (windows-latest)",
+      "conclusion": "success",
+      "steps": [
+        "Set up job",
+        "Run actions/checkout@v4",
+        "Run actions/setup-python@v5",
+        "Run actions/setup-node@v4",
+        "Install research dependencies",
+        "Install CPU PyTorch",
+        "Python invariants, adapter parity and validation protocol",
+        "Original engine EOT, bipolar transport and extreme conditions",
+        "CPU pipeline smoke",
+        "Published gate-stack candidate replay at original pulses",
+        "Published gate-stack candidate replay at conservative pulses",
+        "Post Run actions/setup-node@v4",
+        "Post Run actions/setup-python@v5",
+        "Post Run actions/checkout@v4",
+        "Complete job"
+      ]
+    }
+  ],
+  "independent_TCAD_measurement": false
+}
