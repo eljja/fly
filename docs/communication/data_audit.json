@@ -1,0 +1,14 @@
+{
+  "source_commit": "d600b655b27c52986124fdb48f6b968144e5e9f2",
+  "comparison_rows": 36,
+  "same_best_design_flywire_rewired": true,
+  "same_best_design_seed": 31,
+  "same_best_design_graph_seed": 11,
+  "graph_nodes": 256,
+  "graph_edges": 5821,
+  "chart_data": "sources/comparison.csv",
+  "new_physics_calls": 0,
+  "image_is_ai_generated_concept": true,
+  "F01_window_gain_pct": 211.4921363238446,
+  "F01_retention_delta_pp": 4.6007999999999925
+}

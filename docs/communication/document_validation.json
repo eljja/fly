@@ -1,0 +1,14 @@
+{
+  "paper_pages": 14,
+  "slides": 22,
+  "speaker_notes_pages": 5,
+  "all_22_slides_have_matching_notes": true,
+  "all_pdf_fonts_embedded": true,
+  "pdf_text_outside_page": [],
+  "numeric_checks_passed": true,
+  "identical_best_design_control_verified": true,
+  "new_physics_calls": 0,
+  "rendering": "LibreOffice headless in Linux; PDF previews visually inspected",
+  "native_Windows_PowerPoint_rendering_performed": false,
+  "independent_TCAD_measurement_validation": false
+}

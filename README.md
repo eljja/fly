@@ -1,5 +1,7 @@
 # FlyFlash: FlyWire를 이용한 flash 후보 선택 실험
 
+**비전공자용 설명 자료:** [논문형 보고서·발표·발표자 원고](docs/communication/README.md)를 제공합니다. 보고서는 14쪽, 발표는 본문 18장과 부록 4장이며 PDF와 편집 가능한 Word/PowerPoint가 있습니다. 현재 결론은 “좋은 후보는 찾았지만 초파리 고유 배선의 우위는 확인하지 못했다”입니다.
+
 빈 저장소에서 시작한 독립 연구 모듈입니다. **공식 FlyWire connections 파일을 검증했고, 기존 `eljja/dtox_engineering`의 ONOA/DTOX v6 엔진을 수식 변경 없이 연결했습니다.** [최종 실제 실험 결과](docs/PHYSICS_RESULTS.md)를 확인하세요. .gitattributes로 Windows에서도 LF를 보존해 원본 SHA 검사를 유지합니다. 원본 엔진은 `vendor/dtox_engineering`에 Git blob SHA가 검증된 스냅샷으로 보존합니다. [어댑터의 단위·조건·제약·제공 한계](docs/ONOA_ADAPTER.md)를 먼저 확인하세요.
 
 [추가 검증 결과](docs/VALIDATION_RESULTS.md): 기존 평가와 겹치지 않는 새 입력 768개, 수렴·대조 검산 포함 857회 추가 물리 호출을 완료했습니다. 원래 앙상블은 불확실성을 과소평가했고 별도 calibration/verification으로 구간을 보정했습니다. 41개 수렴 표본 중 31개만 사전 정밀 기준을 통과했습니다. 초파리 구조의 일반적인 우위나 독립 TCAD/실측 검증을 주장하지 않습니다.
