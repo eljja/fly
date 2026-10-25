@@ -11,23 +11,23 @@
   },
   {
     "path": "FlyFlash_Speaker_Notes_KO.docx",
-    "bytes": 41512,
-    "sha256": "3d273ec7870deef0629fb89e4b4a052dd800abe277f70b670d8da57fcb159376"
+    "bytes": 43370,
+    "sha256": "80815d71bd51e731d489f27ee1746d561016f7b45ef405d938d4ceb4f2a39239"
   },
   {
     "path": "FlyFlash_Speaker_Notes_KO.pdf",
-    "bytes": 231855,
-    "sha256": "149050f7e62ec3d748ee75f1f8b4f14b1ec1a1a8b6f02df4ca68d921cf480c1f"
+    "bytes": 313948,
+    "sha256": "49a2f33085b1f2a522ff488abd1e3a8f17d84f17b43eaa50af1a34596ec8ccea"
   },
   {
     "path": "FlyFlash_Talk_KO.pdf",
-    "bytes": 1312488,
-    "sha256": "84ef5eb88a64d1fa39309f1c0d075c66d11af7bcf6d57c2180d7af7b652b4a6d"
+    "bytes": 1457529,
+    "sha256": "f2a6de3d94c04f9bf57ef19be977981fe9e1c05b40508547b51ce604578d6b0d"
   },
   {
     "path": "FlyFlash_Talk_KO.pptx",
-    "bytes": 2844172,
-    "sha256": "a539d69f2a808f44ad8901d8d5572dc43f460d38dfd903de3b93b6728173f787"
+    "bytes": 2726000,
+    "sha256": "84e6d973268f7a36296a9a7b50480823b7aac603cacb010006ab932baf667166"
   },
   {
     "path": "PAPER_KO.md",
@@ -36,12 +36,17 @@
   },
   {
     "path": "README.md",
-    "bytes": 4446,
-    "sha256": "0655a209f0248c1906b54eff3840997b66f5f532bec6d43591b1ed6d2cb63486"
+    "bytes": 5882,
+    "sha256": "9d0e48d8442443f6ae05963ab2c1fcc0b59d7296288b161a556fc846ae0129dd"
   },
   {
     "path": "SPEAKER_NOTES_KO.md",
-    "bytes": 13292,
-    "sha256": "4892b39a799b631a9fd3ecfeef1c77526bab17870a17b500edf140a71d56188d"
+    "bytes": 20136,
+    "sha256": "9f8706af40432adcbfda8a78b4ec9f3baa690032627e6247e1acae2d19aef126"
+  },
+  {
+    "path": "TALK_OUTLINE_KO.md",
+    "bytes": 14862,
+    "sha256": "fc4229b03c2adf69a85d893b5aadc1008cd31de9d9308f53954014a9c492f9cc"
   }
 ]

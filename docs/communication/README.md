@@ -1,16 +1,22 @@
 # 초파리 배선으로 플래시 설계 후보를 고른 연구 — 설명 자료
 
-2026년 10월 19일 작성. 비전공자가 읽는 **논문 형식 연구 보고서**와 **약 15분 발표 자료**입니다. 논문은 미심사 초안이며 기존 실험 기록을 설명한 문서입니다. 새 물리 실험이나 독립 TCAD/실측 검증을 수행했다고 주장하지 않습니다.
+보고서는 2026년 10월 19일 작성, 발표는 **2026년 10월 26일 전면 개정**했습니다. 비전공자가 읽는 **논문 형식 연구 보고서**와 **약 17분 발표 자료**입니다. 논문은 미심사 초안이며 기존 실험 기록을 설명한 문서입니다. 새 물리 실험이나 독립 TCAD/실측 검증을 수행했다고 주장하지 않습니다.
 
 > 좋은 설계 후보는 찾았습니다. 그러나 초파리 고유 배선이 기존 방법이나 사람보다 낫다는 근거는 아직 없습니다.
 
 | 자료 | 읽기 / 발표 | 편집 |
 |---|---|---|
 | 논문형 보고서 · 14쪽 | [PDF](FlyFlash_Paper_KO.pdf) · [GitHub에서 읽기](PAPER_KO.md) | [Word DOCX](FlyFlash_Paper_KO.docx) |
-| 발표 · 본문 18장 + 부록 4장 | [슬라이드 PDF](FlyFlash_Talk_KO.pdf) | [PowerPoint PPTX](FlyFlash_Talk_KO.pptx) |
+| 발표 · 본문 20장 + 부록 4장 | [슬라이드 PDF](FlyFlash_Talk_KO.pdf) | [PowerPoint PPTX](FlyFlash_Talk_KO.pptx) |
 | 발표자 설명 | [원고 PDF](FlyFlash_Speaker_Notes_KO.pdf) · [원고와 예상 질문](SPEAKER_NOTES_KO.md) | [원고 DOCX](FlyFlash_Speaker_Notes_KO.docx) |
 
 PowerPoint에는 슬라이드별 발표자 노트가 들어 있습니다. PDF는 레이아웃을 고정한 공유용입니다. 편집본은 `Noto Sans CJK KR`를 사용하므로 해당 폰트가 없는 Windows에서는 [Noto CJK](https://github.com/notofonts/noto-cjk)를 설치하면 원래 배치를 유지하기 좋습니다.
+
+## 발표 개정 내용
+
+문제의식 → 직접 구현한 기능 → 구체적 설계 사례 → 기존 방법과의 차이 → 확인된 장점과 한계 → 다음 검증 순서로 다시 구성했습니다. 입력 어댑터, 공식 그래프 전처리, 학습형 후보 선택기, 동일 예산 비교 실행기, 수치·반례 검증 기능을 명시합니다. **구현·실험 설계상의 기여와 알고리즘 성능 우위를 구분**하며 학술적 최초를 주장하지 않습니다. [전체 발표 흐름](TALK_OUTLINE_KO.md)을 먼저 읽을 수 있습니다.
+
+**24장 모든 페이지 하단에 해당 페이지의 약자·기호·용어 풀이를 10.5pt로 반복 표시**했습니다. MLP, TPE, HV, PGM, ERS, EBD, TCAD, CPU, CI, DOI, JSON뿐 아니라 그림 안의 BOX와 재료 기호, 단위도 포함합니다. DTOX는 보존된 원본 문서에 영문 원어가 정의되지 않아 임의로 확장하지 않고 프로젝트에서의 의미를 설명했습니다. 페이지별 목록과 검수 결과는 `slide_glossary_audit.json`에 있습니다.
 
 ## 내용
 
@@ -43,6 +49,8 @@ soffice --headless --convert-to pdf --outdir docs/communication docs/communicati
 python docs/communication/verify_documents.py
 ```
 
+발표와 발표자 원고만 다시 만들려면 `python docs/communication/build_talk.py`를 실행한 뒤 해당 PPTX/DOCX를 PDF로 변환합니다. 논문 구성은 `content.py`, 발표 서사는 `talk_content.py`, 슬라이드 생성은 `build_talk.py`, 페이지별 용어는 `slide_glossary.py`에서 관리합니다.
+
 현재 생성 스크립트의 기본 폰트 경로와 PDF 변환은 Linux/LibreOffice 기준입니다. Windows에서는 결과 DOCX/PPTX를 Word/PowerPoint에서 열어 PDF로 내보낼 수 있습니다. Windows PowerPoint 프로그램 자체에서 렌더링한 것으로 주장하지 않습니다.
 
-`data_audit.json`은 수치·그래프·동일 후보 대조를, `document_validation.json`은 페이지 수·노트·보이는 텍스트·PDF 폰트를, `ARTIFACTS.json`은 산출물 체크섬을 기록합니다. 내용은 `content.py`, 표 생성은 `build_documents.py`, 도표는 `build_figures.py`에서 관리합니다.
+`data_audit.json`은 수치·그래프·동일 후보 대조를, `document_validation.json`은 페이지 수·노트·보이는 텍스트·페이지별 용어·PDF 폰트를, `ARTIFACTS.json`은 산출물 체크섬을 기록합니다. 도표는 `build_figures.py`에서 관리합니다.

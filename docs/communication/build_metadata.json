@@ -1,10 +1,15 @@
 {
-  "slides": 22,
-  "main_slides": 18,
+  "slides": 24,
+  "main_slides": 20,
   "appendix_slides": 4,
-  "estimated_minutes": 15.583333333333334,
-  "planned_paper_pages": 14,
+  "estimated_minutes": 17.083333333333332,
+  "paper_pages": 14,
+  "revision": "2026년 10월 26일 개정",
+  "glossary_on_all_slides": true,
+  "maximum_glossary_lines": 4,
+  "minimum_glossary_font_pt": 10.5,
   "slide_bounds_violations": [],
   "new_physics_calls": 0,
-  "source_commit": "d600b655b27c52986124fdb48f6b968144e5e9f2"
+  "evidence_commit": "d600b655b27c52986124fdb48f6b968144e5e9f2",
+  "planned_paper_pages": 14
 }

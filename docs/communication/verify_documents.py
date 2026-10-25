@@ -4,7 +4,8 @@ import hashlib,json,re
 import fitz
 import pandas as pd
 from pptx import Presentation
-from content import SLIDES,PAGES
+from content import PAGES
+from talk_content import SLIDES
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -13,11 +14,32 @@ slides=fitz.open(HERE/'FlyFlash_Talk_KO.pdf')
 notes=fitz.open(HERE/'FlyFlash_Speaker_Notes_KO.pdf')
 deck=Presentation(HERE/'FlyFlash_Talk_KO.pptx')
 assert len(paper)==len(PAGES)==14
-assert len(slides)==len(deck.slides)==len(SLIDES)==22
+assert len(slides)==len(deck.slides)==len(SLIDES)==24
 assert all(s.notes_slide.notes_text_frame.text.strip() for s in deck.slides)
 assert all(len(p.get_text())>150 for p in paper)
 assert all(len(p.get_text())>100 for p in slides)
 for s,d in zip(deck.slides,SLIDES):assert d['notes'] in s.notes_slide.notes_text_frame.text
+glossary_audit=json.loads((HERE/'slide_glossary_audit.json').read_text())
+assert len(glossary_audit)==24
+import unicodedata
+def normalized(text):
+ return re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
+missing_definitions=[];glossary_overflow=[]
+for i,(s,pg,audit) in enumerate(zip(deck.slides,slides,glossary_audit),1):
+ boxes=[sh for sh in s.shapes if sh.name=='PAGE_GLOSSARY']
+ assert len(boxes)==1
+ text=normalized(pg.get_text())
+ for definition in audit['definitions']:
+  if normalized(definition) not in text:missing_definitions.append([i,definition])
+ assert all(p.font.size.pt==10.5 for p in boxes[0].text_frame.paragraphs)
+ # Every rendered line in the terminology area must finish above the source footer.
+ for b in pg.get_text('dict')['blocks']:
+  if b.get('type')!=0:continue
+  for line in b.get('lines',[]):
+   if line['bbox'][1]>=6.2*72 and line['bbox'][1]<7.12*72 and line['bbox'][3]>7.15*72:
+    glossary_overflow.append([i,line['bbox']])
+assert not missing_definitions,missing_definitions
+assert not glossary_overflow,glossary_overflow
 
 outside=[];unembedded=[]
 for name,pdf in [('paper',paper),('slides',slides),('notes',notes)]:
@@ -41,7 +63,9 @@ p=[r for r in best if r['seed']==31 and r['graph_seed']==11 and r['method'] in [
 assert len(p)==2 and p[0]['best_candidate']==p[1]['best_candidate']
 
 qa={'paper_pages':len(paper),'slides':len(slides),'speaker_notes_pages':len(notes),
-    'all_22_slides_have_matching_notes':True,'all_pdf_fonts_embedded':True,
+    'all_24_slides_have_matching_notes':True,'all_pdf_fonts_embedded':True,
+    'page_local_glossary_on_all_24_slides':True,'missing_rendered_definitions':missing_definitions,
+    'glossary_font_pt':10.5,'glossary_overflow':glossary_overflow,
     'pdf_text_outside_page':outside,'numeric_checks_passed':True,
     'identical_best_design_control_verified':True,'new_physics_calls':0,
     'rendering':'LibreOffice headless in Linux; PDF previews visually inspected',

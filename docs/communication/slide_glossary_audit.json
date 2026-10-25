@@ -1,0 +1,510 @@
+[
+  {
+    "slide": 1,
+    "title": "계산할 설계를\n더 잘 고를 수 있을까?",
+    "terms": [
+      "AI",
+      "stack"
+    ],
+    "definitions": [
+      "AI = Artificial Intelligence · 인공지능",
+      "Gate Stack = 채널과 제어 전극 사이의 재료 적층"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 2,
+    "title": "문제: 좋은 설계는 한 변수만 조절해서 나오지 않는다",
+    "terms": [
+      "PGM",
+      "ERS",
+      "N",
+      "retention",
+      "trap"
+    ],
+    "definitions": [
+      "PGM = Program · 메모리 쓰기",
+      "ERS = Erase · 메모리 지우기",
+      "N = Nitrogen · 질소",
+      "Retention = 저장 상태의 장기 보존 지표",
+      "Trap = 전하를 붙잡는 포획 자리"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 3,
+    "title": "연구 질문: 같은 64번의 계산으로 더 좋은 후보를 찾는가?",
+    "terms": [
+      "MLP",
+      "TPE"
+    ],
+    "definitions": [
+      "MLP = Multilayer Perceptron · 다층 퍼셉트론",
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 4,
+    "title": "직접 만든 것: 데이터 → 선택 → 계산 → 검증을 연결했다",
+    "terms": [
+      "JSON",
+      "N",
+      "trap",
+      "A",
+      "seed"
+    ],
+    "definitions": [
+      "JSON = JavaScript Object Notation · 구조화된 데이터 기록 형식",
+      "N = Nitrogen · 질소",
+      "Trap = 전하를 붙잡는 포획 자리",
+      "Å = Ångström · 10^-10 미터",
+      "Seed = 난수의 시작값"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 5,
+    "title": "초파리 모델의 업무: 다음 물리 평가 대상을 고른다",
+    "terms": [
+      "DTOX",
+      "N",
+      "Sobol"
+    ],
+    "definitions": [
+      "DTOX = 질소 분포 조절 터널 산화막의 프로젝트 명칭 · 영문 원어는 원본에 미정의",
+      "N = Nitrogen · 질소",
+      "Sobol = 설계 공간을 고르게 살피는 준난수 표본법 · 고유명"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": "workflow.png"
+  },
+  {
+    "slide": 6,
+    "title": "공식 연결 자료를 실행 가능한 고정 배선으로 바꿨다",
+    "terms": [
+      "DOI",
+      "ID",
+      "seed",
+      "log1p",
+      "version"
+    ],
+    "definitions": [
+      "DOI = Digital Object Identifier · 자료의 영구 식별자",
+      "ID = Identifier · 식별번호",
+      "Seed = 난수의 시작값",
+      "log1p(x) = ln(1+x) · 1을 더한 값의 자연로그",
+      "v = Version · 데이터 버전"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": "official_graph.png"
+  },
+  {
+    "slide": 7,
+    "title": "12개 설계 변수에서 성능과 불확실성을 예측한다",
+    "terms": [
+      "PGM",
+      "ERS",
+      "N",
+      "retention",
+      "window"
+    ],
+    "definitions": [
+      "PGM = Program · 메모리 쓰기",
+      "ERS = Erase · 메모리 지우기",
+      "N = Nitrogen · 질소",
+      "Retention = 저장 상태의 장기 보존 지표",
+      "Window = Memory Window · 저장 상태를 구분하는 문턱전압의 폭"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 8,
+    "title": "모델만 만든 것이 아니라, 같은 예산의 비교 실험을 만들었다",
+    "terms": [
+      "MLP",
+      "TPE",
+      "seed",
+      "graph",
+      "Sobol",
+      "coarse-refine"
+    ],
+    "definitions": [
+      "MLP = Multilayer Perceptron · 다층 퍼셉트론",
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기",
+      "Seed = 난수의 시작값",
+      "Graph = 노드와 연결로 이루어진 연결망",
+      "Sobol = 설계 공간을 고르게 살피는 준난수 표본법 · 고유명",
+      "Coarse-refine = 넓게 탐색한 뒤 좋은 점 주변을 세밀히 탐색"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 9,
+    "title": "설명도 반박할 수 있도록 검증 기능을 구현했다",
+    "terms": [
+      "PGM",
+      "ERS",
+      "TCAD"
+    ],
+    "definitions": [
+      "PGM = Program · 메모리 쓰기",
+      "ERS = Erase · 메모리 지우기",
+      "TCAD = Technology Computer-Aided Design · 반도체 공정·소자 전산 설계"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 10,
+    "title": "실제 산출물: 제안 280개를 재검산할 설계 10개로 좁혔다",
+    "terms": [
+      "CPU",
+      "seed",
+      "NumPy"
+    ],
+    "definitions": [
+      "CPU = Central Processing Unit · 중앙처리장치",
+      "Seed = 난수의 시작값",
+      "NumPy = Python 수치 계산 라이브러리 · 고유명"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 11,
+    "title": "대표 설계 F01: 층 구조와 질소 분포를 명시했다",
+    "terms": [
+      "JSON",
+      "DTOX",
+      "BOX",
+      "SiN",
+      "SiO2",
+      "Al2O3",
+      "N",
+      "trap",
+      "nm",
+      "um",
+      "A",
+      "cm3",
+      "at%",
+      "F01"
+    ],
+    "definitions": [
+      "JSON = JavaScript Object Notation · 구조화된 데이터 기록 형식",
+      "DTOX = 질소 분포 조절 터널 산화막의 프로젝트 명칭 · 영문 원어는 원본에 미정의",
+      "BOX = Blocking Oxide · 이 구조의 전하 차단 산화막",
+      "SiN = Silicon Nitride · 질화규소",
+      "SiO2 = Silicon Dioxide · 이산화규소",
+      "Al2O3 = Aluminium Oxide · 산화알루미늄",
+      "N = Nitrogen · 질소",
+      "Trap = 전하를 붙잡는 포획 자리",
+      "nm = Nanometer · 10^-9 미터",
+      "µm = Micrometer · 10^-6 미터",
+      "Å = Ångström · 10^-10 미터",
+      "cm^-3 = Per Cubic Centimeter · 세제곱센티미터당 개수",
+      "at.% = Atomic Percent · 원자 수 기준 백분율",
+      "F01–F10 = 선정 설계의 식별번호"
+    ],
+    "lines": 4,
+    "font_pt": 10.5,
+    "figure_terms_checked": "stack_F01.png"
+  },
+  {
+    "slide": 12,
+    "title": "계산기 안에서 읽기 구분 폭과 보존 지표가 개선됐다",
+    "terms": [
+      "TPE",
+      "retention",
+      "window",
+      "trap",
+      "V",
+      "nm",
+      "C",
+      "B0",
+      "F01",
+      "compact"
+    ],
+    "definitions": [
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기",
+      "Retention = 저장 상태의 장기 보존 지표",
+      "Window = Memory Window · 저장 상태를 구분하는 문턱전압의 폭",
+      "Trap = 전하를 붙잡는 포획 자리",
+      "V = Volt · 전압 단위",
+      "nm = Nanometer · 10^-9 미터",
+      "°C = Degree Celsius · 섭씨 온도",
+      "B0 = 비교에 사용한 기준 설계의 식별번호",
+      "F01–F10 = 선정 설계의 식별번호",
+      "Compact Model = 간략화한 소자 동작 계산 모델"
+    ],
+    "lines": 3,
+    "font_pt": 10.5,
+    "figure_terms_checked": "candidate_gain.png"
+  },
+  {
+    "slide": 13,
+    "title": "높은 점수에 멈추지 않고 운전조건까지 재검산했다",
+    "terms": [
+      "PGM",
+      "EBD",
+      "V"
+    ],
+    "definitions": [
+      "PGM = Program · 메모리 쓰기",
+      "EBD (E_BD) = Breakdown Electric Field · 절연파괴 전계",
+      "V = Volt · 전압 단위"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 14,
+    "title": "기존 방법과 비교하면, 초파리의 일반적인 우위는 없다",
+    "terms": [
+      "MLP",
+      "TPE",
+      "HV",
+      "EBD",
+      "V",
+      "Sobol",
+      "coarse-refine"
+    ],
+    "definitions": [
+      "MLP = Multilayer Perceptron · 다층 퍼셉트론",
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기",
+      "HV = Hypervolume · 좋은 절충안이 차지하는 정규화 목적 공간의 부피",
+      "EBD (E_BD) = Breakdown Electric Field · 절연파괴 전계",
+      "V = Volt · 전압 단위",
+      "Sobol = 설계 공간을 고르게 살피는 준난수 표본법 · 고유명",
+      "Coarse-refine = 넓게 탐색한 뒤 좋은 점 주변을 세밀히 탐색"
+    ],
+    "lines": 3,
+    "font_pt": 10.5,
+    "figure_terms_checked": "comparison_hv.png"
+  },
+  {
+    "slide": 15,
+    "title": "목표를 만족한 점은 많았다. 하지만 재배선도 같은 일을 했다.",
+    "terms": [
+      "TPE",
+      "CPU",
+      "seed",
+      "graph"
+    ],
+    "definitions": [
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기",
+      "CPU = Central Processing Unit · 중앙처리장치",
+      "Seed = 난수의 시작값",
+      "Graph = 노드와 연결로 이루어진 연결망"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 16,
+    "title": "구현상의 차별점: 결과를 재현하고, 원인을 반박할 수 있다",
+    "terms": [
+      "ID",
+      "seed"
+    ],
+    "definitions": [
+      "ID = Identifier · 식별번호",
+      "Seed = 난수의 시작값"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 17,
+    "title": "현재 확보한 장점과 아직 확보하지 못한 장점을 구분한다",
+    "terms": [
+      "TPE"
+    ],
+    "definitions": [
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 18,
+    "title": "검증에서 드러난 한계가 다음 실험의 조건이 됐다",
+    "terms": [
+      "TCAD",
+      "CI"
+    ],
+    "definitions": [
+      "TCAD = Technology Computer-Aided Design · 반도체 공정·소자 전산 설계",
+      "CI = Continuous Integration · 코드 변경 시 자동 통합 검사"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 19,
+    "title": "향후 방향: 현실에서 살아남는 개선부터 확인한다",
+    "terms": [
+      "TPE",
+      "HV",
+      "TCAD"
+    ],
+    "definitions": [
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기",
+      "HV = Hypervolume · 좋은 절충안이 차지하는 정규화 목적 공간의 부피",
+      "TCAD = Technology Computer-Aided Design · 반도체 공정·소자 전산 설계"
+    ],
+    "lines": 2,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 20,
+    "title": "만든 것 · 얻은 것 · 다음에 증명할 것",
+    "terms": [
+      "project_name"
+    ],
+    "definitions": [
+      "FlyFlash = 이 프로젝트의 이름 · 약자가 아닌 고유명"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 21,
+    "title": "부록 1. 선정한 10개 설계의 입력",
+    "terms": [
+      "JSON",
+      "ID",
+      "DTOX",
+      "SiO2",
+      "Al2O3",
+      "N",
+      "Nt",
+      "R",
+      "trap",
+      "nm",
+      "cm3",
+      "at%",
+      "F01"
+    ],
+    "definitions": [
+      "JSON = JavaScript Object Notation · 구조화된 데이터 기록 형식",
+      "ID = Identifier · 식별번호",
+      "DTOX = 질소 분포 조절 터널 산화막의 프로젝트 명칭 · 영문 원어는 원본에 미정의",
+      "SiO2 = Silicon Dioxide · 이산화규소",
+      "Al2O3 = Aluminium Oxide · 산화알루미늄",
+      "N = Nitrogen · 질소",
+      "Nt = Electron Trap Density · 전자 포획 자리의 밀도",
+      "R = Radius · 원통형 채널 반경",
+      "Trap = 전하를 붙잡는 포획 자리",
+      "nm = Nanometer · 10^-9 미터",
+      "cm^-3 = Per Cubic Centimeter · 세제곱센티미터당 개수",
+      "at.% = Atomic Percent · 원자 수 기준 백분율",
+      "F01–F10 = 선정 설계의 식별번호"
+    ],
+    "lines": 4,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 22,
+    "title": "부록 2. 같은 +19/−19 V에서 다시 계산한 성능",
+    "terms": [
+      "PGM",
+      "ERS",
+      "EBD",
+      "ID",
+      "Ret.",
+      "window",
+      "V",
+      "us",
+      "C",
+      "B0",
+      "F01"
+    ],
+    "definitions": [
+      "PGM = Program · 메모리 쓰기",
+      "ERS = Erase · 메모리 지우기",
+      "EBD (E_BD) = Breakdown Electric Field · 절연파괴 전계",
+      "ID = Identifier · 식별번호",
+      "Ret. = Retention · 저장 상태의 장기 보존 지표",
+      "Window = Memory Window · 저장 상태를 구분하는 문턱전압의 폭",
+      "V = Volt · 전압 단위",
+      "µs = Microsecond · 10^-6 초",
+      "°C = Degree Celsius · 섭씨 온도",
+      "B0 = 비교에 사용한 기준 설계의 식별번호",
+      "F01–F10 = 선정 설계의 식별번호"
+    ],
+    "lines": 3,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 23,
+    "title": "부록 3. 같은 평가 예산의 비교 결과 전체",
+    "terms": [
+      "MLP",
+      "TPE",
+      "HV",
+      "EBD",
+      "V",
+      "seed",
+      "Sobol",
+      "coarse-refine"
+    ],
+    "definitions": [
+      "MLP = Multilayer Perceptron · 다층 퍼셉트론",
+      "TPE = Tree-structured Parzen Estimator · 트리 구조 파르젠 추정기",
+      "HV = Hypervolume · 좋은 절충안이 차지하는 정규화 목적 공간의 부피",
+      "EBD (E_BD) = Breakdown Electric Field · 절연파괴 전계",
+      "V = Volt · 전압 단위",
+      "Seed = 난수의 시작값",
+      "Sobol = 설계 공간을 고르게 살피는 준난수 표본법 · 고유명",
+      "Coarse-refine = 넓게 탐색한 뒤 좋은 점 주변을 세밀히 탐색"
+    ],
+    "lines": 3,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  },
+  {
+    "slide": 24,
+    "title": "부록 4. 출처와 재현 자료",
+    "terms": [
+      "AI",
+      "DOI",
+      "version",
+      "et al."
+    ],
+    "definitions": [
+      "AI = Artificial Intelligence · 인공지능",
+      "DOI = Digital Object Identifier · 자료의 영구 식별자",
+      "v = Version · 데이터 버전",
+      "et al. = et alii · 다른 공저자들"
+    ],
+    "lines": 1,
+    "font_pt": 10.5,
+    "figure_terms_checked": null
+  }
+]
